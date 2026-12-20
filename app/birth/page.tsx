@@ -288,6 +288,13 @@ function BirthCostPageInner() {
               { value: "yes", label: `帝王切開を想定する（＋約${CESAREAN_EXTRA}万円）` },
             ]}
           />
+          <p className="-mt-2 mb-1 text-xs text-slate-400 leading-relaxed">
+            保険が効く部分と効かない部分の内訳は
+            <Link href="/articles/teiosekkai-hiyou" className="text-pink-300 underline underline-offset-2 hover:text-pink-200">
+              帝王切開の費用を調べたメモ
+            </Link>
+            に書いています。
+          </p>
           <Field
             label="産休・育休を取る方の年収（月給×12）"
             hint="賞与を除いた額面月給の12ヶ月分。出産手当金と育児休業給付金の概算に使います"

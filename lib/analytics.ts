@@ -12,6 +12,16 @@ import type { EntryIntent, CarPlan } from "@/types/lifePlan";
  * 新しいイベントを追加するときも、パラメータの型は必ずカテゴリ値（union型）にすること。
  */
 
+/** 記事→ツールのブリッジCTA。記事を足すたびにここへ追加する（ContentBridgeCta と共用） */
+export type ContentBridgeSource =
+  | "parking_article"
+  | "income_article"
+  | "maintenance_article"
+  | "life_order_article"
+  | "birth_cost_article";
+
+export type ContentBridgeDestination = "car" | "mansion" | "loan" | "plan" | "birth";
+
 type PlanEventMap = {
   plan_start: {
     entry_intent: EntryIntent;
@@ -26,12 +36,12 @@ type PlanEventMap = {
   detail_tool_open: { tool: "mansion" | "birth" | "child" | "car" | "check"; source: "plan_result" | "top" };
   detail_tool_bridge: { tool: "mansion" | "birth" | "child" | "car" | "check" };
   content_bridge_view: {
-    source: "parking_article" | "income_article" | "maintenance_article" | "life_order_article";
-    destination: "car" | "mansion" | "loan" | "plan" | "birth";
+    source: ContentBridgeSource;
+    destination: ContentBridgeDestination;
   };
   content_bridge_click: {
-    source: "parking_article" | "income_article" | "maintenance_article" | "life_order_article";
-    destination: "car" | "mansion" | "loan" | "plan" | "birth";
+    source: ContentBridgeSource;
+    destination: ContentBridgeDestination;
   };
   plan_sync_writeback: { tool: "mansion" | "birth" | "child" | "car" | "check" };
   case_open: { case_slug: string; category: "housing" | "family" | "car" | "combined" };

@@ -138,6 +138,22 @@ const GROUPS: { heading: string; lead: string; articles: Article[] }[] = [
         tag: "出産×住宅",
       },
       {
+        href: "/articles/teiosekkai-hiyou",
+        emoji: "🏥",
+        title: "帝王切開になったら費用はいくらか｜東京で産む場合の自己負担を調べたメモ",
+        description:
+          "保険が効くので手術部分は3割負担、さらに高額療養費の対象で一時金50万円とも併用できる。一方で差額ベッド代は保険の外。月をまたぐと上限が2回分かかる仕組みまで整理。",
+        tag: "出産・お金",
+      },
+      {
+        href: "/articles/kourei-shussan-hiyou",
+        emoji: "👩‍⚕️",
+        title: "高齢出産で費用は高くなる？35歳からの出産で実際に増えるお金",
+        description:
+          "分娩そのものの値段は年齢では変わらない。増えるのは出生前診断の自費分で、NIPTが8万〜25万円、陽性なら確定検査が10万〜20万円。お金より先に検査の期限が来る話も。",
+        tag: "出産・お金",
+      },
+      {
         href: "/articles/tokyo-mutsubunben-joseikin",
         emoji: "💉",
         title: "東京都の無痛分娩助成（最大10万円）｜産院を決める前に確認したい条件と段取り",

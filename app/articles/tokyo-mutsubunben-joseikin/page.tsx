@@ -249,6 +249,8 @@ export default function TokyoMutsubunbenJoseikinPage() {
           <h2 className="text-sm font-bold text-slate-200 mb-3">関連</h2>
           <div className="space-y-2">
             {[
+              { href: "/articles/teiosekkai-hiyou", label: "🏥 帝王切開になったら費用はいくらか", desc: "保険が効く部分と効かない部分" },
+              { href: "/articles/kourei-shussan-hiyou", label: "👩‍⚕️ 高齢出産で増えるお金", desc: "分娩費用は変わらない。増えるのは検査のほう" },
               { href: "/articles/shussan-junbi-otto", label: "🤰 夫がやる出産準備ジャーニー", desc: "妊娠判明から1歳まで、お金で先回りすること" },
               { href: "/birth", label: "🤰 出産費用シミュレーター", desc: "給付まで差し引いた収支を試算" },
               { href: "/birth/checklist", label: "✅ 出産準備チェックリスト", desc: "予定日を入れると今週の分だけ出る" },
