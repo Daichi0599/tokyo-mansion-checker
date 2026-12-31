@@ -17,12 +17,34 @@ import { buildSafePlan } from "../lib/lifePlan/safePlan.ts";
 import { calcCarMonthlyCostMan } from "../lib/carCost.ts";
 import { diagnose, calcPriceMetrics } from "../lib/calculator.ts";
 import { calcBirth, calculateCosts } from "../lib/childCost.ts";
-import { toDiagnosisInput, calcHousingMetrics } from "../lib/lifePlan/housing.ts";
+import { toDiagnosisInput, calcHousingMetrics, applyLoanToProfile } from "../lib/lifePlan/housing.ts";
 import { toBirthInput, calcFamilyBirth, toChildInput, calcFamilyCosts } from "../lib/lifePlan/family.ts";
 import { migrateLifeProfile, isLifeProfileCalculable } from "../lib/lifePlan/storage.ts";
 import { splitNetIncome } from "../lib/lifePlan/netIncome.ts";
 
 let passed = 0;
+check("loan - 初回の世帯年収にサンプル収入を足さない", () => {
+  const housing = { ...createDefaultProfile().housing, targetPrice: 5000, downPayment: 0, managementFee: 3.5 };
+  const plan = applyLoanToProfile(null, housing, 850);
+  assert.equal(toDiagnosisInput(plan).annualIncome, 850);
+  assert.equal(plan.household.partnerIncome, 0);
+  assert.equal(plan.household.userBonusAnnual + plan.household.partnerBonusAnnual, 0);
+  assert.deepEqual(plan.housing, housing);
+});
+check("loan - 保存済みの配分・丸め・未入力とゼロ収入", () => {
+  const prev = createDefaultProfile("housing");
+  const next = applyLoanToProfile(prev, prev.housing, 850);
+  assert.equal(next.household.userIncome, 531);
+  assert.equal(next.household.partnerIncome, 319);
+  assert.equal(toDiagnosisInput(next).annualIncome, 850);
+  assert.equal(prev.household.userIncome, 500);
+  assert.deepEqual(applyLoanToProfile(prev, prev.housing, 0).household, prev.household);
+  prev.household.userIncome = prev.household.partnerIncome = 0;
+  const low = applyLoanToProfile(prev, prev.housing, 50);
+  assert.equal(low.household.userIncome, 50);
+  assert.equal(low.household.userBonusAnnual, 50);
+  assert.equal(low.household.partnerBonusAnnual, 0);
+});
 function check(name, fn) {
   try {
     fn();

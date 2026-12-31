@@ -44,6 +44,7 @@ export function PlanNumberField({
         className={selectCls}
         aria-invalid={!!error}
       >
+        {!options.includes(value) && <option value={value}>{value} {unit}</option>}
         {options.map((opt) => (
           <option key={opt} value={opt}>
             {optionLabels?.[opt] ?? `${opt} ${unit}`}

@@ -25,7 +25,7 @@ export type ContentBridgeDestination = "car" | "mansion" | "loan" | "plan" | "bi
 type PlanEventMap = {
   plan_start: {
     entry_intent: EntryIntent;
-    source: "direct" | "shared_household_article";
+    source: "direct" | "shared_household_article" | "loan" | "home_car";
   };
   plan_step_view: { step: number; step_key: "household" | "housing" | "family" | "car"; total_steps: number; entry_intent: EntryIntent };
   plan_step_complete: { step: number; entry_intent: EntryIntent };

@@ -84,6 +84,13 @@ const GROUPS: { heading: string; lead: string; articles: Article[] }[] = [
     lead: "結婚してから家を買うまでの間に決めることが集中する。分担の仕方、貯め方、借り方。ここが固まっていないと物件も決められない。",
     articles: [
       {
+        href: "/articles/home-car-budget",
+        emoji: "🚗",
+        title: "住宅ローンと車、両方払える？ 手取り45万円の家計で比較",
+        description: "車なし・車あり・育休で収入が減った月を比較。自分の金額に置き換えて毎月の残りを試算できます。",
+        tag: "住まいと車",
+      },
+      {
         href: "/articles/kekkon-chochiku-30dai",
         emoji: "💍",
         title: "結婚費用と貯金、30代夫婦のリアルな平均額｜挙式・新生活・将来の住宅資金の目安",

@@ -5,11 +5,11 @@ import AnimateIn from "@/components/AnimateIn";
 export const metadata: Metadata = {
   title: "30Lab｜30代の大きな決断を、数字で整理する",
   description:
-    "家、車、出産、子育て。これからのお金をまとめて整理し、どこが判断の分かれ目になるかを確認できる無料ツール。完全無料・匿名OK・入力内容はブラウザ内だけで使用。",
+    "住宅ローン、出産・教育費、車の維持費をまとめて試算。どこが判断の分かれ目になるかを確認できる無料ツール。完全無料・匿名OK・入力内容はブラウザ内だけで使用。",
   keywords: ["マンション購入診断", "物件診断", "車コスト比較", "出産費用 シミュレーション", "子育て費用試算", "30代 お金", "ライフプラン"],
   openGraph: {
     title: "30Lab｜30代の大きな決断を、数字で整理する",
-    description: "家、車、出産、子育て。これからのお金をまとめて整理し、どこが判断の分かれ目になるかを確認できます。",
+    description: "家、車、出産、子育て。これからのお金をまとめて整理し、育休中の家計や、将来の貯蓄の変化を比べられます。",
     locale: "ja_JP",
     type: "website",
   },
@@ -73,7 +73,7 @@ export default function HomePage() {
           }}
         />
 
-        <div className="relative max-w-3xl mx-auto px-4 pt-16 pb-14 space-y-6 text-center">
+        <div className="relative max-w-3xl mx-auto px-4 pt-9 pb-10 space-y-5 text-center">
           <div
             className="inline-flex items-center gap-2 bg-indigo-500/10 text-indigo-300 text-xs font-bold px-3 py-1.5 rounded-full border border-indigo-500/25"
             style={{ animation: "fadeUp 0.45s ease-out both" }}
@@ -82,8 +82,8 @@ export default function HomePage() {
           </div>
 
           <div className="space-y-3" style={{ animation: "fadeUp 0.45s ease-out 0.1s both" }}>
-            <h1 className="text-4xl sm:text-5xl font-extrabold leading-tight tracking-tight">
-              大きな決断は、
+            <h1 className="text-[clamp(1.25rem,5.4vw,2.5rem)] [text-wrap:balance] font-extrabold leading-tight tracking-tight">
+              家も、車も、子育ても。
               <br />
               <span
                 style={{
@@ -93,7 +93,7 @@ export default function HomePage() {
                   backgroundClip: "text",
                 }}
               >
-                ひとつずつ起きるとは限らない。
+                わが家の年収でどこまでできる？
               </span>
             </h1>
             <p className="text-sm text-slate-300 leading-relaxed">
@@ -102,6 +102,28 @@ export default function HomePage() {
               どこが判断の分かれ目になるかを確認できます。
             </p>
           </div>
+
+          {/* 主要CTA */}
+          <div className="flex flex-col items-center gap-3" style={{ animation: "fadeUp 0.45s ease-out 0.2s both" }}>
+            <Link
+              href="/plan"
+              className="w-full sm:w-auto whitespace-nowrap flex items-center justify-center gap-2 bg-blue-600 hover:bg-blue-500 active:bg-blue-700 text-white font-extrabold px-4 py-4 rounded-xl text-sm sm:text-base transition-colors"
+              style={{ animation: "pulseBlue 2.8s ease-in-out 0.8s infinite" }}
+            >
+              無料でわが家の家計を診断する →
+            </Link>
+            <p className="text-xs text-slate-400">登録不要・入力はこの端末内で完結</p>
+          </div>
+
+          <Link href="/articles/home-car-budget" className="block max-w-lg mx-auto rounded-2xl text-left border border-indigo-400/40 bg-indigo-950/50 p-4 hover:border-indigo-300">
+            <p className="text-xs text-indigo-200">試算例　住宅ローンを払いながら車を持つと？</p>
+            <p className="mt-2 text-sm">毎月の手取り45万円から、住居費と生活費を引いた残り</p>
+            <div className="mt-3 grid grid-cols-2 gap-3 text-sm">
+              <div>車なし <strong className="block text-xl text-emerald-300">月7万円</strong></div>
+              <div>車あり <strong className="block text-xl text-amber-200">月2万円</strong></div>
+            </div>
+            <p className="mt-2 text-xs text-slate-300">住居費18万円・生活費20万円・車月5万円の例。内訳を見る →</p>
+          </Link>
 
           {/* 状況選択 → /plan?intent=... */}
           <div
@@ -118,18 +140,6 @@ export default function HomePage() {
                 <span className="text-sm font-semibold text-slate-200">{s.label}</span>
               </Link>
             ))}
-          </div>
-
-          {/* 主要CTA */}
-          <div className="flex flex-col items-center gap-3" style={{ animation: "fadeUp 0.45s ease-out 0.2s both" }}>
-            <Link
-              href="/plan"
-              className="w-full sm:w-auto whitespace-nowrap flex items-center justify-center gap-2 bg-blue-600 hover:bg-blue-500 active:bg-blue-700 text-white font-extrabold px-8 py-4 rounded-xl text-base transition-colors"
-              style={{ animation: "pulseBlue 2.8s ease-in-out 0.8s infinite" }}
-            >
-              わが家のプランを作る →
-            </Link>
-            <p className="text-xs text-slate-400">完全無料・匿名OK・入力内容はブラウザ内だけで使用</p>
           </div>
 
           {/* 安心バッジ */}

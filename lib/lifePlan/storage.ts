@@ -111,12 +111,13 @@ export function loadLifeProfile(): LifeProfile | null {
   } catch { return null; }
 }
 
-export function saveLifeProfile(profile: LifeProfile): void {
-  if (!hasWindow()) return;
+export function saveLifeProfile(profile: LifeProfile): boolean {
+  if (!hasWindow()) return false;
   try {
     window.localStorage.setItem(STORAGE_KEY, JSON.stringify(migrateLifeProfile(profile) ?? createDefaultProfile()));
+    return true;
   } catch {
-    // 保存できなくても診断自体は継続できる
+    return false;
   } finally { emitLifeProfileChange(); }
 }
 

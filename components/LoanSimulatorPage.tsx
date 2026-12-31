@@ -1,6 +1,8 @@
 "use client";
 
 import { useState, useMemo, useRef } from "react";
+import { useRouter } from "next/navigation";
+import { applyLoanToProfile, loadLifeProfile, saveLifeProfile } from "@/lib/lifePlan";
 import Link from "next/link";
 import { sendGAEvent } from "@next/third-parties/google";
 import { LOAN_FAQ } from "@/lib/toolFaq";
@@ -33,6 +35,29 @@ export default function LoanSimulatorPage() {
     startedRef.current = true;
     sendGAEvent("event", "tool_start", { tool: "loan_simulator" });
   };
+
+  const [fees, setFees] = useState(3);
+  const [saveError, setSaveError] = useState(false);
+  const router = useRouter();
+  function continuePlan() {
+    const previous = loadLifeProfile();
+    const profile = applyLoanToProfile(previous, {
+      intent: "considering", targetPrice: loanMan, downPayment: 0,
+      interestRate: rate, repaymentYears: years, managementFee: fees, purchaseInYears: 0,
+    }, incomeMan);
+    if (previous) {
+      const { userIncome, partnerIncome } = profile.household;
+      const message = incomeMan > 0
+        ? `世帯年収を本人${userIncome}万円・パートナー${partnerIncome}万円に更新します。賞与は各年収が上限です。`
+        : "保存済みの年収は変更しません。";
+      if (!window.confirm("保存済みプランの住宅条件を変更します（頭金0円・今すぐ購入）。\n" + message)) return;
+    }
+    if (!saveLifeProfile(profile)) {
+      setSaveError(true);
+      return;
+    }
+    router.push("/plan?source=loan");
+  }
 
   const loanYen = loanMan * 10000;
 
@@ -117,6 +142,7 @@ export default function LoanSimulatorPage() {
               min={500}
               max={15000}
               step={100}
+              aria-label="借入額（万円）"
               value={loanMan}
               onChange={(e) => {
                 markStarted();
@@ -159,6 +185,7 @@ export default function LoanSimulatorPage() {
               min={0.1}
               max={4.0}
               step={0.05}
+              aria-label="年利（%）"
               value={rate}
               onChange={(e) => {
                 markStarted();
@@ -220,7 +247,7 @@ export default function LoanSimulatorPage() {
           <div>
             <div className="flex justify-between items-center mb-2">
               <label className="text-sm font-bold text-slate-300">
-                年収 <span className="text-xs font-normal text-slate-400">（賞与込みの額面・返済比率の計算に使用・任意）</span>
+                世帯年収 <span className="text-xs font-normal text-slate-400">（賞与込みの額面・任意）</span>
               </label>
               <span className="text-base font-black text-slate-300">
                 {incomeMan > 0 ? `${fmt(incomeMan)}万円` : "未入力"}
@@ -231,6 +258,7 @@ export default function LoanSimulatorPage() {
               min={0}
               max={2000}
               step={50}
+              aria-label="世帯年収（万円）"
               value={incomeMan}
               onChange={(e) => {
                 markStarted();
@@ -245,6 +273,14 @@ export default function LoanSimulatorPage() {
           </div>
         </div>
 
+        <label className="block mb-5 text-sm font-bold text-slate-200">
+          管理費・修繕積立金の合計（月額）
+          <select className="mt-2 w-full rounded-xl bg-slate-800 p-3 border border-slate-600" value={fees}
+            onChange={(e) => { markStarted(); setFees(Number(e.target.value)); }}>
+            {Array.from({ length: 21 }, (_, i) => i / 2).map(fee =>
+              <option key={fee} value={fee}>{fmt(fee * 10000)}円</option>)}
+          </select>
+        </label>
         {/* 結果カード */}
         <div className="bg-slate-800 rounded-2xl border border-slate-700 p-5 mb-6">
           <h2 className="text-xs font-bold text-slate-400 uppercase tracking-widest mb-4">📊 計算結果</h2>
@@ -252,9 +288,11 @@ export default function LoanSimulatorPage() {
           <div className="text-center mb-5">
             <p className="text-xs text-slate-400 mb-1">月返済額（元利均等）</p>
             <p className="text-4xl font-black text-blue-400">
-              {fmtMan(result.monthly)}
+              {fmt(result.monthly)}円
               <span className="text-lg font-bold text-slate-500">/月</span>
             </p>
+            <p className="mt-3 text-base font-bold text-emerald-300">管理費・修繕積立金込み　{fmt(result.monthly + fees * 10000)}円/月</p>
+            <p className="text-xs text-slate-400 mt-1">税金・保険料・駐車場代は別途。返済比率はローンのみで計算。</p>
             {result.burdenRate != null && (
               <p className={`text-sm font-bold mt-1 ${burdenColor}`}>
                 返済比率 {result.burdenRate.toFixed(1)}%（{burdenLabel}）
@@ -305,6 +343,32 @@ export default function LoanSimulatorPage() {
           )}
         </div>
 
+        <section className="mb-6 rounded-2xl bg-indigo-950/60 border border-indigo-400/40 p-5">
+          <h2 className="font-bold">育休中も、この住居費を払える？</h2>
+          <p className="text-sm text-slate-300 my-3">借入額を購入価格として、頭金0円・今すぐ購入で試算します。金利・期間・管理費等と入力した世帯年収をこの端末に保存します。</p>
+          <p className="text-xs text-slate-300 mb-3">{incomeMan > 0
+            ? "年収は初回は全額を本人分とし、保存済みの内訳があれば同じ割合で振り分けます。次の画面で変更できます。"
+            : "年収は次の画面で入力できます。保存済みの年収はそのまま使います。"}</p>
+          <button type="button" onClick={continuePlan} className="w-full rounded-xl bg-blue-600 hover:bg-blue-500 py-3 text-sm font-bold">この条件で家計を診断する →</button>
+          {saveError && <p role="alert" className="text-sm mt-2">条件を保存できませんでした。<Link className="underline" href="/plan">手入力で診断する</Link></p>}
+        </section>
+
+        <section className="mb-6 rounded-2xl border border-slate-700 p-4">
+          <h2 className="font-bold">借入額別の月々の支払い</h2>
+          <p className="text-xs text-slate-300 my-2">年{rate.toFixed(2)}%・{years}年。借入額を押すと再計算します。</p>
+          <table className="w-full text-right text-xs sm:text-sm tabular-nums">
+            <thead><tr><th className="text-left">借入額</th><th>返済額</th><th>管理費等込み</th></tr></thead>
+            <tbody>{[...new Set([3000, 4000, 5000, 6000, 7000, loanMan])].sort((a,b) => a-b).map(amount => {
+              const monthly = calcMonthly(amount * 10000, rate, years);
+              return <tr key={amount} className={amount === loanMan ? "bg-blue-500/15" : "border-t border-slate-700"}>
+                <th className="text-left"><button type="button" aria-pressed={amount === loanMan} className="text-blue-300 underline py-3" onClick={() => { markStarted(); setLoanMan(amount); }}>{fmt(amount)}万円</button></th>
+                <td>{fmt(monthly)}円</td><td>{fmt(monthly + fees * 10000)}円</td>
+              </tr>;
+            })}</tbody>
+          </table>
+          <Link className="block text-sm mt-3 text-blue-300 underline" href="/articles/home-car-budget">住宅ローンと車の費用を一緒に考える →</Link>
+        </section>
+
         {/* 金利上昇シナリオ比較 */}
         <div className="bg-slate-800 rounded-2xl border border-slate-700 p-5 mb-6">
           <h2 className="text-sm font-bold text-white mb-1">⚠️ 金利上昇シナリオ比較</h2>
@@ -329,7 +393,7 @@ export default function LoanSimulatorPage() {
                       {s.r.toFixed(2)}%{i === 0 ? " ← 現在" : i === 1 ? " (+0.5%)" : i === 2 ? " (+1.0%)" : " (+2.0%)"}
                     </td>
                     <td className={`text-right py-2 font-bold ${i === 0 ? "text-blue-400" : "text-slate-200"}`}>
-                      {fmtMan(s.monthly)}/月
+                      {fmt(s.monthly)}円
                     </td>
                     <td className="text-right py-2 text-slate-400">{fmtMan(s.total)}</td>
                     <td className="text-right py-2 text-red-400">{fmtMan(s.interest)}</td>
@@ -339,7 +403,7 @@ export default function LoanSimulatorPage() {
             </table>
           </div>
           <p className="text-xs text-slate-400 mt-3">
-            ※変動金利は5年ごとに見直し。金利が上昇しても125%ルールにより急激な月返済額増加は抑えられますが、総返済額は大きく変わります。
+            各金利が借入当初から完済まで続くと仮定した比較です。途中の金利変更や返済額の見直しは含みません。
           </p>
         </div>
 
@@ -380,8 +444,8 @@ export default function LoanSimulatorPage() {
           <h3 className="text-sm font-bold text-slate-300 mb-2">📝 計算方式について</h3>
           <ul className="text-xs text-slate-400 space-y-1">
             <li>• 元利均等返済（毎月の返済額が一定）で計算しています</li>
-            <li>• 返済比率 = 年間ローン返済額 ÷ 年収 × 100</li>
-            <li>• 管理費・修繕積立金・固定資産税は含まれていません</li>
+            <li>• 返済比率 = 年間ローン返済額 ÷ 世帯年収 × 100</li>
+            <li>• 「管理費等込み」の月額は、ローン返済額に管理費と修繕積立金を加えた金額です。固定資産税・保険料・駐車場代は別途かかります。</li>
             <li>• 変動金利の場合、将来の金利変動により月返済額は変わります</li>
           </ul>
         </div>

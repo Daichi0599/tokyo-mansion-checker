@@ -1,6 +1,26 @@
 import type { LifeProfile } from "@/types/lifePlan";
+import { createDefaultProfile } from "./defaults";
 import type { DiagnosisInput, DiagnosisResult, PriceMetrics } from "@/types";
 import { calcPriceMetrics, PROPERTY_TAX_RATE } from "@/lib/calculator";
+
+/** /loan の年収は世帯合計。初回はサンプルのパートナー収入・賞与を加算しない。 */
+export function applyLoanToProfile(
+  previous: LifeProfile | null,
+  housing: LifeProfile["housing"],
+  incomeMan: number,
+): LifeProfile {
+  const base = previous ?? createDefaultProfile();
+  const household = { ...base.household };
+  if (incomeMan > 0) {
+    const total = household.userIncome + household.partnerIncome;
+    const ratio = previous && total > 0 ? household.userIncome / total : 1;
+    household.userIncome = Math.round(incomeMan * ratio);
+    household.partnerIncome = incomeMan - household.userIncome;
+    household.userBonusAnnual = Math.min(previous?.household.userBonusAnnual ?? 0, household.userIncome);
+    household.partnerBonusAnnual = Math.min(previous?.household.partnerBonusAnnual ?? 0, household.partnerIncome);
+  }
+  return { ...base, entryIntent: "all", household, housing };
+}
 
 /**
  * LifeProfile を lib/calculator.ts の DiagnosisInput に変換する。

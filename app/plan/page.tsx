@@ -33,8 +33,8 @@ function isEntryIntent(value: string | null): value is EntryIntent {
   return value === "housing" || value === "family" || value === "car" || value === "all";
 }
 
-function planEntrySource(value: string | null): "direct" | "shared_household_article" {
-  return value === "shared_household_article" ? value : "direct";
+function planEntrySource(value: string | null) {
+  return value === "loan" || value === "home_car" || value === "shared_household_article" ? value : "direct";
 }
 
 function PlanPageInner() {
@@ -64,7 +64,7 @@ function PlanPageInner() {
     if (!startedRef.current) {
       startedRef.current = true;
       trackPlanEvent("plan_start", {
-        entry_intent: intent,
+        entry_intent: isEntryIntent(intentParam) ? intent : restored?.entryIntent ?? intent,
         source: planEntrySource(searchParams.get("source")),
       });
     }
@@ -145,6 +145,11 @@ function PlanPageInner() {
         <PlanProgress step={step} totalSteps={totalSteps} label={STEP_LABELS[currentStep]} />
 
         <div className="bg-slate-800 rounded-2xl border border-slate-700 p-4 sm:p-6">
+          {currentStep === "household" && searchParams.get("source") === "loan" && (
+            <p className="mb-4 rounded-xl bg-blue-950 p-3 text-sm text-blue-100">
+              世帯年収の合計は{(profile.household.userIncome + profile.household.partnerIncome).toLocaleString("ja-JP")}万円です。共働きの場合は内訳を、賞与がある場合は「もう少し正確にする」で賞与額をご確認ください。
+            </p>
+          )}
           {currentStep === "household" && (
             <HouseholdStep
               household={profile.household}
