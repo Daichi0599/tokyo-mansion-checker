@@ -4,6 +4,7 @@ import AffiliateCta from "@/components/AffiliateCta";
 import { TOKYO_AREAS, calcAreaPrice } from "@/lib/areaData";
 
 export const metadata: Metadata = {
+  alternates: { canonical: "/articles/jonan-mansion-takakute-kaenai" },
   title: "城南エリアのマンションが高くて買えない人へ｜現実的な代替と狙い方【2026年】｜30Lab",
   description:
     "城南エリア（品川・目黒・大田・世田谷）のマンションは高くて手が届かない——そんな人向けに、同じ城南で狙える割安区・隣接エリア・物件の妥協ポイントを坪単価データつきで解説。自分の予算で買える城南エリアも診断ツールで確認できます。",
@@ -101,6 +102,12 @@ export default function JonanMansionPage() {
           <span className="text-blue-400">城南エリア</span>のマンションが<br />
           高くて買えない人へ｜現実的な代替と狙い方
         </h1>
+
+        <section className="mb-6 rounded-xl border border-indigo-400/30 bg-indigo-950/40 p-4">
+          <h2 className="text-base font-bold text-indigo-200">エリアを変えたら、通勤費と駐車場代は？</h2>
+          <p className="mt-2 text-sm leading-7 text-slate-200">試算例　住居費が月3万円下がっても、交通費の自己負担が月1万円、駐車場代が月1.5万円増えれば、差は月5,000円。10年で60万円です。住居費の差だけで見た360万円とは開きがあります。</p>
+          <Link className="mt-3 block text-sm text-blue-300 underline underline-offset-4" href="/articles/chintai-vs-kounyu">賃貸を続けた場合と購入した場合を比較 →</Link>
+        </section>
 
         <p className="text-sm text-slate-300 leading-relaxed mb-8">
           品川・目黒・大田・世田谷——いわゆる城南エリアは、住環境もブランド力も申し分なく、「ここに住めたら」と憧れる人は多いはずです。私もその一人。でも実際に価格を調べると、70㎡で1億円超えがゴロゴロ。正直「これは無理だ」と一度は諦めかけました。ただ、調べていくうちに分かったのは、<strong className="text-white">城南は「区」でひとくくりにすると見誤る</strong>ということ。同じ城南でも、狙い方次第で現実的な選択肢は残っています。

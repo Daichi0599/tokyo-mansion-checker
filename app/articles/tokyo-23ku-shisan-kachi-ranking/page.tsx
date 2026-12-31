@@ -4,6 +4,7 @@ import AffiliateCta from "@/components/AffiliateCta";
 import { TOKYO_AREAS } from "@/lib/areaData";
 
 export const metadata: Metadata = {
+  alternates: { canonical: "/articles/tokyo-23ku-shisan-kachi-ranking" },
   title: "東京23区 マンション資産価値ランキング2026｜坪単価・値下がりしにくい区を一覧解説｜30Lab",
   description:
     "東京23区のマンション資産価値を坪単価・資産性グレード（S〜D）・価格トレンドで一覧ランキング。値下がりしにくい区の条件と、エリア選びで失敗しないための判断軸を解説。診断ツールであなたの予算で買えるエリアも確認できます。",
@@ -109,6 +110,12 @@ export default function Tokyo23kuShisanKachiRankingPage() {
           東京23区<span className="text-blue-400">マンション資産価値ランキング</span>2026<br />
           坪単価・値下がりしにくい区を一覧解説
         </h1>
+
+        <section className="mb-6 rounded-xl border border-indigo-400/30 bg-indigo-950/40 p-4">
+          <h2 className="text-base font-bold text-indigo-200">区の平均と、検討中の部屋を分けて考える</h2>
+          <p className="mt-2 text-sm leading-7 text-slate-200">試算例　同じ6,000万円でも、60㎡なら1㎡あたり100万円、75㎡なら80万円です。候補の駅を決めたら、築年・徒歩分数・広さが近い部屋に絞り、売出価格と成約価格を区別して比べましょう。</p>
+          <Link className="mt-3 block text-sm text-blue-300 underline underline-offset-4" href="/articles/jonan-mansion-takakute-kaenai">城南で予算に合うエリアを探す →</Link>
+        </section>
 
         <p className="text-sm text-slate-300 leading-relaxed mb-8">
           マンション購入で「無理なく買えるか」と並んで重要なのが「<strong className="text-white">買った後に価値が落ちないか</strong>」。この記事では東京23区を坪単価・資産性グレード（S〜D）・価格トレンドで一覧ランキングし、値下がりしにくい区の共通条件を整理します。表のデータは当サイトの診断ツールと同じものを使っているので、記事で目星をつけたら、そのまま<strong className="text-white">自分の予算で買えるエリア</strong>を診断で確認できます。

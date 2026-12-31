@@ -4,6 +4,7 @@ import AffiliateCta from "@/components/AffiliateCta";
 import ContentBridgeCta from "@/components/ContentBridgeCta";
 
 export const metadata: Metadata = {
+  alternates: { canonical: "/articles/nenshu-mansion-price" },
   title: "マンション購入は年収いくらなら可能？年収500万〜1000万の予算早見表｜30Lab",
   description:
     "マンションはいくらまで買えるのか。年収500万・600万・700万・800万・1000万の購入予算を、返済比率25%・30%・35%別の早見表で比較します。",
@@ -105,6 +106,12 @@ export default function NenshuMansionPricePage() {
           年収別マンション購入可能額の目安<br />
           <span className="text-blue-400">【早見表付き】</span>年収500万〜1000万まで解説
         </h1>
+
+        <section className="mb-6 rounded-xl border border-indigo-400/30 bg-indigo-950/40 p-4">
+          <h2 className="text-base font-bold text-indigo-200">同じ年収800万円でも、毎月の余裕は？</h2>
+          <p className="mt-2 text-sm leading-7 text-slate-200">試算例　返済が月15万円なら年180万円で、額面年収の22.5％です。管理費等が月3万円なら年間の支出は216万円。さらに車に月5万円かかると、住居と車で年276万円になります。</p>
+          <Link className="mt-3 block text-sm text-blue-300 underline underline-offset-4" href="/articles/tomobataraki-jutaku-loan">共働きで収入が変わる場合の比較 →</Link>
+        </section>
 
         <p className="text-sm text-slate-300 leading-relaxed mb-8">
           「自分の年収でマンションを買うとしたら、いくらまでなら大丈夫？」——この記事では、年収500万〜1000万の方が住宅ローンを組む場合の購入可能額を、返済比率（負担率）別に早見表でまとめました。計算方法と注意点もあわせて解説します。

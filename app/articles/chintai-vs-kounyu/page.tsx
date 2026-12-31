@@ -3,6 +3,7 @@ import Link from "next/link";
 import AffiliateCta from "@/components/AffiliateCta";
 
 export const metadata: Metadata = {
+  alternates: { canonical: "/articles/chintai-vs-kounyu" },
   title: "賃貸 vs 購入、結局どっちが得？30代向けに費用・自由度・資産性を徹底比較｜30Lab",
   description:
     "賃貸と購入どちらが得か？30年間の総費用シミュレーション・メリット・デメリット・ライフステージ別の判断基準を解説。都内在住30代向けの現実的な比較記事。",
@@ -52,6 +53,12 @@ export default function ChintaiVsKounyuPage() {
           賃貸 vs 購入、結局どっちが得？<br />
           <span className="text-blue-400">30代向けに費用・自由度・資産性を徹底比較</span>
         </h1>
+
+        <section className="mb-6 rounded-xl border border-indigo-400/30 bg-indigo-950/40 p-4">
+          <h2 className="text-base font-bold text-indigo-200">家賃15万円と返済15万円の差</h2>
+          <p className="mt-2 text-sm leading-7 text-slate-200">試算例　購入後に管理費・修繕積立金が月3万円なら、5年間で180万円の支出差です。売却時の手残りは売値からローン残高と売却費用を引いた額。更新料や購入諸費用も別に並べて比べます。</p>
+          <Link className="mt-3 block text-sm text-blue-300 underline underline-offset-4" href="/articles/mansion-baibai-shisan-kachi">売りやすさを物件ごとに見極める →</Link>
+        </section>
 
         <p className="text-sm text-slate-300 leading-relaxed mb-8">
           「賃貸と購入、どっちが得？」は永遠の問いに見えますが、実は<strong className="text-white">比較すべき軸が明確</strong>です。この記事では①30年間の総費用 ②自由度・リスク ③資産価値の3軸で比較し、あなたの状況に合った答えを導きます。

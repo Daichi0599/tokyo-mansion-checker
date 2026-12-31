@@ -3,6 +3,7 @@ import Link from "next/link";
 import AffiliateCta from "@/components/AffiliateCta";
 
 export const metadata: Metadata = {
+  alternates: { canonical: "/articles/mansion-baibai-shisan-kachi" },
   title: "資産価値が落ちにくいマンションの条件とは？中古vs新築・立地・築年数で解説｜30Lab",
   description:
     "リセールバリューが高いマンションの条件（駅徒歩5分以内・大規模・都心エリア）と築年数による価格推移を解説。中古と新築どちらが資産価値の面で有利かも比較しています。",
@@ -42,6 +43,12 @@ export default function MansionBaibaiShisanKachiPage() {
           <span className="text-blue-400">資産価値が落ちにくい</span>マンションの条件とは？<br />
           立地・築年数で解説
         </h1>
+
+        <section className="mb-6 rounded-xl border border-indigo-400/30 bg-indigo-950/40 p-4">
+          <h2 className="text-base font-bold text-indigo-200">売却額が同じでも、手元に残る金額は？</h2>
+          <p className="mt-2 text-sm leading-7 text-slate-200">試算例　売値5,000万円、売却費用を仮に200万円とします。残債4,500万円なら手元に300万円が残り、残債4,900万円なら100万円の持ち出しです。税金を除いた例で、購入時からの利益とは異なります。</p>
+          <Link className="mt-3 block text-sm text-blue-300 underline underline-offset-4" href="/articles/tokyo-23ku-shisan-kachi-ranking">23区の候補を絞るときの比較材料 →</Link>
+        </section>
 
         <p className="text-sm text-slate-300 leading-relaxed mb-8">
           マンションは「住む場所」であると同時に「資産」でもあります。将来売却したとき、または賃貸に出したとき、リセールバリューが高いかどうかは購入判断の重要なポイントです。この記事では資産価値が保たれるマンションの条件と、築年数ごとの価格推移の目安を解説します。

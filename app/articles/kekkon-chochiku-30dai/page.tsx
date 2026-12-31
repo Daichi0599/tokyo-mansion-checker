@@ -3,6 +3,7 @@ import Link from "next/link";
 import AffiliateCta from "@/components/AffiliateCta";
 
 export const metadata: Metadata = {
+  alternates: { canonical: "/articles/kekkon-chochiku-30dai" },
   title: "結婚費用と貯金、30代夫婦のリアルな平均額｜挙式・新生活・将来の住宅資金の目安｜30Lab",
   description:
     "結婚にかかる費用の平均相場と、30代の貯蓄額の実態を解説。挙式・新生活準備・新婚旅行の内訳から、結婚後にマンション購入資金をどう貯めていくかの考え方まで紹介。",
@@ -52,6 +53,12 @@ export default function KekkonChochiku30daiPage() {
           結婚費用と貯金、<br />
           <span className="text-blue-400">30代夫婦のリアルな平均額</span>
         </h1>
+
+        <section className="mb-6 rounded-xl border border-indigo-400/30 bg-indigo-950/40 p-4">
+          <h2 className="text-base font-bold text-indigo-200">結婚後、頭金をいくら残せる？</h2>
+          <p className="mt-2 text-sm leading-7 text-slate-200">試算例　貯蓄500万円から式と引っ越しに計250万円、生活費6か月分に150万円を取り分けると、残りは100万円。住宅の諸費用もここから払うなら、全額を頭金には回せません。</p>
+          <Link className="mt-3 block text-sm text-blue-300 underline underline-offset-4" href="/articles/ie-kau-mae-ni-kodomo">出産と購入が重なる年の支払い順 →</Link>
+        </section>
 
         <p className="text-sm text-slate-300 leading-relaxed mb-8">
           「結婚するのにいくら必要？」「うちの貯金額って普通なの？」——30代になると、結婚や将来の住まいを意識して急にお金の不安が具体的になります。この記事では結婚費用の相場と30代の貯蓄額の実態を数字で整理し、そのあと何にどう備えればいいかを解説します。

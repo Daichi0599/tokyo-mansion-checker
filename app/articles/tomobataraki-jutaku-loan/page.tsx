@@ -3,6 +3,7 @@ import Link from "next/link";
 import AffiliateCta from "@/components/AffiliateCta";
 
 export const metadata: Metadata = {
+  alternates: { canonical: "/articles/tomobataraki-jutaku-loan" },
   title: "共働き夫婦の住宅ローン｜世帯年収別の購入可能額と注意すべきリスク｜30Lab",
   description:
     "共働き夫婦が住宅ローンを組む際の購入可能額を世帯年収別に解説。収入合算・ペアローンの違い、育休・転職リスクへの備え方もわかりやすく紹介。",
@@ -54,6 +55,12 @@ export default function TomobatarakiJutakuLoanPage() {
           共働き夫婦の住宅ローン<br />
           <span className="text-blue-400">世帯年収別の購入可能額</span>と注意すべきリスク
         </h1>
+
+        <section className="mb-6 rounded-xl border border-indigo-400/30 bg-indigo-950/40 p-4">
+          <h2 className="text-base font-bold text-indigo-200">片方の手取りが月10万円減ったら？</h2>
+          <p className="mt-2 text-sm leading-7 text-slate-200">試算例　毎月の手取り45万円、住居費18万円、生活費20万円なら残りは7万円。手取りが35万円になると月3万円の赤字です。半年続く場合は18万円の不足になり、出産の一時費用は別に必要です。</p>
+          <Link className="mt-3 block text-sm text-blue-300 underline underline-offset-4" href="/articles/nenshu-mansion-price">年収別の返済額と購入予算を照らし合わせる →</Link>
+        </section>
 
         <p className="text-sm text-slate-300 leading-relaxed mb-8">
           「2人の収入を合わせれば、もっと高いマンションに手が届くかも」——共働き夫婦ならではの強みがある一方、育休・転職・病気などで収入が下がったときのリスクも考える必要があります。この記事では共働きでの住宅ローンの仕組みと、購入可能額の目安、リスクへの備え方を解説します。

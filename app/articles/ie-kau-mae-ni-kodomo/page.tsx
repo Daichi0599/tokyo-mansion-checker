@@ -3,6 +3,7 @@ import Link from "next/link";
 import ContentBridgeCta from "@/components/ContentBridgeCta";
 
 export const metadata: Metadata = {
+  alternates: { canonical: "/articles/ie-kau-mae-ni-kodomo" },
   title: "家を買う前に子どもが生まれる年のお金の順番｜転職・妊娠・住宅ローンの備忘メモ｜30Lab",
   description:
     "転職でローンが通りにくく、同じ時期に妊娠がわかった。家を買うのが先か、出産が先か。育休中の収入減、出産費用、住宅ローンの審査を並べて、夫の自分が調べた順番と判断が変わった場所をメモしました。",
@@ -83,6 +84,12 @@ export default function IeKauMaeNiKodomoPage() {
           <br />
           <span className="text-pink-400">お金の順番</span>を並べ直したメモ
         </h1>
+
+        <section className="mb-6 rounded-xl border border-indigo-400/30 bg-indigo-950/40 p-4">
+          <h2 className="text-base font-bold text-indigo-200">育休と引っ越しが重なる半年間</h2>
+          <p className="mt-2 text-sm leading-7 text-slate-200">試算例　毎月の手取りが10万円減り、住居費が3万円増えると、半年で以前より78万円多く資金が必要です。引っ越し代30万円も重なれば差は108万円。給付の入金時期もカレンダーに書き込みましょう。</p>
+          <Link className="mt-3 block text-sm text-blue-300 underline underline-offset-4" href="/articles/kekkon-chochiku-30dai">結婚から住宅購入までの貯金の分け方 →</Link>
+        </section>
 
         <p className="text-sm text-slate-300 leading-relaxed mb-4">
           結論から書くと、自分はまだ家を買っていません。転職を決めたせいで、住宅ローンの審査で見られる勤続年数が足りなくなり、買う順番を間違えたからです。そして同じころに、妻の妊娠がわかりました。出産は来年の初めです。
@@ -174,6 +181,7 @@ export default function IeKauMaeNiKodomoPage() {
           <h2 className="text-sm font-bold text-slate-200 mb-3">関連</h2>
           <div className="space-y-2">
             {[
+              { href: "/articles/ikukyu-jutaku-loan", label: "育休中の住宅ローン、給付金が入るまで払える？ 夫は何か月休めるか計算" },
               { href: "/articles/tomobataraki-jutaku-loan", label: "共働き夫婦の住宅ローン｜世帯年収別の購入可能額と注意すべきリスク" },
               { href: "/articles/jutaku-loan-shinsa-ochita", label: "住宅ローン審査｜勤続年数・年収基準・落ちる原因" },
               { href: "/articles/tokyo-mutsubunben-joseikin", label: "東京都の無痛分娩助成で落としやすい条件と申請の段取り" },
