@@ -1,4 +1,6 @@
 import type { Metadata } from "next";
+import JsonLd, { toolJsonLd } from "@/components/JsonLd";
+import { BIRTH_FAQ } from "@/lib/toolFaq";
 
 export const metadata: Metadata = {
   title: "出産費用シミュレーター【東京版】いくらかかる？もらえる給付金まで無料試算｜30Lab",
@@ -27,6 +29,18 @@ export const metadata: Metadata = {
   alternates: { canonical: "/birth" },
 };
 
+const birthJsonLd = toolJsonLd({
+  name: "出産費用シミュレーター",
+  description:
+    "東京で出産する場合の費用と、もらえる給付金の収支を試算できる無料ツール。正常分娩・無痛分娩・帝王切開に対応。",
+  faq: BIRTH_FAQ,
+});
+
 export default function BirthLayout({ children }: { children: React.ReactNode }) {
-  return children;
+  return (
+    <>
+      <JsonLd data={birthJsonLd} />
+      {children}
+    </>
+  );
 }

@@ -1,5 +1,7 @@
 "use client";
 
+import { CAR_FAQ } from "@/lib/toolFaq";
+
 import { useState, useEffect, useRef, Suspense } from "react";
 import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
@@ -131,36 +133,6 @@ function CostCard({ result }: { result: CostResult }) {
    メインページ
 ─────────────────────────────────────────── */
 
-const CAR_FAQ = [
-  { q: "都内で車を持つメリットはありますか？", a: "利便性・快適性・子育て時の移動という点ではメリットがあります。ただし都内は公共交通が充実しており、10年コストで比較するとカーシェアが安くなるケースが大多数です。" },
-  { q: "カーシェアとレンタカーはどう違いますか？", a: "カーシェアは近所の駐車場から15分単位で借りられ、ガソリン代・保険込みです。レンタカーは営業所への往復が必要で最短数時間単位。日常的な短時間利用にはカーシェアが、長距離・長時間利用にはレンタカーが向いています。" },
-  { q: "子育て中でも車なしで生活できますか？", a: "乳幼児期は移動が大変なため車が役立つ場面もありますが、都内であればカーシェアで対応できるケースがほとんどです。月4〜8日程度の利用なら、カーシェアの方が10年で100〜200万円安くなることも珍しくありません。" },
-  { q: "電気自動車（EV）の場合はどう計算すればよいですか？", a: "EVは初期費用がやや高め（400〜600万円）ですが、ガソリン代がかからずランニングコストが下がります。本ツールはガソリン車ベースの試算のため、EVをご検討の場合は各メーカーのシミュレーターも合わせてご確認ください。" },
-  { q: "計算に含まれていない費用はありますか？", a: "本ツールでは高速料金・有料駐車場・洗車代・カー用品費・事故修理費などは含まれていません。また中古車の状態によっては整備費用が増加する場合があります。" },
-];
-
-/** 画面に出しているFAQと同じ配列から生成する（表示と構造化データがズレないように） */
-const carJsonLd = {
-  "@context": "https://schema.org",
-  "@graph": [
-    {
-      "@type": "WebApplication",
-      name: "都内で車は持つべき？10年コスト診断",
-      applicationCategory: "FinanceApplication",
-      operatingSystem: "Web",
-      offers: { "@type": "Offer", price: "0", priceCurrency: "JPY" },
-      description: "カーシェア・中古車・新車の10年総コストを比較できる無料ツール。",
-    },
-    {
-      "@type": "FAQPage",
-      mainEntity: CAR_FAQ.map((f) => ({
-        "@type": "Question",
-        name: f.q,
-        acceptedAnswer: { "@type": "Answer", text: f.a },
-      })),
-    },
-  ],
-};
 
 function CarPageInner() {
   const router = useRouter();
@@ -239,7 +211,7 @@ function CarPageInner() {
 
   return (
     <>
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(carJsonLd) }} />
+      {/* 構造化データは app/car/layout.tsx（サーバー側）から出している */}
       <div className="min-h-screen bg-slate-900 text-white">
       {/* ブレッドクラム */}
       <div className="bg-slate-800 border-b border-slate-700">

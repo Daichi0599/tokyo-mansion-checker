@@ -1,4 +1,6 @@
 import type { Metadata } from "next";
+import JsonLd, { toolJsonLd } from "@/components/JsonLd";
+import { CAR_FAQ } from "@/lib/toolFaq";
 
 export const metadata: Metadata = {
   title: "都内で車は持つべき？10年コスト診断 | 30Lab",
@@ -23,6 +25,17 @@ export const metadata: Metadata = {
   },
 };
 
+const carJsonLd = toolJsonLd({
+  name: "都内で車は持つべき？10年コスト診断",
+  description: "カーシェア・中古車・新車の10年総コストを比較できる無料ツール。",
+  faq: CAR_FAQ,
+});
+
 export default function CarLayout({ children }: { children: React.ReactNode }) {
-  return <>{children}</>;
+  return (
+    <>
+      <JsonLd data={carJsonLd} />
+      {children}
+    </>
+  );
 }

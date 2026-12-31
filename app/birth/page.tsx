@@ -1,5 +1,7 @@
 "use client";
 
+import { BIRTH_FAQ as FAQ } from "@/lib/toolFaq";
+
 import { useState, Suspense } from "react";
 import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
@@ -71,57 +73,6 @@ const TIMELINE = [
     ],
   },
 ];
-
-const FAQ = [
-  {
-    q: "東京で出産するといくらかかりますか？",
-    a: "正常分娩で総額60〜70万円、無痛分娩や人気の産院だと130〜150万円が目安です。出産育児一時金50万円が直接支払われるため、窓口での自己負担は正常分娩なら10〜20万円、無痛分娩なら80〜100万円程度になります（東京都の無痛分娩助成を使える場合は、後日さらに最大10万円が戻ります）。",
-  },
-  {
-    q: "東京都の無痛分娩の助成は、いくら・誰がもらえますか？",
-    a: "2025年10月1日以降に出産した都民が対象で、助成額は最大10万円です。条件は、①東京都が公表する「対象医療機関」で出産したこと、②硬膜外麻酔などによる無痛分娩であること、③都内の自治体で妊娠届出をして母子健康手帳の交付を受け、申請日まで都内に住民登録があることです。申請は出産日の翌日から1年以内に電子申請（郵送不可）で、領収書・明細書に「無痛分娩費用」の金額が必要です。室料差額や食事代は対象外で、窓口では差し引かれず後日の振込になります。",
-  },
-  {
-    q: "出産費用の無償化や、一時金の「75万円」はもう決まったのですか？",
-    a: "決まっていません。2026年に正常分娩を公的医療保険の対象にする改正法が成立し、公布から2年以内に施行されます。全国一律の価格（基本単価）は厚生労働省が検討中で、施行日も未確定です。日本産婦人科医会は標準的な分娩の給付水準を「75万円以上」にするよう求めていますが、あくまで要望の段階です。決まった内容は、このツールにも反映します（2026年10月時点）。",
-  },
-  {
-    q: "無痛分娩は追加でいくらかかりますか？",
-    a: "無痛分娩の加算だけで10〜20万円が一般的です。ただし無痛分娩を扱う産院は総額の設定自体が高めのことが多く、結果として正常分娩より50〜80万円高くなるケースがよくあります。",
-  },
-  {
-    q: "帝王切開だと費用は高くなりますか？",
-    a: "手術自体は健康保険の適用対象になり、高額療養費制度も使えるため、自己負担が跳ね上がることはありません。入院日数が伸びるぶん室料差額などが増えますが、正常分娩と大きく変わらないか、むしろ安く済むこともあります。",
-  },
-  {
-    q: "育児休業給付金はいくらもらえますか？",
-    a: "休業開始前の賃金をもとに、最初の180日は67%、それ以降は50%が支給されます。月額には上限があり、2025年時点でおおむね月31万円（67%期間）が上限です。また産休・育休中は社会保険料が免除されるため、手取りベースでは休業前の8割前後になることが多いです。",
-  },
-  {
-    q: "申請を忘れて損することはありますか？",
-    a: "あります。児童手当は申請した月の翌月分からの支給で、遡ってはもらえません。018サポートも年1回の申請制です。出産・子育て応援ギフトも面談や申請が前提のため、自動では受け取れません。",
-  },
-];
-
-const articleJsonLd = {
-  "@context": "https://schema.org",
-  "@type": "WebApplication",
-  name: "出産費用シミュレーター（東京版）",
-  applicationCategory: "FinanceApplication",
-  operatingSystem: "Web",
-  offers: { "@type": "Offer", price: "0", priceCurrency: "JPY" },
-  description: "東京で出産する場合の費用と、もらえる給付金の収支を試算できる無料ツール。",
-};
-
-const faqJsonLd = {
-  "@context": "https://schema.org",
-  "@type": "FAQPage",
-  mainEntity: FAQ.map((f) => ({
-    "@type": "Question",
-    name: f.q,
-    acceptedAnswer: { "@type": "Answer", text: f.a },
-  })),
-};
 
 /* ───────── UI ───────── */
 
@@ -222,9 +173,7 @@ function BirthCostPageInner() {
 
   return (
     <main className="min-h-screen bg-slate-900 text-white">
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(articleJsonLd) }} />
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd) }} />
-
+      {/* 構造化データは app/birth/layout.tsx（サーバー側）から出している */}
       <div className="max-w-2xl mx-auto px-4 py-6 space-y-8">
         <nav className="text-xs text-slate-400 flex items-center gap-1">
           <Link href="/" className="hover:text-pink-300">ホーム</Link>

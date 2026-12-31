@@ -3,6 +3,7 @@ import { Suspense } from "react";
 import Link from "next/link";
 import CheckPageTabs from "@/components/CheckPageTabs";
 import { CheckPlanBanner, CheckPlanBridgeCta } from "@/components/CheckPlanBridge";
+import JsonLd, { toolJsonLd } from "@/components/JsonLd";
 
 export const metadata: Metadata = {
   title: "物件診断 | 坪単価・管理費・10年後まで即チェック — 30Lab",
@@ -22,9 +23,16 @@ export const metadata: Metadata = {
   },
 };
 
+const checkJsonLd = toolJsonLd({
+  name: "物件診断",
+  description:
+    "物件のスペックを入力するだけで、坪単価のエリア相場比較・管理費の適正チェック・10年後の推定売却価格を確認できる無料ツール。",
+});
+
 export default function CheckPage() {
   return (
     <div className="min-h-screen bg-slate-900 text-white">
+      <JsonLd data={checkJsonLd} />
 
       {/* ブレッドクラム */}
       <nav className="bg-slate-800 border-b border-slate-700 px-4 py-2.5">

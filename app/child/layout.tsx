@@ -1,4 +1,6 @@
 import type { Metadata } from "next";
+import JsonLd, { toolJsonLd } from "@/components/JsonLd";
+import { CHILD_FAQ } from "@/lib/toolFaq";
 
 export const metadata: Metadata = {
   title: "子育て総費用シミュレーター | 0歳〜大学卒業まで無料試算【30Lab】",
@@ -24,6 +26,18 @@ export const metadata: Metadata = {
   },
 };
 
+const childJsonLd = toolJsonLd({
+  name: "子育て総費用シミュレーター",
+  description:
+    "0歳から大学卒業までの子育て費用と、児童手当・018サポートを含めた実質負担を試算できる無料ツール。",
+  faq: CHILD_FAQ,
+});
+
 export default function ChildLayout({ children }: { children: React.ReactNode }) {
-  return <>{children}</>;
+  return (
+    <>
+      <JsonLd data={childJsonLd} />
+      {children}
+    </>
+  );
 }

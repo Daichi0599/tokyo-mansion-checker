@@ -3,6 +3,7 @@
 import { useState, useMemo, useRef } from "react";
 import Link from "next/link";
 import { sendGAEvent } from "@next/third-parties/google";
+import { LOAN_FAQ } from "@/lib/toolFaq";
 
 function calcMonthly(loan: number, ratePercent: number, years: number): number {
   if (ratePercent === 0) return loan / (years * 12);
@@ -384,6 +385,22 @@ export default function LoanSimulatorPage() {
             <li>• 変動金利の場合、将来の金利変動により月返済額は変わります</li>
           </ul>
         </div>
+
+        {/* よくある質問（構造化データと同じ配列から描画している） */}
+        <section className="mb-6">
+          <h2 className="text-sm font-black text-white mb-3">よくある質問</h2>
+          <div className="bg-slate-800 rounded-2xl border border-slate-700 px-5 divide-y divide-slate-700">
+            {LOAN_FAQ.map((f) => (
+              <details key={f.q} className="py-4 group">
+                <summary className="text-sm font-bold text-white cursor-pointer list-none flex items-start justify-between gap-3">
+                  <span>{f.q}</span>
+                  <span className="text-slate-400 shrink-0 group-open:rotate-180 transition-transform">▼</span>
+                </summary>
+                <p className="text-sm text-slate-300 leading-relaxed mt-2">{f.a}</p>
+              </details>
+            ))}
+          </div>
+        </section>
 
         {/* 関連記事 */}
         <section>
