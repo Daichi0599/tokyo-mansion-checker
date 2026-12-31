@@ -350,6 +350,7 @@ export default function LoanSimulatorPage() {
             ? "年収は初回は全額を本人分とし、保存済みの内訳があれば同じ割合で振り分けます。次の画面で変更できます。"
             : "年収は次の画面で入力できます。保存済みの年収はそのまま使います。"}</p>
           <button type="button" onClick={continuePlan} className="w-full rounded-xl bg-blue-600 hover:bg-blue-500 py-3 text-sm font-bold">この条件で家計を診断する →</button>
+          <Link className="mt-3 block text-sm text-blue-300 underline underline-offset-4" href="/articles/ikukyu-jutaku-loan">給付金が入るまでの数か月を、貯金で払えるか計算する →</Link>
           {saveError && <p role="alert" className="text-sm mt-2">条件を保存できませんでした。<Link className="underline" href="/plan">手入力で診断する</Link></p>}
         </section>
 

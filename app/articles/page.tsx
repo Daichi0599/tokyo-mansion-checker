@@ -129,6 +129,14 @@ const GROUPS: { heading: string; lead: string; articles: Article[] }[] = [
     lead: "出産でいくら出ていき、いくら戻るのか。育てるのに何がかかるのか。住居費と並行して考える必要があるもの。",
     articles: [
       {
+        href: "/articles/ikukyu-jutaku-loan",
+        emoji: "🍼",
+        title: "育休中の住宅ローン、給付金が入るまで払える？ 夫は何か月休めるか計算",
+        description:
+          "給付金の最初の入金は、夫で3か月目、妻で5か月目あたりが目安。それまでを貯金で越えられるかを、月ごとの残高で確かめられます。",
+        tag: "育休×住宅",
+      },
+      {
         href: "/articles/shussan-junbi-otto",
         emoji: "🤰",
         title: "夫がやる出産準備ジャーニー｜妊娠判明から1歳まで、お金で先回りすること",

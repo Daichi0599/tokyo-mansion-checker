@@ -52,9 +52,9 @@ export const BIRTH_GIFT = 10;
 /** 妊婦健診費補助（14回分の券）*/
 export const CHECKUP_SUBSIDY = 10;
 
-/** 育児休業給付金の月額上限（概算）。毎年8月に改定されるため目安値 */
-const IKUKYU_CAP_67 = 31;
-const IKUKYU_CAP_50 = 23;
+/** 育児休業給付金の月額上限（2027年7月まで・30日分）。毎年8月に改定される */
+const IKUKYU_CAP_67 = 33.2;
+const IKUKYU_CAP_50 = 24.8;
 
 /** 出産期の計算に必要な入力だけを切り出したもの（/birth はこれだけを使う） */
 export interface BirthInput {

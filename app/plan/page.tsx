@@ -34,7 +34,7 @@ function isEntryIntent(value: string | null): value is EntryIntent {
 }
 
 function planEntrySource(value: string | null) {
-  return value === "loan" || value === "home_car" || value === "shared_household_article" ? value : "direct";
+  return value === "loan" || value === "home_car" || value === "leave_loan" || value === "shared_household_article" ? value : "direct";
 }
 
 function PlanPageInner() {
