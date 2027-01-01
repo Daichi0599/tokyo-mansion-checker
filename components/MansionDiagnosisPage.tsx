@@ -26,13 +26,13 @@ const mogeCtaByLevel: Record<string, { title: string; desc: string; cta: string 
     cta:   "今すぐ無料で最安金利を確認する →",
   },
   caution: {
-    title: "安全圏です！金利を0.3%下げると毎月どれだけ楽になる？",
+    title: "金利を0.3%下げると、毎月どれだけ楽になる？",
     desc:  "今の条件は良好ですが、金利改善でさらに余裕が生まれます。銀行は自分から最安金利を提示しません。無料の一括比較で、あなたに合う最安ローンを見つけましょう。",
     cta:   "今すぐ無料で最安金利を確認する →",
   },
   warning: {
-    title: "金利を下げるだけで、今の返済比率が安全圏に入る可能性があります",
-    desc:  "今の返済比率はやや高めですが、金利の下げ幅次第で安全圏に改善できます。銀行1行だけの提示を鵜呑みにするのはリスクがあります。複数行を無料で一括比較してみましょう。",
+    title: "金利を下げると、今の返済比率も下がります",
+    desc:  "今の返済比率はやや高めですが、金利が下がれば、そのぶん軽くなります。銀行1行だけの提示を鵜呑みにするのはリスクがあります。複数行を無料で一括比較してみましょう。",
     cta:   "無料で金利を最適化して返済を減らす →",
   },
   danger: {
@@ -165,7 +165,7 @@ export default function Home() {
 
       {/* ブレッドクラム */}
       <nav className="bg-slate-800 border-b border-slate-700 px-4 py-2.5">
-        <div className="max-w-2xl mx-auto flex items-center gap-2 text-xs text-slate-400">
+        <div className="page-w flex items-center gap-2 text-xs text-slate-400">
           <Link href="/" className="hover:text-slate-200 transition-colors">30Lab</Link>
           <span>/</span>
           <span className="text-slate-200">マンション購入診断</span>
@@ -173,7 +173,7 @@ export default function Home() {
       </nav>
 
       {fromPlan && profile && (
-        <div className="max-w-2xl mx-auto px-4 pt-4">
+        <div className="page-w px-4 pt-4">
           <div className="flex items-center justify-between gap-3 bg-indigo-500/10 border border-indigo-500/30 rounded-xl px-4 py-2.5">
             <p className="text-xs text-indigo-300">『わが家のプラン』の内容を表示しています</p>
             <Link href="/plan/result" className="text-xs font-bold text-indigo-300 hover:text-indigo-200 shrink-0 whitespace-nowrap">
@@ -183,12 +183,12 @@ export default function Home() {
         </div>
       )}
 
-      <div className="max-w-2xl mx-auto px-4 py-6 space-y-8">
+      <div className="page-w tool-page tool-page-long px-4 py-6 space-y-8 lg:py-10">
 
         {/* ─── 1. ヒーローセクション ───
             モバイル(375px)で最初の入力欄が y=775px にあり、1画面スクロールしないと
             診断を始められなかった。ヒーローを削って入力欄をファーストビューに入れている。 */}
-        <header className="text-center space-y-4">
+        <header className="tool-head text-center space-y-4">
 
 
           {/* メインキャッチ */}
@@ -271,7 +271,7 @@ export default function Home() {
                 <LogicPoint
                   step="①"
                   title="住居費負担率（ローン＋管理費）"
-                  desc="月々の返済額と管理費・修繕積立金の合計が、世帯年収の25%以内を「安全圏」として算出（標準設定）。30%が背伸び圏、35%超が注意圏の目安です。フォームの「詳細設定」で安全ラインと年収倍率の上限を変えられます。"
+                  desc="月々の返済額と管理費・修繕積立金の合計が、世帯年収の25%以内に収まる価格を算出（標準設定）。30%が背伸び圏、35%超が注意圏の目安です。フォームの「詳細設定」で安全ラインと年収倍率の上限を変えられます。"
                 />
                 <LogicPoint
                   step="②"
@@ -474,7 +474,7 @@ export default function Home() {
         </section>
 
         {/* ─── フッター ─── */}
-        <footer className="text-center text-xs text-slate-400 pb-4 space-y-1">
+        <footer className="tool-after text-center text-xs text-slate-400 pb-4 space-y-1">
           <p>本ツールは参考情報の提供を目的としています。投資・金融アドバイスではありません。</p>
           <p>© 2026 30Lab</p>
         </footer>

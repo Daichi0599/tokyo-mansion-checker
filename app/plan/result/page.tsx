@@ -116,9 +116,29 @@ export default function PlanResultPage() {
 
   const annualNetBonus = householdAnnualNetBonus(profile);
 
+  // スマホでは折りたたみ、PCでは図の右に出す
+  const breakdown = (
+      <div className="mt-2 grid gap-x-8 gap-y-5 sm:grid-cols-2">
+        {scenarios.map((s) => (
+          <dl key={s.id}>
+            <div className="flex justify-between border-b border-slate-600 py-1.5 font-bold text-white">
+              <dt>{s.label}</dt>
+              <dd className="tabular-nums">手取り {s.monthlyIncome}万円</dd>
+            </div>
+            {s.costs.filter((c) => c.amount > 0).map((c) => (
+              <div key={c.label} className="flex justify-between py-1 text-slate-300">
+                <dt>{c.label}</dt>
+                <dd className="tabular-nums">{Math.round(c.amount * 10) / 10}万円</dd>
+              </div>
+            ))}
+          </dl>
+        ))}
+      </div>
+  );
+
   return (
     <div className="min-h-screen bg-slate-900 text-white">
-      <div className="max-w-2xl mx-auto px-4 py-8 space-y-6">
+      <div className="page-w px-4 py-8 space-y-6">
         <nav className="flex items-center gap-1.5 text-sm text-slate-400">
           <Link href="/" className="hover:text-blue-300">ホーム</Link>
           <span>/</span>
@@ -129,32 +149,20 @@ export default function PlanResultPage() {
 
         <ResultSectionTracker section="scenarios">
           <section className="space-y-3">
-            <h1 className="text-2xl font-black leading-snug text-white">
+            <h1 className="text-2xl font-black leading-snug text-white lg:text-4xl lg:leading-tight">
               <span className="block">{scenarios.length === 1 ? (profile.car.plan === "none" ? "いまの暮らしは、" : "車の費用も入れると、") : <>{worst.monthlyBalance < 0 ? "いちばん苦しいのは" : "いちばん余裕が少ないのは"}<span className="inline-block">{scenarioName(worst)}。</span></>}</span>
               {worst.monthlyBalance < 0
                 ? <span className="block text-red-400">毎月{-worst.monthlyBalance}万円足りない。</span>
                 : <span className="block">{scenarios.length > 1 && "それでも"}毎月{worst.monthlyBalance}万円残る。</span>}
             </h1>
+            <div className="space-y-3 lg:grid lg:grid-cols-[minmax(0,1.25fr)_minmax(0,1fr)] lg:items-start lg:gap-x-12 lg:space-y-0 lg:pt-4">
             <HouseholdTowers scenarios={scenarios} />
-            <details className="text-sm">
+            <div className="hidden text-sm lg:block">{breakdown}</div>
+            <details className="text-sm lg:hidden">
               <summary className="cursor-pointer font-bold text-blue-400">費目ごとの金額を見る</summary>
-              <div className="mt-2 grid gap-x-8 gap-y-5 sm:grid-cols-2">
-                {scenarios.map((s) => (
-                  <dl key={s.id}>
-                    <div className="flex justify-between border-b border-slate-600 py-1.5 font-bold text-white">
-                      <dt>{s.label}</dt>
-                      <dd className="tabular-nums">手取り {s.monthlyIncome}万円</dd>
-                    </div>
-                    {s.costs.filter((c) => c.amount > 0).map((c) => (
-                      <div key={c.label} className="flex justify-between py-1 text-slate-300">
-                        <dt>{c.label}</dt>
-                        <dd className="tabular-nums">{Math.round(c.amount * 10) / 10}万円</dd>
-                      </div>
-                    ))}
-                  </dl>
-                ))}
-              </div>
+              {breakdown}
             </details>
+            </div>
             <p className="text-xs leading-relaxed text-slate-400">
               残りは、手取り月収から住居費・生活費・車・積立などを引いた額です。手取りは年収帯ごとの概算で、
               {annualNetBonus > 0 ? `ボーナス（手取りで年 約${annualNetBonus}万円）は含めていません。` : "ボーナスは含めていません。"}
@@ -165,6 +173,7 @@ export default function PlanResultPage() {
           </section>
         </ResultSectionTracker>
 
+        <div className="space-y-6 lg:grid lg:grid-cols-2 lg:items-start lg:gap-12 lg:space-y-0 lg:py-6">
         <ResultSectionTracker section="comparison">
           <ScenarioComparison wishScenarios={scenarios} safePlan={safePlan} safeScenarios={safeScenarios} />
         </ResultSectionTracker>
@@ -172,6 +181,7 @@ export default function PlanResultPage() {
         <ResultSectionTracker section="wealth">
           <WealthProjectionSection profile={profile} safePlan={safePlan ?? undefined} />
         </ResultSectionTracker>
+        </div>
 
         <ResultSectionTracker section="recommendations">
           <RecommendationList recommendations={recommendations} />

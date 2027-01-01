@@ -177,7 +177,7 @@ function CarPageInner() {
       <div className="min-h-screen bg-slate-900 text-white">
       {/* ブレッドクラム */}
       <div className="bg-slate-800 border-b border-slate-700">
-        <div className="max-w-2xl mx-auto px-4 py-3 flex items-center gap-2 text-xs text-slate-400">
+        <div className="page-w px-4 py-3 flex items-center gap-2 text-xs text-slate-400">
           <Link href="/" className="hover:text-slate-300 transition-colors">ホーム</Link>
           <span>/</span>
           <span>車コスト診断</span>
@@ -185,7 +185,7 @@ function CarPageInner() {
       </div>
 
       {fromPlan && profile && (
-        <div className="max-w-2xl mx-auto px-4 pt-4">
+        <div className="page-w px-4 pt-4">
           <div className="flex items-center justify-between gap-3 bg-indigo-500/10 border border-indigo-500/30 rounded-xl px-4 py-2.5">
             <p className="text-xs text-indigo-300">『わが家のプラン』の内容を表示しています</p>
             <Link href="/plan/result" className="text-xs font-bold text-indigo-300 hover:text-indigo-200 shrink-0 whitespace-nowrap">
@@ -195,10 +195,10 @@ function CarPageInner() {
         </div>
       )}
 
-      <div className="max-w-2xl mx-auto px-4 py-10 space-y-8">
+      <div className="page-w tool-page px-4 py-10 space-y-8">
 
         {/* ─── ヘッダー ─── */}
-        <header className="space-y-5 text-center">
+        <header className="tool-head space-y-5 text-center">
           <div className="flex flex-wrap gap-2 justify-center">
             {["アラサー共働き向け", "都内在住", "10年コスト比較"].map((tag) => (
               <span key={tag} className="text-xs font-semibold bg-blue-500/15 text-blue-300 px-3 py-1 rounded-full border border-blue-500/25">
@@ -221,7 +221,7 @@ function CarPageInner() {
         </header>
 
         {/* ─── この診断でわかること ─── */}
-        <section>
+        <section className="tool-about">
           <div className="text-center mb-5">
             <h2 className="text-lg font-extrabold text-white">この診断でわかること</h2>
             <p className="text-xs text-slate-400 mt-1">都内の車にまつわる「本当のコスト」を可視化します</p>
@@ -235,7 +235,7 @@ function CarPageInner() {
         </section>
 
         {/* ─── 計算の考え方 ─── */}
-        <section className="bg-slate-800 rounded-2xl border border-slate-700 p-6 space-y-5">
+        <section className="tool-about bg-slate-800 rounded-2xl border border-slate-700 p-6 space-y-5">
           <div>
             <p className="text-xs font-bold text-blue-400 uppercase tracking-wide mb-1">計算の考え方</p>
             <h2 className="text-base font-extrabold text-white">「所有コスト」と「利用コスト」を正しく比較します</h2>
@@ -256,7 +256,7 @@ function CarPageInner() {
         </section>
 
         {/* ─── 入力フォーム ─── */}
-        <section className="bg-slate-800 rounded-2xl border border-slate-700 p-6 space-y-5">
+        <section className="tool-form tool-form-sticky bg-slate-800 rounded-2xl border border-slate-700 p-6 space-y-5">
           <div>
             <p className="text-xs font-bold text-blue-400 uppercase tracking-wide mb-1">STEP 1</p>
             <h2 className="text-base font-extrabold text-white">利用状況を入力してください</h2>
@@ -460,14 +460,14 @@ function CarPageInner() {
         )}
 
         {/* ─── 注意書き ─── */}
-        <div className="rounded-xl bg-blue-500/10 border border-blue-500/20 px-4 py-3">
+        <div className="tool-after rounded-xl bg-blue-500/10 border border-blue-500/20 px-4 py-3">
           <p className="text-xs text-blue-300 leading-relaxed">
             <strong>簡易診断について：</strong>本ツールはあくまで参考情報です。カーシェアの実際の料金・中古車の状態・保険内容・ガソリン代などにより総コストは変動します。
           </p>
         </div>
 
         {/* ─── FAQ ─── */}
-        <section className="bg-slate-800 rounded-2xl border border-slate-700 px-6 py-6">
+        <section className="tool-after bg-slate-800 rounded-2xl border border-slate-700 px-6 py-6">
           <h2 className="text-base font-extrabold text-white mb-1 text-center">よくある質問</h2>
           <p className="text-xs text-slate-400 mb-5 text-center">車コスト診断についてよく寄せられる疑問にお答えします</p>
           {CAR_FAQ.map((f) => (
@@ -476,7 +476,7 @@ function CarPageInner() {
         </section>
 
         {/* ─── 関連リンク ─── */}
-        <section className="bg-slate-800 rounded-2xl border border-slate-700 p-5 space-y-3">
+        <section className="tool-after bg-slate-800 rounded-2xl border border-slate-700 p-5 space-y-3">
           <h3 className="text-xs font-bold text-slate-500 uppercase tracking-widest">30Labの他の診断ツール</h3>
           <Link href="/" className="flex items-center gap-3 p-3 rounded-xl border border-slate-700 hover:border-slate-500 transition-colors group">
             <div>
@@ -495,7 +495,7 @@ function CarPageInner() {
         </section>
 
         {/* ─── フッター ─── */}
-        <footer className="text-center text-xs text-slate-400 pb-4 space-y-1">
+        <footer className="tool-after text-center text-xs text-slate-400 pb-4 space-y-1">
           <p>本ツールは参考情報の提供を目的としています。</p>
           <p>© 2026 30Lab</p>
         </footer>

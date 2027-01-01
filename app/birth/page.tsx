@@ -175,7 +175,8 @@ function BirthCostPageInner() {
   return (
     <main className="min-h-screen bg-slate-900 text-white">
       {/* 構造化データは app/birth/layout.tsx（サーバー側）から出している */}
-      <div className="max-w-2xl mx-auto px-4 py-6 space-y-8">
+      <div className="page-w tool-page px-4 py-6 space-y-8">
+        <div className="tool-head space-y-8">
         <nav className="text-xs text-slate-400 flex items-center gap-1">
           <Link href="/" className="hover:text-pink-300">ホーム</Link>
           <span>/</span>
@@ -200,9 +201,10 @@ function BirthCostPageInner() {
             費用だけでなく、<strong className="text-white">もらえる給付金</strong>まで差し引きした収支を出します。無痛分娩・帝王切開・育休の長さにも対応。
           </p>
         </header>
+        </div>
 
         {/* 入力 */}
-        <section className="bg-slate-800 rounded-2xl border border-slate-700 p-5 space-y-5">
+        <section className="tool-form tool-form-sticky bg-slate-800 rounded-2xl border border-slate-700 p-5 space-y-5">
           <Field
             label="分娩方法・産院"
             hint={`出産育児一時金${BIRTH_LUMP_SUM}万円はあとで自動的に差し引きます`}

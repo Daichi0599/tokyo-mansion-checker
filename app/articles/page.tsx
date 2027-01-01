@@ -306,14 +306,14 @@ export default function ArticlesIndexPage() {
   return (
     <main className="min-h-screen bg-slate-900 text-white">
       <div className="bg-slate-800 border-b border-slate-700">
-        <div className="max-w-2xl mx-auto px-4 py-3 flex items-center gap-2 text-xs text-slate-400">
+        <div className="page-w px-4 py-3 flex items-center gap-2 text-xs text-slate-400">
           <Link href="/" className="hover:text-slate-200 transition-colors">ホーム</Link>
           <span>/</span>
           <span>決断ノート</span>
         </div>
       </div>
 
-      <div className="max-w-2xl mx-auto px-4 py-10">
+      <div className="page-w px-4 py-10">
         <div className="mb-8">
           <p className="text-xs font-bold text-blue-400 uppercase tracking-widest mb-2">NOTES</p>
           <h1 className="text-2xl font-black text-white mb-3">30代の決断ノート</h1>
@@ -324,7 +324,7 @@ export default function ArticlesIndexPage() {
         </div>
 
         {/* ツール導線。読むより先に自分の数字を出したい人向け */}
-        <div className="grid grid-cols-2 gap-2 mb-10">
+        <div className="grid grid-cols-2 gap-2 mb-10 lg:grid-cols-4">
           {TOOLS.map((t) => (
             <Link
               key={t.href}
@@ -342,7 +342,7 @@ export default function ArticlesIndexPage() {
         <section className="mb-10 rounded-2xl border border-blue-500/20 bg-slate-800 p-5">
           <p className="text-xs font-bold text-blue-300 mb-1">いま迷っている人へ</p>
           <h2 className="text-lg font-black text-white mb-4">決める順番から読める6本</h2>
-          <div className="grid gap-2 sm:grid-cols-2">
+          <div className="grid gap-2 sm:grid-cols-2 lg:grid-cols-3">
             {CURRENT_DECISIONS.map((article) => (
               <Link
                 key={article.href}
@@ -361,7 +361,7 @@ export default function ArticlesIndexPage() {
               <h2 className="text-lg font-black text-white mb-1.5">{group.heading}</h2>
               <p className="text-sm text-slate-400 leading-relaxed mb-4">{group.lead}</p>
 
-              <div className="space-y-3">
+              <div className="grid gap-3 lg:grid-cols-2">
                 {group.articles.map((article) => (
                   <a
                     key={article.href}

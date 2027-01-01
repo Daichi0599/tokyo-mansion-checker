@@ -166,7 +166,7 @@ function SubsidySection({ result, input }: { result: ChildResult | null; input: 
   const netCost = result ? Math.max(0, result.grandTotal - raisingSupport) : null;
 
   return (
-    <section className="bg-slate-800 rounded-2xl border border-slate-700 px-6 py-6 space-y-5">
+    <section className="tool-about bg-slate-800 rounded-2xl border border-slate-700 px-6 py-6 space-y-5">
       <div>
         <p className="text-xs font-bold text-emerald-400 uppercase tracking-wide mb-1">補助金・支援制度</p>
         <h2 className="text-base font-extrabold text-white">もらえる補助金・支援制度（2024年度版）</h2>
@@ -381,7 +381,7 @@ function ChildCostPageInner() {
       <div className="min-h-screen bg-slate-900 text-white">
       {/* ブレッドクラム */}
       <div className="bg-slate-800 border-b border-slate-700">
-        <div className="max-w-2xl mx-auto px-4 py-3 flex items-center gap-2 text-xs text-slate-400">
+        <div className="page-w px-4 py-3 flex items-center gap-2 text-xs text-slate-400">
           <Link href="/" className="hover:text-slate-300 transition-colors">ホーム</Link>
           <span>/</span>
           <span>子育て費用試算</span>
@@ -389,7 +389,7 @@ function ChildCostPageInner() {
       </div>
 
       {fromPlan && profile && (
-        <div className="max-w-2xl mx-auto px-4 pt-4">
+        <div className="page-w px-4 pt-4">
           <div className="flex items-center justify-between gap-3 bg-indigo-500/10 border border-indigo-500/30 rounded-xl px-4 py-2.5">
             <p className="text-xs text-indigo-300">『わが家のプラン』の内容を表示しています</p>
             <Link href="/plan/result" className="text-xs font-bold text-indigo-300 hover:text-indigo-200 shrink-0 whitespace-nowrap">
@@ -399,10 +399,10 @@ function ChildCostPageInner() {
         </div>
       )}
 
-      <div className="max-w-2xl mx-auto px-4 py-10 space-y-8">
+      <div className="page-w tool-page px-4 py-10 space-y-8">
 
         {/* ─── ヘッダー ─── */}
-        <header className="space-y-5 text-center">
+        <header className="tool-head space-y-5 text-center">
           <div className="space-y-3">
             <h1 className="text-2xl sm:text-3xl font-extrabold text-white leading-tight">
               子育て総費用<br />
@@ -416,7 +416,7 @@ function ChildCostPageInner() {
         </header>
 
         {/* ─── この診断でわかること ─── */}
-        <section>
+        <section className="tool-about">
           <div className="text-center mb-5">
             <h2 className="text-lg font-extrabold text-white">この診断でわかること</h2>
             <p className="text-xs text-slate-400 mt-1">教育費の「全体像」を把握して、住宅ローンとの両立を判断できます</p>
@@ -430,7 +430,7 @@ function ChildCostPageInner() {
         </section>
 
         {/* ─── 計算の考え方 ─── */}
-        <section className="bg-slate-800 rounded-2xl border border-slate-700 p-6 space-y-5">
+        <section className="tool-about bg-slate-800 rounded-2xl border border-slate-700 p-6 space-y-5">
           <div>
             <p className="text-xs font-bold text-blue-400 uppercase tracking-wide mb-1">計算の考え方</p>
             <h2 className="text-base font-extrabold text-white">「フェーズ別コスト」で教育費の全体像を把握します</h2>
@@ -451,7 +451,7 @@ function ChildCostPageInner() {
         </section>
 
         {/* ─── 入力フォーム ─── */}
-        <section id="form" className="bg-slate-800 rounded-2xl border border-slate-700 px-6 py-6 space-y-5">
+        <section id="form" className="tool-form bg-slate-800 rounded-2xl border border-slate-700 px-6 py-6 space-y-5">
           <div>
             <p className="text-xs font-bold text-blue-400 uppercase tracking-wide mb-1">条件を入力</p>
             <h2 className="text-base font-extrabold text-white">お子さんの教育プランを選択してください</h2>
@@ -763,7 +763,7 @@ function ChildCostPageInner() {
         )}
 
         {/* ─── 学資保険・NISA ─── */}
-        <section className="bg-slate-800 rounded-2xl border border-slate-700 p-6 space-y-5">
+        <section className="tool-about bg-slate-800 rounded-2xl border border-slate-700 p-6 space-y-5">
           <div>
             <p className="text-xs font-bold text-blue-400 uppercase tracking-wide mb-1">教育費の準備方法</p>
             <h2 className="text-base font-extrabold text-white">積立は早く始めるほど有利です</h2>
@@ -785,7 +785,7 @@ function ChildCostPageInner() {
         <SubsidySection result={result} input={input} />
 
         {/* ─── FAQ ─── */}
-        <section className="bg-slate-800 rounded-2xl border border-slate-700 px-6 py-6">
+        <section className="tool-after bg-slate-800 rounded-2xl border border-slate-700 px-6 py-6">
           <h2 className="text-base font-extrabold text-white mb-1 text-center">よくある質問</h2>
           <p className="text-xs text-slate-400 mb-5 text-center">子育て費用診断についてよく寄せられる疑問にお答えします</p>
           {CHILD_FAQ.map((f) => (

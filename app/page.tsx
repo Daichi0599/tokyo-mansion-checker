@@ -63,9 +63,9 @@ export default function HomePage() {
     <main className="min-h-screen">
       <EventCosts />
 
-      <section className="mx-auto max-w-xl px-4 py-14">
+      <section className="page-w px-4 py-14 page-narrow">
         <h2 className={HEADING}>年収や貯金も入れて考える</h2>
-        <ul>
+        <ul className="lg:grid lg:grid-cols-2 lg:gap-x-12">
           {SITUATIONS.map((s) => (
             <li key={s.intent}><Link href={`/plan?intent=${s.intent}`} className={LINK_ROW}>{s.label}</Link></li>
           ))}
@@ -75,22 +75,22 @@ export default function HomePage() {
         </p>
       </section>
 
-      <section className="bg-[var(--pale)] px-4 py-10">
-        <div className="mx-auto max-w-xl">
+      <section className="bg-[var(--pale)] px-4 py-10 lg:px-0">
+        <div className="page-w page-narrow">
           <h2 className={HEADING}>ひとつだけ計算する</h2>
-          <ul className="grid grid-cols-2 gap-1 sm:grid-cols-3">
+          <ul className="grid grid-cols-2 gap-1 sm:grid-cols-3 lg:grid-cols-6 lg:gap-2">
             {TOOLS.map((tool) => (
               <li key={tool.href}>
-                <Link href={tool.href} className="flex min-h-16 items-end bg-white p-3 font-extrabold leading-tight hover:bg-[var(--main)] hover:text-white">{tool.title}</Link>
+                <Link href={tool.href} className="flex min-h-16 items-end lg:min-h-24 bg-white p-3 font-extrabold leading-tight hover:bg-[var(--main)] hover:text-white">{tool.title}</Link>
               </li>
             ))}
           </ul>
         </div>
       </section>
 
-      <section className="mx-auto max-w-xl px-4 py-14">
+      <section className="page-w px-4 py-14 page-narrow">
         <h2 className={HEADING}>30代の決断ノート</h2>
-        <ul>
+        <ul className="lg:grid lg:grid-cols-2 lg:gap-x-12">
           {ARTICLES.map((a) => (
             <li key={a.href}><Link href={a.href} className={LINK_ROW}>{a.title}</Link></li>
           ))}

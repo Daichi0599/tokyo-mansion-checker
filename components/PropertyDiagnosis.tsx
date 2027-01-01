@@ -156,9 +156,10 @@ export default function PropertyDiagnosis({ input, safePrice }: Props) {
         </p>
       </div>
 
-      <div className="px-6 py-5 space-y-4">
+      <div className={`px-6 py-5 space-y-4 ${result ? "tool-page" : ""}`}>
         {/* 入力フォーム */}
-        <div className="grid grid-cols-2 gap-3">
+        <div className="tool-form tool-form-sticky space-y-4">
+        <div className={`grid grid-cols-2 gap-3 ${result ? "" : "lg:grid-cols-4"}`}>
           {/* 物件価格 */}
           <div className="space-y-1">
             <label className="text-xs font-semibold text-slate-300">
@@ -239,10 +240,11 @@ export default function PropertyDiagnosis({ input, safePrice }: Props) {
         >
           この物件を診断する
         </button>
+        </div>
 
         {/* 診断結果 */}
         {result && futurePrice !== null && (
-          <div className="space-y-5 border-t border-slate-700 pt-5">
+          <div className="space-y-5 border-t border-slate-700 pt-5 lg:border-t-0 lg:pt-0">
             <p className="text-xl font-black leading-snug text-white">
               {priceVsAvg === null
                 ? "この物件を、10年後の推計と比べると"

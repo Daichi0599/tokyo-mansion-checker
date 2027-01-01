@@ -10,18 +10,16 @@ interface Props {
 }
 
 const levelConfig: Record<DiagnosisLevel, {
-  label: string;
   bg: string;
   border: string;
   text: string;
-  badge: string;
   gauge: string;
 }> = {
-  safe:     { label: "余裕あり",  bg: "bg-emerald-500/10", border: "border-emerald-500/40", text: "text-emerald-400", badge: "bg-emerald-500/20 text-emerald-300", gauge: "bg-emerald-400" },
-  caution:  { label: "安全圏",   bg: "bg-blue-500/10",    border: "border-blue-500/40",    text: "text-blue-400",    badge: "bg-blue-500/20 text-blue-300",    gauge: "bg-blue-400"    },
-  warning:  { label: "やや注意", bg: "bg-yellow-500/10",  border: "border-yellow-500/40",  text: "text-yellow-400",  badge: "bg-yellow-500/20 text-yellow-300",  gauge: "bg-yellow-400"  },
-  danger:   { label: "リスクあり", bg: "bg-orange-500/10", border: "border-orange-500/40", text: "text-orange-400",  badge: "bg-orange-500/20 text-orange-300",  gauge: "bg-orange-400"  },
-  critical: { label: "危険",     bg: "bg-red-500/10",     border: "border-red-500/40",     text: "text-red-400",     badge: "bg-red-500/20 text-red-300",     gauge: "bg-red-500"     },
+  safe:     { bg: "bg-emerald-500/10", border: "border-emerald-500/40", text: "text-emerald-400", gauge: "bg-emerald-400" },
+  caution:  { bg: "bg-blue-500/10",    border: "border-blue-500/40",    text: "text-blue-400",       gauge: "bg-blue-400"    },
+  warning:  { bg: "bg-yellow-500/10",  border: "border-yellow-500/40",  text: "text-yellow-400",   gauge: "bg-yellow-400"  },
+  danger:   { bg: "bg-orange-500/10", border: "border-orange-500/40", text: "text-orange-400",   gauge: "bg-orange-400"  },
+  critical: { bg: "bg-red-500/10",     border: "border-red-500/40",     text: "text-red-400",         gauge: "bg-red-500"     },
 };
 
 const colsClass: Record<number, string> = {
@@ -122,9 +120,6 @@ export default function PriceComparison({ input, defaultPrices }: Props) {
                   <span className="text-lg font-extrabold text-slate-100">
                     {m.price.toLocaleString()}
                     <span className="text-xs font-normal text-slate-400 ml-1">万円</span>
-                  </span>
-                  <span className={`text-xs font-bold px-2 py-0.5 rounded-full ${c.badge}`}>
-                    {c.label}
                   </span>
                 </div>
 

@@ -111,7 +111,7 @@ export default function RootLayout({
       >
         {/* グローバルナビゲーション */}
         <nav className="site-bar sticky top-0 z-50 border-b">
-          <div className="mx-auto flex max-w-2xl items-center justify-between px-4">
+          <div className="page-w flex items-center justify-between px-4">
             <Link href="/" className="py-3 text-lg font-extrabold">30Lab</Link>
             <div className="flex items-center text-xs sm:text-sm">
               {NAV.map(([href, label, name]) => (
@@ -123,7 +123,7 @@ export default function RootLayout({
         {children}
         {/* フッター */}
         <footer className="site-bar border-t">
-          <div className="max-w-2xl mx-auto px-4 py-8">
+          <div className="page-w px-4 py-8">
             <div className="flex flex-col sm:flex-row items-center justify-between gap-4">
               <div className="text-sm font-bold">30Lab</div>
               <nav className="flex items-center flex-wrap justify-center gap-4 text-xs">

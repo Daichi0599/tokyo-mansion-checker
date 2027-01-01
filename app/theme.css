@@ -207,3 +207,39 @@ input[type="range"], input[type="checkbox"], input[type="radio"] { accent-color:
 :focus-visible { outline: 3px solid var(--ink); outline-offset: 2px; }
 
 .site-bar, body .site-bar { background: var(--pale); color: var(--ink); border-color: transparent; }
+
+/*
+ * 横幅。スマホは1列のまま、PC（1024px以上）では広く使う。
+ * .tool-page の中は「左に入力、右に結果」。HTMLの順番はスマホの並びに合わせてある。
+ */
+.page-w { width: 100%; max-width: 42rem; margin-inline: auto; }
+@media (max-width: 1023px) { .page-narrow { max-width: 36rem; } }
+@media (min-width: 1024px) {
+  .page-w { max-width: 72rem; padding-inline: 2rem; }
+  .page-mid { max-width: 60rem; }
+  .tool-page {
+    display: grid;
+    grid-template-columns: 25rem minmax(0, 1fr);
+    grid-template-rows: repeat(30, auto) 1fr;
+    column-gap: 3rem;
+  }
+  .tool-page > * { grid-column: 2; min-width: 0; }
+  .tool-page > .tool-head { grid-column: 1 / -1; text-align: left; }
+  .tool-head :is(h1, p) { margin-inline: 0; }
+  .tool-head :is(h1, p) br { display: none; }
+  .tool-head h1 { font-size: 2.25rem; text-wrap: balance; word-break: auto-phrase; }
+  .tool-head > .flex-wrap { justify-content: flex-start; }
+  /* 余った高さは最後の1frの行が受け持つので、右側の間隔は広がらない */
+  .tool-page > .tool-form { grid-column: 1; grid-row: 2 / -1; align-self: start; }
+  .tool-page > .tool-form:first-child { grid-row: 1 / -1; }
+  /* 入力項目が多い /mansion は、結果が出るまで入力側を広くとって2列で並べる */
+  .tool-page-long:not(:has(> #result)) { grid-template-columns: minmax(0, 1fr) 20rem; }
+  .tool-page:not(.tool-page-long:not(:has(> #result))) > .tool-form .sm\:grid-cols-2 { grid-template-columns: minmax(0, 1fr); }
+  .tool-page > .tool-about { order: 1; }
+  .tool-page > .tool-after { order: 2; }
+  .tool-page [id$="result"] { scroll-margin-top: 4.5rem; }
+}
+/* 入力欄が画面に収まる高さのときだけ、結果を読む間も左に残す */
+@media (min-width: 1024px) and (min-height: 820px) {
+  .tool-page > .tool-form-sticky { position: sticky; top: 4.5rem; }
+}

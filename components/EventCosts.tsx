@@ -46,6 +46,11 @@ function amount([low, high]: Range): string {
   return round(low) === round(high) ? text(low) : `${text(low)}〜${text(high)}`;
 }
 
+/** PCでは表の見出しが付かないので、金額のそばに「最初に」「毎月」を出す */
+function Unit({ label }: { label: string }) {
+  return <span className="mr-2 hidden text-sm font-normal text-[var(--ink-soft)] lg:inline">{label}</span>;
+}
+
 function Lines({ title, lines }: { title: string; lines: CostLine[] }) {
   if (lines.length === 0) return null;
   return (
@@ -110,20 +115,21 @@ export default function EventCosts() {
   }
 
   const row = "grid grid-cols-[1fr_7.25rem_4rem] sm:grid-cols-[1fr_9rem_6rem]";
-  const cell = "flex items-center justify-end whitespace-nowrap tabular-nums";
+  const cell = "flex items-center justify-end whitespace-nowrap tabular-nums lg:items-baseline lg:justify-start lg:text-xl";
   const totals: [string, Range][] = [["最初に", initial], ["毎月", monthly]];
 
   return (
     <div>
-      <div className="bg-[var(--pale)] px-4 pt-6">
-        <h1 className="mx-auto max-w-xl text-[2.125rem] font-extrabold leading-[1.25] sm:text-5xl sm:leading-[1.2]">
+      <div className="bg-[var(--pale)]">
+        <div className="page-w px-4 pt-6 page-narrow lg:grid lg:grid-cols-[minmax(0,1fr)_minmax(0,1.05fr)] lg:items-end lg:gap-12 lg:pt-10">
+        <h1 className="text-[2.125rem] font-extrabold leading-[1.25] sm:text-5xl sm:leading-[1.2] lg:self-center lg:pb-8 lg:text-6xl lg:leading-[1.2]">
           家、子ども、車。
           <br />
           最初にいくら、
           <br />
           毎月いくら？
         </h1>
-        <div className="mx-auto mt-3 max-w-xl">
+        <div className="mt-3">
           <MoneyScene
             items={EVENTS.map((e) => {
               const [low, high] = sumLines(costs[e.key].initial);
@@ -131,13 +137,14 @@ export default function EventCosts() {
             })}
           />
         </div>
+        </div>
       </div>
 
-      <div aria-live="polite" className="sticky top-12 on-main z-10 bg-[var(--main)] px-4 py-3 text-white">
-        <dl className="mx-auto max-w-xl">
+      <div aria-live="polite" className="sticky top-12 on-main z-10 bg-[var(--main)] text-white">
+        <dl className="page-w px-4 py-3 page-narrow lg:grid lg:grid-cols-2 lg:gap-12">
           {totals.map(([label, value]) => (
-            <div key={label} className="flex items-baseline justify-between gap-3">
-              <dt className="text-sm font-bold">{label}</dt>
+            <div key={label} className="flex items-baseline justify-between gap-3 lg:justify-start lg:gap-6">
+              <dt className="text-sm font-bold lg:text-xl">{label}</dt>
               <dd className="whitespace-nowrap font-extrabold tabular-nums">
                 <span key={value.join()} className="cost-pop inline-block text-[2.125rem] leading-tight tracking-tight sm:text-5xl">{amount(value)}</span>
                 <span className="ml-1 text-base">万円</span>
@@ -147,12 +154,14 @@ export default function EventCosts() {
         </dl>
       </div>
 
-      <div className="mx-auto max-w-xl px-4 pt-4">
-        <div className={`${row} pb-1 text-xs text-[var(--ink-soft)]`}>
+      <div className="page-w px-4 pt-4 page-narrow lg:pt-8">
+        <div className={`${row} pb-1 text-xs text-[var(--ink-soft)] lg:block lg:pb-3 lg:text-sm`}>
           <p>足したい予定に印をつける</p>
-          <p className="text-right">最初に</p>
-          <p className="text-right">毎月</p>
+          <p className="text-right lg:hidden">最初に</p>
+          <p className="text-right lg:hidden">毎月</p>
         </div>
+
+        <div className="lg:grid lg:grid-cols-3 lg:gap-x-10">
 
         {EVENTS.map((e) => {
           const on = added[e.key];
@@ -162,9 +171,9 @@ export default function EventCosts() {
                 type="button"
                 aria-pressed={on}
                 onClick={() => { track(e.key); setAdded({ ...added, [e.key]: !on }); }}
-                className={`${row} group min-h-14 w-full text-left font-bold ${on ? "" : "text-[var(--ink-soft)]"}`}
+                className={`${row} group min-h-14 w-full lg:grid-cols-[1.5fr_1fr] lg:gap-x-3 lg:gap-y-2 lg:py-4 text-left font-bold ${on ? "" : "text-[var(--ink-soft)]"}`}
               >
-                <span className="flex items-center gap-3 text-xl font-extrabold">
+                <span className="flex items-center gap-3 text-xl font-extrabold lg:col-span-2 lg:text-2xl">
                   <span aria-hidden="true" className={`flex h-6 w-6 shrink-0 items-center justify-center border-2 ${on ? "border-[var(--main)] bg-[var(--main)]" : "border-[var(--ink-soft)] group-hover:bg-[var(--pale)]"}`}>
                     {on && (
                       <svg viewBox="0 0 20 20" className="h-5 w-5" fill="none" stroke="#fff" strokeWidth="3.5">
@@ -174,8 +183,8 @@ export default function EventCosts() {
                   </span>
                   <span className={on ? "bg-[linear-gradient(transparent_55%,var(--pale)_55%)] px-0.5" : "px-0.5"}>{e.name}</span>
                 </span>
-                <span className={cell}>{amount(sumLines(costs[e.key].initial))}</span>
-                <span className={cell}>{amount(sumLines(costs[e.key].monthly))}</span>
+                <span className={cell}><Unit label="最初に" />{amount(sumLines(costs[e.key].initial))}</span>
+                <span className={cell}><Unit label="毎月" />{amount(sumLines(costs[e.key].monthly))}</span>
               </button>
               {on && (
                 <div className="pb-4">
@@ -201,9 +210,10 @@ export default function EventCosts() {
             </div>
           );
         })}
+        </div>
 
         {active.length > 0 && (
-          <button type="button" onClick={continuePlan} className="mt-2 min-h-14 on-main w-full bg-[var(--main)] px-4 text-lg font-extrabold text-white hover:bg-[var(--ink)]">
+          <button type="button" onClick={continuePlan} className="mt-2 min-h-14 on-main w-full lg:mt-6 lg:block lg:w-auto lg:px-12 bg-[var(--main)] px-4 text-lg font-extrabold text-white hover:bg-[var(--ink)]">
             わが家の収入で払えるか計算する
           </button>
         )}
@@ -216,7 +226,7 @@ export default function EventCosts() {
           絵は、最初に用意する現金を100万円の束で積んだもの（1山で1,000万円）。点線は、条件で増える分と、まだ足していない予定です。東京で暮らす場合の目安です。家を買うと、いまの家賃はかからなくなります。
         </p>
 
-        <div className="mt-4">
+        <div className="mt-4 lg:grid lg:grid-cols-3 lg:items-start lg:gap-x-10">
           {active.map((e) => (
             <details
               key={e.key}

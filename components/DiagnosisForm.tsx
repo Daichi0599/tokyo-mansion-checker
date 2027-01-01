@@ -254,7 +254,7 @@ export default function DiagnosisForm({ onSubmit, isLoading = false, initialValu
   };
 
   return (
-    <form onSubmit={handleSubmit} id="form" className="overflow-hidden rounded-2xl border border-slate-700 bg-slate-800">
+    <form onSubmit={handleSubmit} id="form" className="tool-form overflow-hidden rounded-2xl border border-slate-700 bg-slate-800">
       <div className="border-b border-slate-700 bg-slate-900/50 px-5 py-5 text-center sm:px-6">
         <h2 className="text-base font-bold text-white">あなたの条件を入力</h2>
         <p className="mt-1 text-xs text-slate-400">数字を直接入力するか、左右のボタンで細かく調整できます。</p>

@@ -10,57 +10,8 @@ interface Props {
   input?: DiagnosisInput;
 }
 
-const levelConfig = {
-  safe: {
-    label:   "余裕あり",
-    bg:      "bg-emerald-500/10",
-    border:  "border-emerald-400",
-    text:    "text-emerald-400",
-    badge:   "bg-emerald-500/20 text-emerald-300",
-    icon:    "",
-    gauge:   "bg-emerald-400",
-  },
-  caution: {
-    label:   "安全圏",
-    bg:      "bg-blue-500/10",
-    border:  "border-blue-400",
-    text:    "text-blue-400",
-    badge:   "bg-blue-500/20 text-blue-300",
-    icon:    "",
-    gauge:   "bg-blue-400",
-  },
-  warning: {
-    label:   "やや背伸び",
-    bg:      "bg-yellow-500/10",
-    border:  "border-yellow-400",
-    text:    "text-yellow-400",
-    badge:   "bg-yellow-500/20 text-yellow-300",
-    icon:    "",
-    gauge:   "bg-yellow-400",
-  },
-  danger: {
-    label:   "要注意",
-    bg:      "bg-orange-500/10",
-    border:  "border-orange-400",
-    text:    "text-orange-400",
-    badge:   "bg-orange-500/20 text-orange-300",
-    icon:    "",
-    gauge:   "bg-orange-400",
-  },
-  critical: {
-    label:   "危険",
-    bg:      "bg-red-500/10",
-    border:  "border-red-400",
-    text:    "text-red-400",
-    badge:   "bg-red-500/20 text-red-300",
-    icon:    "",
-    gauge:   "bg-red-500",
-  },
-};
-
 export default function DiagnosisResultCard({ result, input }: Props) {
   const { safePrice, aggressivePrice, dangerPrice, burdenRate, monthlyPayment, monthlyTotal, comment, level, incomeMultiple, cappedByMultiple, rateStress, rentComparison } = result;
-  const config = levelConfig[level];
   const managementFee = input?.managementFee ?? 0;
   const safeRatio = input?.safeRatio ?? DEFAULT_SAFE_RATIO;
   const ratioMarks = [safeRatio, safeRatio + 5, safeRatio + 10];
@@ -72,17 +23,9 @@ export default function DiagnosisResultCard({ result, input }: Props) {
   const riskBurdenRate = input
     ? (monthlyTotal * 12) / (input.annualIncome / 2) * 100
     : 0;
-  const riskConfig = riskBurdenRate < 30
-    ? { label: "余裕あり", bg: "bg-emerald-500/10", border: "border-emerald-500/20", text: "text-emerald-400", icon: "" }
-    : riskBurdenRate < 40
-    ? { label: "やや注意", bg: "bg-yellow-500/10",  border: "border-yellow-500/20",  text: "text-yellow-400",  icon: "" }
-    : riskBurdenRate < 50
-    ? { label: "要注意",   bg: "bg-orange-500/10",  border: "border-orange-500/20",  text: "text-orange-400",  icon: "" }
-    : { label: "危険域",   bg: "bg-red-500/10",     border: "border-red-500/20",     text: "text-red-400",     icon: "" };
-
   // Xシェアテキスト（長文・詳細）
   const shareText = input
-    ? `年収${input.annualIncome.toLocaleString()}万・頭金${input.downPayment.toLocaleString()}万で都内マンション診断してみた\n\n${config.icon} ${config.label}：安全購入価格 ${safePrice.toLocaleString()}万円\n月々の実質住居費：${monthlyTotal.toFixed(1)}万円\n住居費負担率：${burdenRate.toFixed(1)}%\n\n「借りられる額」じゃなく「無理なく買える額」がわかる\n#マンション購入 #住宅ローン #都内マンション`
+    ? `年収${input.annualIncome.toLocaleString()}万・頭金${input.downPayment.toLocaleString()}万で都内マンション診断してみた\n\n安全購入価格： ${safePrice.toLocaleString()}万円\n月々の実質住居費：${monthlyTotal.toFixed(1)}万円\n住居費負担率：${burdenRate.toFixed(1)}%\n\n「借りられる額」じゃなく「無理なく買える額」がわかる\n#マンション購入 #住宅ローン #都内マンション`
     : "";
 
   // Xシェアテキスト（診断コメント直下用・短め）
@@ -93,19 +36,16 @@ export default function DiagnosisResultCard({ result, input }: Props) {
   const siteUrl = "https://tokyo-mansion-checker.vercel.app";
 
   return (
-    <div className={`rounded-2xl border-2 overflow-hidden ${config.border}`}>
-      {/* ヒーローヘッダー */}
-      <div className={`px-6 py-8 flex flex-col items-center text-center gap-2 ${config.bg}`}>
-        <span className={`text-3xl font-black ${config.text}`}>
-          {config.icon} {config.label}
-        </span>
-        <p className="text-sm text-slate-400 mt-1">あなたの安全購入価格は</p>
-        <p className="text-5xl sm:text-6xl font-black text-slate-100 leading-none">
+    <div className={`rounded-2xl border-2 overflow-hidden border-blue-400`}>
+      {/* 結論は数字で言う。「安全圏」「危険」のような判定は付けない */}
+      <div className="bg-blue-500/10 px-6 py-7">
+        <p className="text-base font-bold text-slate-200">無理なく買えるのは</p>
+        <p className="mt-1 whitespace-nowrap text-5xl font-black leading-none text-slate-100 sm:text-6xl">
           {safePrice.toLocaleString()}
-          <span className="text-2xl font-normal text-slate-400 ml-2">万円</span>
+          <span className="ml-1 text-2xl font-bold">万円まで</span>
         </p>
-        <p className={`text-sm font-semibold mt-1 ${config.text}`}>
-          住居費負担率 {burdenRate.toFixed(1)}%（ローン＋管理費ベース）
+        <p className="mt-3 text-sm text-slate-200">
+          住居費は毎月{monthlyTotal.toFixed(1)}万円。収入の{burdenRate.toFixed(1)}%にあたります。
         </p>
       </div>
 
@@ -157,7 +97,7 @@ export default function DiagnosisResultCard({ result, input }: Props) {
         <div className="space-y-2">
           <div className="flex justify-between items-center">
             <span className="text-sm font-medium text-slate-300">住居費負担率</span>
-            <span className={`text-lg font-extrabold ${config.text}`}>
+            <span className={`text-lg font-extrabold text-blue-400`}>
               {burdenRate.toFixed(1)}%
             </span>
           </div>
@@ -171,7 +111,7 @@ export default function DiagnosisResultCard({ result, input }: Props) {
               />
             ))}
             <div
-              className={`h-full rounded-full transition-all duration-700 ${config.gauge}`}
+              className={`h-full rounded-full transition-all duration-700 bg-blue-500`}
               style={{ width: `${gaugeWidth}%` }}
             />
           </div>
@@ -181,13 +121,6 @@ export default function DiagnosisResultCard({ result, input }: Props) {
               <span key={pct}>{pct}%</span>
             ))}
             <span>50%+</span>
-          </div>
-          <div className="flex justify-between text-xs text-slate-400">
-            <span></span>
-            <span>安全圏</span>
-            <span>背伸び圏</span>
-            <span>注意圏</span>
-            <span></span>
           </div>
         </div>
 
@@ -302,8 +235,8 @@ export default function DiagnosisResultCard({ result, input }: Props) {
         )}
 
         {/* 診断コメント */}
-        <div className={`rounded-xl p-4 ${config.bg} border ${config.border}`}>
-          <p className={`text-sm font-semibold mb-1 ${config.text}`}>診断コメント</p>
+        <div className={`rounded-xl p-4 bg-blue-500/10 border border-slate-600`}>
+          <p className={`text-sm font-semibold mb-1 text-blue-400`}>診断コメント</p>
           <p className="text-sm text-slate-200 leading-relaxed">{comment}</p>
           <p className="text-xs text-slate-400 mt-2 pt-2 border-t border-white/10">
             安全購入価格は年収の <strong className="text-slate-200">{incomeMultiple}倍</strong>
@@ -327,17 +260,11 @@ export default function DiagnosisResultCard({ result, input }: Props) {
 
         {/* ③ 共働きリスクチェック */}
         {input && (
-          <div className={`rounded-xl border px-4 py-4 space-y-2.5 ${riskConfig.bg} ${riskConfig.border}`}>
-            <div className="flex items-center gap-2">
-              <span>{riskConfig.icon}</span>
-              <p className={`text-sm font-bold ${riskConfig.text}`}>共働きリスクチェック</p>
-              <span className={`text-xs font-bold px-2 py-0.5 rounded-full ml-auto border ${riskConfig.text} ${riskConfig.border} bg-slate-800`}>
-                {riskConfig.label}
-              </span>
-            </div>
+          <div className={`rounded-xl border px-4 py-4 space-y-2.5 bg-slate-700/50 border-slate-600`}>
+            <p className="text-sm font-bold text-slate-100">片方の収入が減ったら？</p>
             <p className="text-xs text-slate-300 leading-relaxed">
               産休・育休などで収入が半減した場合（想定年収 <strong className="text-slate-100">{Math.round(input.annualIncome / 2).toLocaleString()}万円</strong>）、住居費負担率は
-              <strong className={riskConfig.text}> {riskBurdenRate.toFixed(1)}%</strong> になります。
+              <strong className="text-slate-100"> {riskBurdenRate.toFixed(1)}%</strong> になります。
             </p>
             <p className="text-sm text-slate-300 leading-relaxed border-t border-slate-700 pt-2">
               ペアローンは育休中も両者の返済義務が継続します。収入減少時の返済余力を事前にシミュレーションしておきましょう。

@@ -38,21 +38,21 @@ export default function CheckPage() {
 
       {/* ブレッドクラム */}
       <nav className="bg-slate-800 border-b border-slate-700 px-4 py-2.5">
-        <div className="max-w-2xl mx-auto flex items-center gap-2 text-xs text-slate-400">
+        <div className="page-w flex items-center gap-2 text-xs text-slate-400">
           <Link href="/" className="hover:text-slate-200 transition-colors">30Lab</Link>
           <span>/</span>
           <span className="text-slate-200">物件診断</span>
         </div>
       </nav>
 
-      <div className="max-w-2xl mx-auto px-4 py-10 space-y-6">
+      <div className="page-w px-4 py-10 space-y-6">
 
         <Suspense fallback={null}>
           <CheckPlanBanner />
         </Suspense>
 
         {/* ヒーロー */}
-        <header className="text-center space-y-3">
+        <header className="tool-head text-center space-y-3 lg:text-left">
           <h1 className="text-2xl sm:text-3xl font-extrabold text-white leading-tight">
             気になる物件を<br className="sm:hidden" />すぐ診断
           </h1>

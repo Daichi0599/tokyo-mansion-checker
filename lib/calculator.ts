@@ -115,7 +115,7 @@ function getComment(
   } else if (burdenRate < t(0)) {
     return {
       level: "caution",
-      comment: `住居費負担${burdenRate.toFixed(1)}%は安全圏です。共働き継続を前提にした、無理のない計画といえます。育児休業など収入が一時的に下がる場合に備えて、6ヶ月分の生活費を手元に確保しておくと安心です。${ageNote}`,
+      comment: `住居費負担${burdenRate.toFixed(1)}%は、共働きを続ける前提なら無理のない範囲です。育児休業など収入が一時的に下がる場合に備えて、6ヶ月分の生活費を手元に確保しておくと安心です。${ageNote}`,
     };
   } else if (burdenRate < t(5)) {
     return {
@@ -125,7 +125,7 @@ function getComment(
   } else if (burdenRate < t(10)) {
     return {
       level: "danger",
-      comment: `住居費負担${burdenRate.toFixed(1)}%は要注意の水準です。万一の収入減や金利上昇で家計が回らなくなるリスクがあります。安全購入価格（${safePrice.toLocaleString()}万円）を目安に、頭金を増やすか購入価格を引き下げることをお勧めします。${ageNote}`,
+      comment: `住居費負担${burdenRate.toFixed(1)}%です。万一の収入減や金利上昇で家計が回らなくなるリスクがあります。安全購入価格（${safePrice.toLocaleString()}万円）を目安に、頭金を増やすか購入価格を引き下げることをお勧めします。${ageNote}`,
     };
   } else {
     return {

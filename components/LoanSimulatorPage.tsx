@@ -108,16 +108,16 @@ export default function LoanSimulatorPage() {
     <main className="min-h-screen bg-slate-900 text-white">
       {/* ヘッダー */}
       <div className="bg-slate-800 border-b border-slate-700">
-        <div className="max-w-xl mx-auto px-4 py-3 flex items-center gap-2 text-xs text-slate-400">
+        <div className="page-w px-4 py-3 flex items-center gap-2 text-xs text-slate-400">
           <Link href="/" className="hover:text-slate-300 transition-colors">ホーム</Link>
           <span>/</span>
           <span>住宅ローン返済シミュレーター</span>
         </div>
       </div>
 
-      <div className="max-w-xl mx-auto px-4 py-8">
+      <div className="page-w tool-page px-4 py-8">
         {/* タイトル */}
-        <div className="text-center mb-8">
+        <div className="tool-head text-center mb-8">
           <h1 className="text-2xl font-black text-white mb-2">
             住宅ローン返済シミュレーター
           </h1>
@@ -127,6 +127,7 @@ export default function LoanSimulatorPage() {
         </div>
 
         {/* 入力フォーム */}
+        <div className="tool-form tool-form-sticky">
         <div className="bg-slate-800 rounded-2xl border border-slate-700 p-5 mb-6 space-y-6">
 
           {/* 借入額 */}
@@ -279,6 +280,7 @@ export default function LoanSimulatorPage() {
               <option key={fee} value={fee}>{fmt(fee * 10000)}円</option>)}
           </select>
         </label>
+        </div>
         {/* 結果カード */}
         <div className="bg-slate-800 rounded-2xl border border-slate-700 p-5 mb-6">
           <h2 className="text-xs font-bold text-slate-400 mb-4">計算結果</h2>

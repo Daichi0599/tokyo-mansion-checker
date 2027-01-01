@@ -135,7 +135,7 @@ function PlanPageInner() {
 
   return (
     <div className="min-h-screen bg-slate-900 text-white">
-      <div className="max-w-2xl mx-auto px-4 py-8 pb-28 sm:pb-8 space-y-6">
+      <div className="page-w px-4 py-8 pb-28 sm:pb-8 space-y-6 page-mid">
         <nav className="flex items-center gap-1.5 text-sm text-slate-400">
           <Link href="/" className="hover:text-blue-300">ホーム</Link>
           <span>/</span>
@@ -144,7 +144,7 @@ function PlanPageInner() {
 
         <PlanProgress step={step} totalSteps={totalSteps} label={STEP_LABELS[currentStep]} />
 
-        <div className="bg-slate-800 rounded-2xl border border-slate-700 p-4 sm:p-6">
+        <div className="bg-slate-800 rounded-2xl border border-slate-700 p-4 sm:p-6 lg:p-10">
           {currentStep === "household" && searchParams.get("source") === "loan" && (
             <p className="mb-4 rounded-xl bg-blue-950 p-3 text-sm text-blue-100">
               世帯年収の合計は{(profile.household.userIncome + profile.household.partnerIncome).toLocaleString("ja-JP")}万円です。共働きの場合は内訳を、賞与がある場合は「もう少し正確にする」で賞与額をご確認ください。

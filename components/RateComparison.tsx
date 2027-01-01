@@ -12,18 +12,16 @@ interface Props {
 const RATE_OPTIONS = [0.1, 0.3, 0.5, 0.7, 1.0, 1.2, 1.5, 2.0, 2.5, 3.0, 3.5, 4.0, 5.0];
 
 const levelConfig: Record<DiagnosisLevel, {
-  label: string;
   bg: string;
   border: string;
   text: string;
-  badge: string;
   gauge: string;
 }> = {
-  safe:     { label: "余裕あり",   bg: "bg-emerald-50", border: "border-emerald-300", text: "text-emerald-700", badge: "bg-emerald-100 text-emerald-800", gauge: "bg-emerald-400" },
-  caution:  { label: "安全圏",    bg: "bg-blue-50",    border: "border-blue-300",    text: "text-blue-700",    badge: "bg-blue-100 text-blue-800",    gauge: "bg-blue-400"    },
-  warning:  { label: "やや注意",  bg: "bg-yellow-50",  border: "border-yellow-300",  text: "text-yellow-700",  badge: "bg-yellow-100 text-yellow-800", gauge: "bg-yellow-400"  },
-  danger:   { label: "リスクあり", bg: "bg-orange-50",  border: "border-orange-300",  text: "text-orange-700",  badge: "bg-orange-100 text-orange-800", gauge: "bg-orange-400"  },
-  critical: { label: "危険",      bg: "bg-red-50",     border: "border-red-300",     text: "text-red-700",     badge: "bg-red-100 text-red-800",     gauge: "bg-red-500"     },
+  safe:     { bg: "bg-emerald-50", border: "border-emerald-300", text: "text-emerald-700", gauge: "bg-emerald-400" },
+  caution:  { bg: "bg-blue-50",    border: "border-blue-300",    text: "text-blue-700",       gauge: "bg-blue-400"    },
+  warning:  { bg: "bg-yellow-50",  border: "border-yellow-300",  text: "text-yellow-700",  gauge: "bg-yellow-400"  },
+  danger:   { bg: "bg-orange-50",  border: "border-orange-300",  text: "text-orange-700",  gauge: "bg-orange-400"  },
+  critical: { bg: "bg-red-50",     border: "border-red-300",     text: "text-red-700",         gauge: "bg-red-500"     },
 };
 
 const colsClass: Record<number, string> = {
@@ -136,9 +134,6 @@ export default function RateComparison({ input, safePrice }: Props) {
                     {isCurrent && (
                       <span className="ml-1.5 text-xs font-normal text-blue-600">現在</span>
                     )}
-                  </span>
-                  <span className={`text-xs font-bold px-2 py-0.5 rounded-full ${c.badge}`}>
-                    {c.label}
                   </span>
                 </div>
 
