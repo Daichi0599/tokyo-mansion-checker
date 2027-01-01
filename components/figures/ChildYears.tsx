@@ -29,7 +29,7 @@ export default function ChildYears({ yearly, now }: { yearly: number[]; now: num
         <text key={age} x={Math.min(Math.max((age + 0.5) * P, 13), 345)} y={GROUND + 15} textAnchor="middle" fontSize="11.5" fontWeight="700" fill="#1b2328">{age}歳</text>
       ))}
       <rect x={peak * P} y={GROUND + 20} width={P} height={ph + 2} fill="none" stroke="#ab372d" strokeWidth="2" />
-      <text x={Math.min(Math.max((peak + 0.5) * P, 48), 312)} y={GROUND + ph + 38} textAnchor="middle" fontSize="15" fontWeight="800" fill="#ab372d">{peak}歳の1年 {Math.round(yearly[peak])}万円</text>
+      <text x={Math.min(Math.max((peak + 0.5) * P, 70), 290)} y={GROUND + ph + 38} textAnchor="middle" fontSize="15" fontWeight="800" fill="#ab372d">{peak}歳の1年 {Math.round(yearly[peak])}万円</text>
     </svg>
   );
 }
