@@ -1,17 +1,16 @@
 "use client";
 
-import { useRef, useState } from "react";
-import { sendGAEvent } from "@next/third-parties/google";
 import type { DiagnosisInput } from "@/types";
 import { DEFAULT_MAX_INCOME_MULTIPLE, DEFAULT_SAFE_RATIO } from "@/lib/calculator";
 
 interface Props {
   onSubmit: (input: DiagnosisInput) => void;
   isLoading?: boolean;
-  initialValues?: Partial<DiagnosisInput>;
+  values: DiagnosisInput;
+  onChange: (key: keyof DiagnosisInput, value: number) => void;
 }
 
-const defaultValues: DiagnosisInput = {
+export const defaultValues: DiagnosisInput = {
   annualIncome: 800,
   age: 30,
   downPayment: 1000,
@@ -235,19 +234,7 @@ function PreciseNumberField({
   );
 }
 
-export default function DiagnosisForm({ onSubmit, isLoading = false, initialValues }: Props) {
-  const [manualValues, setManualValues] = useState<DiagnosisInput | null>(null);
-  const values = manualValues ?? { ...defaultValues, ...initialValues };
-  const hasStarted = useRef(false);
-
-  const handleChange = (key: keyof DiagnosisInput, value: number) => {
-    if (!hasStarted.current) {
-      hasStarted.current = true;
-      sendGAEvent("event", "tool_start", { tool: "mansion_diagnosis" });
-    }
-    setManualValues({ ...values, [key]: value });
-  };
-
+export default function DiagnosisForm({ onSubmit, isLoading = false, values, onChange }: Props) {
   const handleSubmit = (event: React.FormEvent) => {
     event.preventDefault();
     onSubmit(values);
@@ -255,9 +242,8 @@ export default function DiagnosisForm({ onSubmit, isLoading = false, initialValu
 
   return (
     <form onSubmit={handleSubmit} id="form" className="tool-form overflow-hidden rounded-2xl border border-slate-700 bg-slate-800">
-      <div className="border-b border-slate-700 bg-slate-900/50 px-5 py-5 text-center sm:px-6">
-        <h2 className="text-base font-bold text-white">あなたの条件を入力</h2>
-        <p className="mt-1 text-xs text-slate-400">数字を直接入力するか、左右のボタンで細かく調整できます。</p>
+      <div className="border-b border-slate-700 bg-slate-900/50 px-5 py-4 sm:px-6">
+        <h2 className="text-base font-bold text-white">条件を細かく合わせる</h2>
       </div>
 
       <div className="space-y-7 p-4 sm:p-6">
@@ -273,7 +259,7 @@ export default function DiagnosisForm({ onSubmit, isLoading = false, initialValu
                   key={key}
                   field={FIELDS[key]}
                   value={values[key] ?? 0}
-                  onChange={(value) => handleChange(key, value)}
+                  onChange={(value) => onChange(key, value)}
                 />
               ))}
             </div>
@@ -292,7 +278,7 @@ export default function DiagnosisForm({ onSubmit, isLoading = false, initialValu
             <PreciseNumberField
               field={FIELDS.deductionLimit}
               value={values.deductionLimit ?? 0}
-              onChange={(value) => handleChange("deductionLimit", value)}
+              onChange={(value) => onChange("deductionLimit", value)}
             />
           </div>
         </details>
@@ -310,12 +296,12 @@ export default function DiagnosisForm({ onSubmit, isLoading = false, initialValu
             <PreciseNumberField
               field={FIELDS.safeRatio}
               value={values.safeRatio ?? DEFAULT_SAFE_RATIO}
-              onChange={(value) => handleChange("safeRatio", value)}
+              onChange={(value) => onChange("safeRatio", value)}
             />
             <PreciseNumberField
               field={FIELDS.maxIncomeMultiple}
               value={values.maxIncomeMultiple ?? DEFAULT_MAX_INCOME_MULTIPLE}
-              onChange={(value) => handleChange("maxIncomeMultiple", value)}
+              onChange={(value) => onChange("maxIncomeMultiple", value)}
             />
           </div>
         </details>

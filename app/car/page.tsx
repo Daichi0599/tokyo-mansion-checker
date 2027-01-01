@@ -1,6 +1,8 @@
 "use client";
 
 import { CarAnatomy, CarRoads } from "@/components/figures/CarFigures";
+import ParkingMonth from "@/components/figures/ParkingMonth";
+import ToolHero from "@/components/ToolHero";
 import { CAR_FAQ } from "@/lib/toolFaq";
 
 import { useState, useEffect, useRef, Suspense } from "react";
@@ -8,7 +10,7 @@ import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
 import { sendGAEvent } from "@next/third-parties/google";
 import AffiliateCta from "@/components/AffiliateCta";
-import { calculate, getDiagnosisComment, type CarInputs, type CostResult } from "@/lib/carCost";
+import { calculate, getDiagnosisComment, type CarInputs } from "@/lib/carCost";
 import { useLifeProfile, saveLifeProfile, createDefaultProfile, toCarInputs, applyCarResultToProfile } from "@/lib/lifePlan";
 import { trackPlanEvent } from "@/lib/analytics";
 
@@ -16,24 +18,9 @@ import { trackPlanEvent } from "@/lib/analytics";
    サブコンポーネント
 ─────────────────────────────────────────── */
 
-function BenefitCard({ icon, title, desc }: { icon: string; title: string; desc: string }) {
-  return (
-    <div className="flex items-start gap-3 bg-slate-800 rounded-xl border border-slate-700 p-4">
-      <span className="text-2xl shrink-0 mt-0.5">{icon}</span>
-      <div>
-        <p className="text-sm font-bold text-slate-200">{title}</p>
-        <p className="text-xs text-slate-400 mt-0.5 leading-relaxed">{desc}</p>
-      </div>
-    </div>
-  );
-}
-
-function LogicPoint({ step, title, desc }: { step: string; title: string; desc: string }) {
+function LogicPoint({ title, desc }: { title: string; desc: string }) {
   return (
     <div className="flex items-start gap-3">
-      <span className="shrink-0 w-7 h-7 rounded-full bg-blue-500/20 text-blue-300 text-xs font-extrabold flex items-center justify-center mt-0.5">
-        {step}
-      </span>
       <div>
         <p className="text-sm font-bold text-slate-200">{title}</p>
         <p className="text-xs text-slate-400 mt-0.5 leading-relaxed">{desc}</p>
@@ -106,12 +93,14 @@ function CarPageInner() {
   // 変更で上書きされない。未編集の間は「わが家のプラン」保存済みの値を初期値として表示する
   // （setStateをeffect内で呼ばずに導出するため、プロフィール読み込み前後で余計な再描画が起きない）。
   const [manualInputs, setManualInputs] = useState<CarInputs | null>(null);
-  const [results, setResults] = useState<CostResult[] | null>(null);
-  const [isLoading, setIsLoading] = useState(false);
+  const [opened, setOpened] = useState(false);
   const hasStarted = useRef(false);
   const [mansionIncome, setMansionIncome] = useState<number | null>(null);
   const profile = useLifeProfile();
   const inputs = manualInputs ?? (profile ? toCarInputs(profile) : DEFAULT_CAR_INPUTS);
+  // 図は選ぶたびに動かす。ボタンは、内訳と次の行動を開くときだけ使う
+  const results = calculate(inputs);
+  const perMonth = (label: string) => (Math.round((results.find((r) => r.label === label)?.totalMan ?? 0) / 12) / 10).toFixed(1);
 
   const handleInputChange = <K extends keyof CarInputs>(key: K, value: CarInputs[K]) => {
     if (!hasStarted.current) {
@@ -134,34 +123,24 @@ function CarPageInner() {
   }, []);
 
   const handleDiagnose = () => {
-    setIsLoading(true);
-    setResults(null);
-    setTimeout(() => {
-      const r = calculate(inputs);
-      setResults(r);
-      sendGAEvent("event", "diagnosis_run", {
-        page: "car",
-        usage_days: inputs.usageDaysPerMonth,
-        hours_per_use: inputs.hoursPerUse,
-        parking_fee_man: inputs.parkingFeeMan,
-        recommended: r.find((x) => x.isRecommended)?.label ?? "unknown",
-      });
-      // 「わが家のプラン」経由で来た場合のみ、再診断結果を自動でプランへ書き戻す。
-      // それ以外（検索流入など）では、既存のプランを黙って上書きしない。
-      if (fromPlan && profile) {
-        const recommended = r.find((x) => x.isRecommended);
-        saveLifeProfile(applyCarResultToProfile(profile, inputs, recommended?.label));
-        trackPlanEvent("plan_sync_writeback", { tool: "car" });
-      }
-      setIsLoading(false);
-      setTimeout(() => {
-        document.getElementById("car-result")?.scrollIntoView({ behavior: "smooth", block: "start" });
-      }, 100);
-    }, 500);
+    setOpened(true);
+    sendGAEvent("event", "diagnosis_run", {
+      page: "car",
+      usage_days: inputs.usageDaysPerMonth,
+      hours_per_use: inputs.hoursPerUse,
+      parking_fee_man: inputs.parkingFeeMan,
+      recommended: results.find((x) => x.isRecommended)?.label ?? "unknown",
+    });
+    // 「わが家のプラン」経由で来た場合のみ、再診断結果を自動でプランへ書き戻す。
+    // それ以外（検索流入など）では、既存のプランを黙って上書きしない。
+    if (fromPlan && profile) {
+      saveLifeProfile(applyCarResultToProfile(profile, inputs, results.find((x) => x.isRecommended)?.label));
+      trackPlanEvent("plan_sync_writeback", { tool: "car" });
+    }
+    setTimeout(() => document.getElementById("car-result")?.scrollIntoView({ behavior: "smooth", block: "start" }), 100);
   };
 
   const handleBridgeToPlan = () => {
-    if (!results) return;
     const recommended = results.find((r) => r.isRecommended);
     const base = profile ?? createDefaultProfile("all");
     saveLifeProfile(applyCarResultToProfile(base, inputs, recommended?.label));
@@ -169,7 +148,7 @@ function CarPageInner() {
     router.push("/plan");
   };
 
-  const comment = results ? getDiagnosisComment(results, inputs) : null;
+  const comment = getDiagnosisComment(results, inputs);
 
   return (
     <>
@@ -195,72 +174,26 @@ function CarPageInner() {
         </div>
       )}
 
-      <div className="page-w tool-page px-4 py-10 space-y-8">
+      <ToolHero
+        title={<>都内で車は持つべき？<br /><span className="text-blue-400">乗るのは、月{inputs.usageDaysPerMonth}日。</span></>}
+        figure={<ParkingMonth days={inputs.usageDaysPerMonth} />}
+        answers={[
+          { label: "カーシェアなら月", value: perMonth("カーシェア"), unit: "万円" },
+          { label: "中古車を持つと月", value: perMonth("中古車購入"), unit: "万円" },
+        ]}
+        choices={[
+          { label: "月に何日乗る？", value: inputs.usageDaysPerMonth, onChange: (v: number) => handleInputChange("usageDaysPerMonth", v), options: [[2, "2日"], [4, "4日"], [8, "8日"], [12, "12日"], [20, "20日"]] },
+          { label: "駐車場は月いくら？", value: inputs.parkingFeeMan, onChange: (v: number) => handleInputChange("parkingFeeMan", v), options: [[0, "なし"], [1, "1万"], [2, "2万"], [3, "3万"], [5, "5万"]] },
+        ]}
+        note="青いマスが車に乗る日で、残りは駐車場に停めたままの日です。金額は、車の購入費も含めた10年の総額を1か月分にならしたもの。"
+      />
 
-        {/* ─── ヘッダー ─── */}
-        <header className="tool-head space-y-5 text-center">
-          <div className="flex flex-wrap gap-2 justify-center">
-            {["アラサー共働き向け", "都内在住", "10年コスト比較"].map((tag) => (
-              <span key={tag} className="text-xs font-semibold bg-blue-500/15 text-blue-300 px-3 py-1 rounded-full border border-blue-500/25">
-                {tag}
-              </span>
-            ))}
-          </div>
-
-          <div className="space-y-3">
-            <h1 className="text-2xl sm:text-3xl font-extrabold text-white leading-tight">
-              都内で車は持つべき？<br />
-              <span className="text-blue-400">10年コスト診断</span>
-            </h1>
-            <p className="text-sm text-slate-400 leading-relaxed max-w-md mx-auto">
-              カーシェア・中古車・新車の10年間総コストを比較して、あなたのライフスタイルに最適な選択肢がわかります。
-            </p>
-          </div>
-
-          <p className="text-xs text-slate-400">無料で、登録はいりません。入れた数字はこの端末の中だけに残ります。</p>
-        </header>
-
-        {/* ─── この診断でわかること ─── */}
-        <section className="tool-about">
-          <div className="text-center mb-5">
-            <h2 className="text-lg font-extrabold text-white">この診断でわかること</h2>
-            <p className="text-xs text-slate-400 mt-1">都内の車にまつわる「本当のコスト」を可視化します</p>
-          </div>
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-            <BenefitCard icon="" title="10年間の総コスト比較" desc="カーシェア・中古車・新車の10年間コストを同条件で比較。月々の差だけでなく総額でどれだけ違うかがわかります。" />
-            <BenefitCard icon="" title="駐車場代の影響を試算" desc="都内の月額駐車場代（0〜5万円）がコストにどれほど影響するかを可視化。地域差を踏まえた判断ができます。" />
-            <BenefitCard icon="" title="利用頻度別の最適解" desc="月に何日・何時間使うかで、カーシェアが得か所有が得かが変わります。あなたの使い方に合った答えが出ます。" />
-            <BenefitCard icon="" title="住宅費との合算確認" desc="マンション診断と連携し、住宅ローン＋車コストの合計負担を文脈表示。家計全体の視点で判断できます。" />
-          </div>
-        </section>
-
-        {/* ─── 計算の考え方 ─── */}
-        <section className="tool-about bg-slate-800 rounded-2xl border border-slate-700 p-6 space-y-5">
-          <div>
-            <p className="text-xs font-bold text-blue-400 uppercase tracking-wide mb-1">計算の考え方</p>
-            <h2 className="text-base font-extrabold text-white">「所有コスト」と「利用コスト」を正しく比較します</h2>
-            <p className="text-xs text-slate-400 mt-1 leading-relaxed">
-              車の費用は購入価格だけではありません。保険・税金・ガソリン・車検・駐車場など毎月かかる維持費を含めた「10年間の総支出」で比較するのが正しい見方です。
-            </p>
-          </div>
-          <div className="space-y-4">
-            <LogicPoint step="①" title="カーシェアは固定費ゼロが強み" desc="時間料金（1,500円/時）＋距離料金目安（500円/回）のみ。保険・税金・駐車場・車検が一切不要なため、利用頻度が低いほど有利です。" />
-            <LogicPoint step="②" title="所有コストは維持費が本体" desc="中古車は初期費用150万円＋月約3.5万円の維持費、新車は350万円＋月約3.4万円。この月次固定費×120ヶ月が10年コストの大半を占めます。" />
-            <LogicPoint step="③" title="駐車場代が分岐点を左右する" desc="都内の駐車場代は月1〜5万円とエリアで大きく差があります。駐車場代が高いほど所有コストが膨らみ、カーシェアが有利になります。" />
-          </div>
-          <div className="rounded-xl bg-blue-500/10 border border-blue-500/20 px-4 py-3">
-            <p className="text-xs text-blue-300 leading-relaxed">
-              <strong>簡易診断について：</strong>費用は一般的な相場をもとにした参考値です。実際のカーシェア料金・保険内容・ガソリン価格などにより異なります。
-            </p>
-          </div>
-        </section>
+      <div className="page-w tool-page px-4 py-8 space-y-8">
 
         {/* ─── 入力フォーム ─── */}
         <section className="tool-form tool-form-sticky bg-slate-800 rounded-2xl border border-slate-700 p-6 space-y-5">
           <div>
-            <p className="text-xs font-bold text-blue-400 uppercase tracking-wide mb-1">STEP 1</p>
-            <h2 className="text-base font-extrabold text-white">利用状況を入力してください</h2>
-            <p className="text-xs text-slate-400 mt-0.5">現在または想定する車の使い方を選んでください</p>
+            <h2 className="text-base font-extrabold text-white">使い方を細かく合わせる</h2>
           </div>
 
           <div className="space-y-4">
@@ -308,37 +241,21 @@ function CarPageInner() {
 
           <button
             onClick={handleDiagnose}
-            disabled={isLoading}
-            className="w-full bg-blue-600 hover:bg-blue-500 disabled:bg-blue-800 disabled:text-blue-400 text-white font-extrabold py-4 rounded-xl transition-colors text-base flex items-center justify-center gap-2"
+            className="w-full bg-blue-600 hover:bg-blue-500 text-white font-extrabold py-4 rounded-xl transition-colors text-base"
           >
-            {isLoading ? (
-              <>
-                <span className="inline-block w-4 h-4 border-2 border-white border-t-transparent rounded-full animate-spin" />
-                計算中...
-              </>
-            ) : (
-              "10年コストを診断する →"
-            )}
+            内訳と、手放すときの話を見る
           </button>
         </section>
 
-        {/* ─── 診断結果 ─── */}
-        {results && comment && (
-          <div id="car-result" className="scroll-mt-6 space-y-6">
+        <section className="space-y-6">
+          <h2 className="text-xl font-extrabold text-white">10年でいくら走る？</h2>
+          <CarRoads results={results} />
+          <CarAnatomy parkingFeeMan={inputs.parkingFeeMan} />
+        </section>
 
-            <section className="space-y-4">
-              <div className="text-center">
-                <p className="text-xs font-bold text-blue-400 uppercase tracking-wide mb-1">計算結果</p>
-                <h2 className="text-lg font-extrabold text-white">10年間コスト比較</h2>
-                <p className="text-xs text-slate-400 mt-1">
-                  利用{inputs.usageDaysPerMonth}日/月・{inputs.hoursPerUse}時間/回・駐車場{inputs.parkingFeeMan}万円/月
-                </p>
-              </div>
-              <CarRoads results={results} />
-              <div className="pt-4">
-                <CarAnatomy parkingFeeMan={inputs.parkingFeeMan} />
-              </div>
-            </section>
+        {/* ─── 内訳 ─── */}
+        {opened && (
+          <div id="car-result" className="scroll-mt-6 space-y-6">
 
             {mansionIncome && (() => {
               const recommended = results.find((r) => r.isRecommended);
@@ -364,28 +281,8 @@ function CarPageInner() {
             </div>
 
             <section className="bg-slate-800 rounded-2xl border border-slate-700 p-5 space-y-2">
-              <div className="flex items-center gap-2">
-                <span className="w-1.5 h-6 bg-blue-500 rounded-full shrink-0" />
-                <h3 className="text-base font-extrabold text-white">{comment.title}</h3>
-              </div>
-              <p className="text-sm text-slate-400 leading-relaxed pl-3.5">{comment.body}</p>
-            </section>
-
-            <section className="bg-gradient-to-r from-blue-600/20 to-indigo-600/20 rounded-2xl border border-blue-500/30 p-5 space-y-3">
-              <h3 className="text-sm font-extrabold text-white">コスト順ランキング</h3>
-              <ol className="space-y-2">
-                {[...results]
-                  .sort((a, b) => a.totalMan - b.totalMan)
-                  .map((r, i) => (
-                    <li key={r.label} className="flex items-center gap-3">
-                      <span className={`shrink-0 w-6 h-6 rounded-full text-xs font-extrabold flex items-center justify-center text-white ${i === 0 ? "bg-blue-600" : i === 1 ? "bg-slate-500" : "bg-slate-600"}`}>
-                        {i + 1}
-                      </span>
-                      <span className="text-sm font-semibold text-slate-200 flex-1">{r.icon} {r.label}</span>
-                      <span className="text-sm font-bold text-white">{r.totalMan.toLocaleString()}万円</span>
-                    </li>
-                  ))}
-              </ol>
+              <h3 className="text-base font-extrabold text-white">{comment.title}</h3>
+              <p className="text-sm text-slate-400 leading-relaxed">{comment.body}</p>
             </section>
 
             {!fromPlan && (
@@ -450,14 +347,29 @@ function CarPageInner() {
               <img width={1} height={1} src="https://www12.a8.net/0.gif?a8mat=4AZGC3+FAPZCI+5UJQ+5YJRM" alt="" style={{ display: "block" }} />
             </div>
 
-            <button
-              onClick={() => { setResults(null); window.scrollTo({ top: 0, behavior: "smooth" }); }}
-              className="w-full border-2 border-slate-600 text-slate-300 hover:bg-slate-800 font-bold py-3 rounded-xl transition-colors text-sm"
-            >
-              条件を変えて再診断する
-            </button>
           </div>
         )}
+
+        {/* ─── 計算の考え方 ─── */}
+        <section className="tool-about bg-slate-800 rounded-2xl border border-slate-700 p-6 space-y-5">
+          <div>
+            <p className="text-xs font-bold text-blue-400 uppercase tracking-wide mb-1">計算の考え方</p>
+            <h2 className="text-base font-extrabold text-white">「所有コスト」と「利用コスト」を正しく比較します</h2>
+            <p className="text-xs text-slate-400 mt-1 leading-relaxed">
+              車の費用は購入価格だけではありません。保険・税金・ガソリン・車検・駐車場など毎月かかる維持費を含めた「10年間の総支出」で比較するのが正しい見方です。
+            </p>
+          </div>
+          <div className="space-y-4">
+            <LogicPoint title="カーシェアは固定費ゼロが強み" desc="時間料金（1,500円/時）＋距離料金目安（500円/回）のみ。保険・税金・駐車場・車検が一切不要なため、利用頻度が低いほど有利です。" />
+            <LogicPoint title="所有コストは維持費が本体" desc="中古車は初期費用150万円＋月約3.5万円の維持費、新車は350万円＋月約3.4万円。この月次固定費×120ヶ月が10年コストの大半を占めます。" />
+            <LogicPoint title="駐車場代が分岐点を左右する" desc="都内の駐車場代は月1〜5万円とエリアで大きく差があります。駐車場代が高いほど所有コストが膨らみ、カーシェアが有利になります。" />
+          </div>
+          <div className="rounded-xl bg-blue-500/10 border border-blue-500/20 px-4 py-3">
+            <p className="text-xs text-blue-300 leading-relaxed">
+              <strong>簡易診断について：</strong>費用は一般的な相場をもとにした参考値です。実際のカーシェア料金・保険内容・ガソリン価格などにより異なります。
+            </p>
+          </div>
+        </section>
 
         {/* ─── 注意書き ─── */}
         <div className="tool-after rounded-xl bg-blue-500/10 border border-blue-500/20 px-4 py-3">

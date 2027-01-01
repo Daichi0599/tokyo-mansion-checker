@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useEffect, useRef } from "react";
+import { useState, useEffect } from "react";
 import { sendGAEvent } from "@next/third-parties/google";
 import { TOKYO_AREAS, findArea } from "@/lib/areaData";
 import { calcPriceMetrics } from "@/lib/calculator";
@@ -11,11 +11,13 @@ import PropertyTowers from "@/components/figures/PropertyTowers";
 type Signal = "ok" | "warn" | "ng" | "na";
 
 interface Props {
+  form: FormState;
+  onFormChange: (key: keyof FormState, value: string) => void;
   input?: DiagnosisInput;
   safePrice?: number;
 }
 
-interface FormState {
+export interface FormState {
   price:         string;
   sqm:           string;
   area:          string;
@@ -42,7 +44,7 @@ function getVerdict(signals: Signal[]): string {
   return "買い候補";
 }
 
-function calcFutureRatio(area: string, walkMinutes: number, buildingAge: number): number {
+export function calcFutureRatio(area: string, walkMinutes: number, buildingAge: number): number {
   const areaData = findArea(area);
   const avgPpm   = areaData?.avgPricePerSqm ?? 80;
   const areaAdj  = avgPpm >= 150 ? 0.05 : avgPpm >= 100 ? 0.02 : avgPpm >= 70 ? 0.00 : -0.03;
@@ -53,15 +55,10 @@ function calcFutureRatio(area: string, walkMinutes: number, buildingAge: number)
 
 const sortedAreas = [...TOKYO_AREAS].sort((a, b) => b.avgPricePerSqm - a.avgPricePerSqm);
 
-export default function PropertyDiagnosis({ input, safePrice }: Props) {
-  const [form, setForm] = useState<FormState>({
-    price: "", sqm: "", area: "世田谷区",
-    buildingAge: "", walkMinutes: "", managementFee: "",
-  });
+export default function PropertyDiagnosis({ form, onFormChange, input, safePrice }: Props) {
   const [result, setResult] = useState<ResultState | null>(null);
   const [localSafePrice, setLocalSafePrice] = useState<number | undefined>(undefined);
   const [copied, setCopied] = useState(false);
-  const hasStarted = useRef(false);
 
   useEffect(() => {
     if (safePrice !== undefined) return;
@@ -74,13 +71,7 @@ export default function PropertyDiagnosis({ input, safePrice }: Props) {
   const effectiveSafePrice = safePrice ?? localSafePrice;
 
   const set = (key: keyof FormState) =>
-    (e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement>) => {
-      if (!hasStarted.current) {
-        hasStarted.current = true;
-        sendGAEvent("event", "tool_start", { tool: "property_diagnosis" });
-      }
-      setForm((prev) => ({ ...prev, [key]: e.target.value }));
-    };
+    (e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement>) => onFormChange(key, e.target.value);
 
   const handleDiagnose = () => {
     const priceNum = parseInt(form.price);
@@ -91,7 +82,7 @@ export default function PropertyDiagnosis({ input, safePrice }: Props) {
       price:         priceNum,
       sqm:           sqmNum,
       managementFee: parseFloat(form.managementFee) || 0,
-      buildingAge:   parseInt(form.buildingAge) || 5,
+      buildingAge:   Number.isNaN(parseInt(form.buildingAge)) ? 5 : parseInt(form.buildingAge),
       walkMinutes:   parseInt(form.walkMinutes) || 10,
       area:          form.area,
     });
@@ -150,10 +141,7 @@ export default function PropertyDiagnosis({ input, safePrice }: Props) {
     <div className="rounded-2xl border border-slate-700 bg-slate-800 overflow-hidden">
       {/* ヘッダー */}
       <div className="px-6 py-4 border-b border-slate-700 bg-slate-900/50">
-        <h2 className="text-base font-bold text-white">気になる物件を診断する</h2>
-        <p className="text-xs text-slate-400 mt-0.5">
-          SUUMOなどで見つけた物件のスペックを入力 → 予算・割安感・管理費を即確認
-        </p>
+        <h2 className="text-base font-bold text-white">見ている物件の数字を入れる</h2>
       </div>
 
       <div className={`px-6 py-5 space-y-4 ${result ? "tool-page" : ""}`}>
@@ -238,7 +226,7 @@ export default function PropertyDiagnosis({ input, safePrice }: Props) {
           disabled={isDisabled}
           className="w-full bg-blue-600 hover:bg-blue-500 disabled:bg-slate-700 disabled:text-slate-500 disabled:cursor-not-allowed text-white font-bold py-3 rounded-xl transition-colors text-sm"
         >
-          この物件を診断する
+          区の平均や10年後と比べる
         </button>
         </div>
 

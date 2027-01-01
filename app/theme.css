@@ -239,6 +239,7 @@ input[type="range"], input[type="checkbox"], input[type="radio"] { accent-color:
   .tool-page > .tool-after { order: 2; }
   .tool-page [id$="result"] { scroll-margin-top: 4.5rem; }
 }
+.hero-title { text-wrap: balance; word-break: auto-phrase; }
 /* 入力欄が画面に収まる高さのときだけ、結果を読む間も左に残す */
 @media (min-width: 1024px) and (min-height: 820px) {
   .tool-page > .tool-form-sticky { position: sticky; top: 4.5rem; }

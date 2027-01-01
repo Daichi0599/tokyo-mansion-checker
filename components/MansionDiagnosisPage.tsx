@@ -1,11 +1,14 @@
 "use client";
 
-import { useState } from "react";
+import { useRef, useState } from "react";
 import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
 import { sendGAEvent } from "@next/third-parties/google";
 import { MANSION_FAQ } from "@/lib/mansionFaq";
-import DiagnosisForm       from "@/components/DiagnosisForm";
+import DiagnosisForm, { defaultValues } from "@/components/DiagnosisForm";
+import ToolHero            from "@/components/ToolHero";
+import WardSkyline, { wardsWithin } from "@/components/figures/WardSkyline";
+import PriceTowers         from "@/components/figures/PriceTowers";
 import DiagnosisResultCard from "@/components/DiagnosisResult";
 import LiveAdjust          from "@/components/LiveAdjust";
 import ResultTabs          from "@/components/ResultTabs";
@@ -51,24 +54,9 @@ const mogeCtaByLevel: Record<string, { title: string; desc: string; cta: string 
    サブコンポーネント（インライン定義）
 ─────────────────────────────────────────── */
 
-function BenefitCard({ icon, title, desc }: { icon: string; title: string; desc: string }) {
-  return (
-    <div className="flex items-start gap-3 bg-slate-800 rounded-xl border border-slate-700 p-4">
-      <span className="text-2xl shrink-0 mt-0.5">{icon}</span>
-      <div>
-        <p className="text-sm font-bold text-slate-100">{title}</p>
-        <p className="text-xs text-slate-400 mt-0.5 leading-relaxed">{desc}</p>
-      </div>
-    </div>
-  );
-}
-
-function LogicPoint({ step, title, desc }: { step: string; title: string; desc: string }) {
+function LogicPoint({ title, desc }: { title: string; desc: string }) {
   return (
     <div className="flex items-start gap-3">
-      <span className="shrink-0 w-7 h-7 rounded-full bg-blue-500/20 text-blue-300 text-xs font-extrabold flex items-center justify-center mt-0.5">
-        {step}
-      </span>
       <div>
         <p className="text-sm font-bold text-slate-100">{title}</p>
         <p className="text-xs text-slate-400 mt-0.5 leading-relaxed">{desc}</p>
@@ -110,7 +98,21 @@ export default function Home() {
   const [result, setResult]                 = useState<DiagnosisResult | null>(null);
   const [diagnosisInput, setDiagnosisInput] = useState<DiagnosisInput | null>(null);
   const [isLoading, setIsLoading]           = useState(false);
+  const [sqm, setSqm]                       = useState(60);
+  const [manualValues, setManualValues]     = useState<DiagnosisInput | null>(null);
+  const hasStarted = useRef(false);
   const profile = useLifeProfile();
+  const values: DiagnosisInput = manualValues ?? { ...defaultValues, ...(profile ? toDiagnosisInput(profile) : {}) };
+  // 入力の途中の値（年収「8」など）でも図が壊れないよう、計算に渡すときだけ下限をかける
+  const live = diagnose({ ...values, annualIncome: Math.max(100, values.annualIncome), repaymentYears: Math.max(5, values.repaymentYears) });
+
+  const changeValue = (key: keyof DiagnosisInput, value: number) => {
+    if (!hasStarted.current) {
+      hasStarted.current = true;
+      sendGAEvent("event", "tool_start", { tool: "mansion_diagnosis" });
+    }
+    setManualValues({ ...values, [key]: value });
+  };
 
   /** 診断結果の確定。他ツールへの引き継ぎ保存と、プラン経由なら書き戻しもここで行う */
   const commitDiagnosis = (input: DiagnosisInput) => {
@@ -132,6 +134,7 @@ export default function Home() {
 
   const handleLiveApply = (input: DiagnosisInput) => {
     commitDiagnosis(input);
+    setManualValues(input);
     sendGAEvent("event", "live_adjust_apply", { tool: "mansion_diagnosis" });
   };
 
@@ -183,79 +186,45 @@ export default function Home() {
         </div>
       )}
 
-      <div className="page-w tool-page tool-page-long px-4 py-6 space-y-8 lg:py-10">
+      <ToolHero
+        title={<>都内マンション、<br /><span className="text-blue-400">どの区なら買える？</span></>}
+        figure={<WardSkyline priceMan={live.safePrice} sqm={sqm} />}
+        answers={[
+          { label: "無理なく買えるのは", value: live.safePrice.toLocaleString(), unit: "万円まで" },
+          { label: `${sqm}㎡の平均に届くのは`, value: String(wardsWithin(live.safePrice, sqm)), unit: "区 / 23区" },
+        ]}
+        choices={[
+          { label: "世帯年収は？", value: values.annualIncome, onChange: (v: number) => changeValue("annualIncome", v), options: [[600, "600万"], [800, "800万"], [1000, "1,000万"], [1200, "1,200万"]] },
+          { label: "どのくらいの広さ？", value: sqm, onChange: (v: number) => setSqm(v), options: [[40, "40㎡"], [50, "50㎡"], [60, "60㎡"], [70, "70㎡"]] },
+        ]}
+        note={`建物の高さが、その区の${sqm}㎡の平均価格（2024年の推計単価から計算）。青い区は予算の中に入ります。頭金${values.downPayment.toLocaleString()}万円・金利${values.interestRate}%・${values.repaymentYears}年、管理費などを入れて計算しています。`}
+      />
 
-        {/* ─── 1. ヒーローセクション ───
-            モバイル(375px)で最初の入力欄が y=775px にあり、1画面スクロールしないと
-            診断を始められなかった。ヒーローを削って入力欄をファーストビューに入れている。 */}
-        <header className="tool-head text-center space-y-4">
-
-
-          {/* メインキャッチ */}
-          <div className="space-y-3">
-            <h1 className="text-2xl sm:text-3xl font-extrabold text-white leading-tight">
-              「借りられる額」より<br />
-              <span className="text-blue-400">「無理なく買える額」</span>がわかる<br />
-              都内マンション購入診断
-            </h1>
-            <p className="text-sm text-slate-300 leading-relaxed max-w-md mx-auto">
-              世帯年収・頭金・生活費・管理費まで含めた<br className="hidden sm:block" />
-              実質住居費で、安全購入価格を無料で算出します。
-            </p>
-          </div>
-
-          {/* 安心バッジ。フォームが直下にあるためヒーローCTAは置いていない */}
-          <p className="text-xs text-slate-400">無料で、登録はいりません。入れた数字はこの端末の中だけに残ります。</p>
-        </header>
+      <div className="page-w tool-page tool-page-long px-4 py-8 space-y-8">
 
         {/* ─── 2. 診断フォーム（ファーストビュー直後） ─── */}
         <DiagnosisForm
           onSubmit={handleSubmit}
           isLoading={isLoading}
-          initialValues={profile ? toDiagnosisInput(profile) : undefined}
+          values={values}
+          onChange={changeValue}
         />
+
+        {!result && (
+          <section className="space-y-3">
+            <h2 className="text-lg font-extrabold text-white">どこから苦しくなる？</h2>
+            <PriceTowers prices={[live.safePrice, live.aggressivePrice, live.dangerPrice]} downPayment={values.downPayment} />
+          </section>
+        )}
 
         {/* ─── 3. この診断でわかること（フォームの下） ─── */}
         <details className="group">
           <summary className="cursor-pointer list-none flex items-center justify-center gap-2 text-xs font-bold text-blue-400 hover:text-blue-300 transition-colors py-1">
-            <span className="group-open:hidden">▼ この診断でわかること・計算の考え方を見る</span>
+            <span className="group-open:hidden">▼ 計算の考え方を見る</span>
             <span className="hidden group-open:inline">▲ 閉じる</span>
           </summary>
 
           <div className="mt-6 space-y-8">
-            <section aria-labelledby="benefits-heading">
-              <div className="text-center mb-5">
-                <h2 id="benefits-heading" className="text-lg font-extrabold text-white">
-                  この診断でわかること
-                </h2>
-                <p className="text-xs text-slate-400 mt-1">
-                  便利な計算機ではなく、家計の判断材料になる診断を目指しています
-                </p>
-              </div>
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                <BenefitCard
-                  icon=""
-                  title="安全な購入価格の目安"
-                  desc="年収・生活費・管理費から、家計を崩しにくい上限価格を算出"
-                />
-                <BenefitCard
-                  icon=""
-                  title="月々の実質住居費"
-                  desc="ローン返済だけでなく、管理費・修繕積立金を含めた月額負担"
-                />
-                <BenefitCard
-                  icon=""
-                  title="負担率が安全か確認"
-                  desc="年収に対する住居費の割合で「背伸びしすぎていないか」をチェック"
-                />
-                <BenefitCard
-                  icon=""
-                  title="条件を変えて比較"
-                  desc="頭金・金利・返済年数を変えると月返済がどう変わるかをすぐ確認"
-                />
-              </div>
-            </section>
-
             <section className="bg-slate-800 rounded-2xl border border-slate-700 p-6 space-y-5">
               <div>
                 <p className="text-xs font-bold text-blue-400 uppercase tracking-wide mb-1">診断の考え方</p>
@@ -269,17 +238,14 @@ export default function Home() {
               </div>
               <div className="space-y-4">
                 <LogicPoint
-                  step="①"
                   title="住居費負担率（ローン＋管理費）"
                   desc="月々の返済額と管理費・修繕積立金の合計が、世帯年収の25%以内に収まる価格を算出（標準設定）。30%が背伸び圏、35%超が注意圏の目安です。フォームの「詳細設定」で安全ラインと年収倍率の上限を変えられます。"
                 />
                 <LogicPoint
-                  step="②"
                   title="管理費・修繕積立金も込みで計算"
                   desc="都内マンションはローン以外に月2〜5万円の固定費が発生します。これを含めた「実質月負担」で診断するのがこのツールの特徴です。"
                 />
                 <LogicPoint
-                  step="③"
                   title="頭金・金利・返済年数の影響を可視化"
                   desc="条件を変えると月返済額や負担率がどう変わるかを、診断後のシミュレーターで確認できます。"
                 />
@@ -365,17 +331,17 @@ export default function Home() {
                   <div className="px-5 py-4 space-y-3">
                     {/* パーソナライズされた節約額ハイライト */}
                     {showSaving && (
-                      <div className="bg-gradient-to-r from-amber-500/10 to-orange-500/10 border-2 border-orange-500/40 rounded-2xl p-4 text-center">
-                        <p className="text-xs font-bold text-orange-300 mb-2">あなたの条件で金利0.3%改善すると…</p>
+                      <div className="bg-blue-500/10 border-2 border-blue-500/40 rounded-2xl p-4 text-center">
+                        <p className="text-xs font-bold text-blue-300 mb-2">あなたの条件で金利0.3%改善すると…</p>
                         <div className="flex items-center justify-center gap-4">
                           <div>
-                            <p className="text-3xl font-black text-orange-300">月{savingPerMonth.toLocaleString()}円</p>
-                            <p className="text-xs text-orange-400 mt-0.5">毎月の節約</p>
+                            <p className="text-3xl font-black text-blue-300">月{savingPerMonth.toLocaleString()}円</p>
+                            <p className="text-xs text-blue-400 mt-0.5">毎月の節約</p>
                           </div>
-                          <span className="text-orange-400 text-2xl font-bold">+</span>
+                          <span className="text-blue-400 text-2xl font-bold">+</span>
                           <div>
-                            <p className="text-3xl font-black text-orange-300">{savingTotal}万円</p>
-                            <p className="text-xs text-orange-400 mt-0.5">{y}年間の総節約</p>
+                            <p className="text-3xl font-black text-blue-300">{savingTotal}万円</p>
+                            <p className="text-xs text-blue-400 mt-0.5">{y}年間の総節約</p>
                           </div>
                         </div>
                       </div>
@@ -411,14 +377,14 @@ export default function Home() {
             })()}
 
             {/* ② .5 火災保険（サブアフィリエイト）— モゲチェック直後に移動 */}
-            <div className="rounded-2xl border-2 border-orange-500/40 bg-gradient-to-br from-orange-500/10 to-amber-500/10 px-5 py-4 space-y-3">
+            <div className="rounded-2xl border-2 border-blue-500/40 bg-blue-500/10 px-5 py-4 space-y-3">
               <div className="flex items-start justify-between gap-2">
                 <div className="space-y-1">
-                  <p className="text-xs font-bold text-orange-400 uppercase tracking-wide">マンション購入時に必須・今だけ無料</p>
+                  <p className="text-xs font-bold text-blue-400 uppercase tracking-wide">マンション購入時に必須・今だけ無料</p>
                   <p className="text-sm font-bold text-slate-100">火災保険、1社だけで決めていませんか？</p>
                   <p className="text-xs text-slate-300 leading-relaxed">1社だけで決めると<strong className="text-white">年間数万円損</strong>するケースも。一括見積もりは<strong className="text-white">完全無料</strong>で、回答者全員にセブンプレミアムカフェラテをプレゼント中。</p>
                 </div>
-                <span className="text-xs text-orange-400 shrink-0 whitespace-nowrap">広告</span>
+                <span className="text-xs text-blue-400 shrink-0 whitespace-nowrap">広告</span>
               </div>
               <a
                 href="https://px.a8.net/svt/ejp?a8mat=4AZGC3+FBBEYA+2PS+2NBPO2"
@@ -432,7 +398,7 @@ export default function Home() {
               >
                 無料で火災保険を一括見積もりする →
               </a>
-              <p className="text-center text-xs text-orange-300 font-semibold">✓ 完全無料　✓ 最短3分　✓ 回答者全員プレゼント付き</p>
+              <p className="text-center text-xs text-blue-300 font-semibold">✓ 完全無料　✓ 最短3分　✓ 回答者全員プレゼント付き</p>
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img width={1} height={1} src="https://www18.a8.net/0.gif?a8mat=4AZGC3+FBBEYA+2PS+2NBPO2" alt="" style={{ display: "block" }} />
             </div>

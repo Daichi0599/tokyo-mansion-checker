@@ -45,41 +45,16 @@ export default function CheckPage() {
         </div>
       </nav>
 
-      <div className="page-w px-4 py-10 space-y-6">
+      <Suspense fallback={null}>
+        <div className="page-w px-4"><CheckPlanBanner /></div>
+      </Suspense>
 
-        <Suspense fallback={null}>
-          <CheckPlanBanner />
-        </Suspense>
+      <CheckPageTabs />
 
-        {/* ヒーロー */}
-        <header className="tool-head text-center space-y-3 lg:text-left">
-          <h1 className="text-2xl sm:text-3xl font-extrabold text-white leading-tight">
-            気になる物件を<br className="sm:hidden" />すぐ診断
-          </h1>
-          <p className="text-sm text-slate-400 leading-relaxed max-w-md mx-auto">
-            SUUMOで見つけた物件のスペックを入力 → 予算・割安感・管理費を即確認。
-            結果をシェアしてパートナーと一緒に検討できます。
-          </p>
-        </header>
-
-        {/* Step 1 誘導バナー */}
-        <div className="rounded-xl border border-blue-500/30 bg-blue-500/10 px-4 py-3 flex items-center justify-between gap-3">
-          <div>
-            <p className="text-xs font-bold text-blue-300">Step 1 を先にやると精度UP</p>
-            <p className="text-xs text-slate-400 mt-0.5">
-              自分の安全購入価格を診断すると、予算シグナルが自動で連携されます
-            </p>
-          </div>
-          <a
-            href="/mansion"
-            className="shrink-0 text-xs font-bold bg-blue-600 text-white px-3 py-2 rounded-lg hover:bg-blue-500 transition-colors whitespace-nowrap"
-          >
-            購入上限を診断 →
-          </a>
-        </div>
-
-        {/* 物件診断 / 物件比較タブ */}
-        <CheckPageTabs />
+      <div className="page-w space-y-6 px-4 py-6">
+        <p className="text-sm leading-relaxed text-slate-300">
+          自分の予算をまだ出していなければ、<Link href="/mansion" className="font-bold text-blue-300 underline underline-offset-4">無理なく買える価格</Link>を先に計算すると、物件の図に予算の線が入ります。
+        </p>
 
         <Suspense fallback={null}>
           <CheckPlanBridgeCta />

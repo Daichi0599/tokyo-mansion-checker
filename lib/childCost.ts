@@ -159,41 +159,48 @@ export interface ChildResult {
   birth: BirthResult;
 }
 
-export function calculateCosts(input: ChildInput): ChildResult {
-  const { nursery, schoolPolicy, university, extracurriculars, numChildren, childCurrentAge, juken } = input;
-
-  const birth = calcBirth(input);
-
+/** 1人を育てるのに、0歳から21歳までの各年にかかる額。時期別の合計もここから出す */
+export function yearlyChildCosts(input: ChildInput, includeExtra = true): number[] {
+  const { nursery, schoolPolicy, university, extracurriculars, juken } = input;
   // 都内の認可保育園は2025年9月から0〜2歳の第1子も無償（所得制限なし）。認可外は補助を引く前の額
-  // 0〜5歳：保育料（0〜2歳）＋ベビー用品。3〜5歳は幼保無償化で副食費等の実費のみ
-  const nurseryCost = (nursery === "hoiku_public" ? 0 : 7) * 36;
+  const nurseryRate = nursery === "hoiku_public" ? 0 : 7;
   const babyGoods = 50;
-  const phase0to5 = nurseryCost + babyGoods + 0.5 * 36;
-
   // 小学期：公立は給食費・教材費・PTA等で月0.8万、私立は月5万
   const elemRate = schoolPolicy === "elem_private" ? 5 : 0.8;
-  const phase6to11 = elemRate * 72;
-
   // 中高期：都内私立は年100〜120万（月8.5〜10万）が相場
   const juniorRate = schoolPolicy === "all_public" ? 0.5 : 8.5;
   const highRate = schoolPolicy === "all_public" ? 2 : 8;
-  const phase12to17 = juniorRate * 36 + highRate * 36;
+  // 大学：1年の学費と、初年度だけの入学金
+  const [tuition, entrance] = university === "national" ? [54, 28] : university === "private_arts" ? [80, 30] : [120, 30];
 
-  let univCost: number;
-  if (university === "national") univCost = 54 * 4 + 28;
-  else if (university === "private_arts") univCost = 80 * 4 + 30;
-  else univCost = 120 * 4 + 30;
+  return Array.from({ length: 22 }, (_, age) => {
+    // 3〜5歳は幼保無償化で副食費等の実費のみ
+    if (age < 3) return nurseryRate * 12 + (age === 0 ? babyGoods : 0);
+    if (age < 6) return 0.5 * 12;
+    if (age >= 18) return tuition + (age === 18 ? entrance : 0);
+    const extra = includeExtra ? EXTRA_MONTHLY[extracurriculars] * 12 : 0;
+    if (age < 12) return elemRate * 12 + (age >= 9 ? jukenCost(juken, schoolPolicy) / 3 : 0) + extra;
+    return (age < 15 ? juniorRate : highRate) * 12 + extra;
+  });
+}
 
-  // 中学受験塾は小4〜6に集中するため、習い事（12年の一定額）とは別枠で持つ。
-  // 小学校から私立の場合は受験しない前提で計上しない。
-  const jukenCostPerChild = juken === "juken" && schoolPolicy !== "elem_private" ? JUKEN_COST : 0;
+/** 中学受験塾は小4〜6に集中するため、習い事とは別枠で持つ。小学校から私立の場合は計上しない */
+const jukenCost = (juken: JukenPlan, schoolPolicy: SchoolPolicy) => (juken === "juken" && schoolPolicy !== "elem_private" ? JUKEN_COST : 0);
+
+export function calculateCosts(input: ChildInput): ChildResult {
+  const { schoolPolicy, extracurriculars, numChildren, childCurrentAge, juken } = input;
+
+  const birth = calcBirth(input);
+  const yearly = yearlyChildCosts(input, false);
+  const sum = (from: number, to: number) => Math.round(yearly.slice(from, to).reduce((n, v) => n + v, 0) * 10) / 10;
+  const jukenCostPerChild = jukenCost(juken, schoolPolicy);
   const extraCostPerChild = EXTRA_MONTHLY[extracurriculars] * 144;
 
   const phases: PhaseBreakdown[] = [
-    { label: "乳幼児期", ageRange: "0〜5歳", costPerChild: phase0to5 },
-    { label: "小学期", ageRange: "6〜11歳", costPerChild: phase6to11 + jukenCostPerChild },
-    { label: "中高期", ageRange: "12〜17歳", costPerChild: phase12to17 },
-    { label: "大学期", ageRange: "18〜21歳", costPerChild: univCost },
+    { label: "乳幼児期", ageRange: "0〜5歳", costPerChild: sum(0, 6) },
+    { label: "小学期", ageRange: "6〜11歳", costPerChild: sum(6, 12) },
+    { label: "中高期", ageRange: "12〜17歳", costPerChild: sum(12, 18) },
+    { label: "大学期", ageRange: "18〜21歳", costPerChild: sum(18, 22) },
   ];
 
   const basePerChild = phases.reduce((sum, p) => sum + p.costPerChild, 0);

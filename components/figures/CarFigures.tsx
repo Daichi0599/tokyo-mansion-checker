@@ -1,7 +1,7 @@
 import { OWNERSHIP, type CostResult } from "@/lib/carCost";
 
 /** 横向きの車。左下が (0,0)、幅は約200 */
-function Car({ body = "#3b749b" }: { body?: string }) {
+export function Car({ body = "#3b749b" }: { body?: string }) {
   return (
     <g>
       <path d="M8 -22C6 -40 14 -46 34 -49L58 -74C63 -79 69 -81 77 -81H122C131 -81 137 -78 143 -72L163 -50C184 -47 195 -43 197 -32L198 -20C198 -16 195 -14 191 -14H14C10 -14 8 -17 8 -22Z" fill={body} />

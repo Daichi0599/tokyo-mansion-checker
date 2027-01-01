@@ -1,6 +1,7 @@
 "use client";
 
-import GrowthChart from "@/components/figures/GrowthChart";
+import ChildYears, { SchoolRoutes } from "@/components/figures/ChildYears";
+import ToolHero from "@/components/ToolHero";
 import { CHILD_FAQ } from "@/lib/toolFaq";
 
 import { useState, useEffect, useRef, Suspense } from "react";
@@ -12,6 +13,7 @@ import { useLifeProfile, saveLifeProfile, createDefaultProfile, toChildInput, ap
 import { trackPlanEvent } from "@/lib/analytics";
 import {
   calculateCosts,
+  yearlyChildCosts,
   calcSubsidies,
   BIRTH_GROSS,
   BIRTH_LUMP_SUM,
@@ -31,42 +33,12 @@ import {
 } from "@/lib/childCost";
 
 /* ───────────────────────────────────────────
-   Diagnosis Comment
-─────────────────────────────────────────── */
-
-function getDiagnosisComment(result: ChildResult, numChildren: NumChildren): {
-  level: "green" | "yellow" | "orange" | "red";
-  message: string;
-} {
-  const total = result.grandTotal;
-  if (total < 1000) return { level: "green", message: `総額${total.toLocaleString()}万円の準備が必要です。比較的コントロールしやすい水準です。学資保険や投資信託で計画的に積み立てれば、住宅ローンとの両立も十分可能です。` };
-  if (total < 2000) return { level: "yellow", message: `総額${total.toLocaleString()}万円の準備が必要です。住宅ローンと合わせてキャッシュフロー計画が重要です。月々の積立額の目安は${result.monthlyBurden}万円。早めに学資保険やNISAの活用を検討しましょう。` };
-  if (total < 3000) return { level: "orange", message: `総額${total.toLocaleString()}万円は高水準です。住宅ローンと並行して子育て費用を賄うには、世帯収入と支出の管理が欠かせません。FPへの相談でキャッシュフロー全体を最適化することをおすすめします。` };
-  return { level: "red", message: `総額${total.toLocaleString()}万円は非常に高い水準です。教育方針の見直しや段階的な費用計画が必要です。住宅ローンとの両立には、収入アップ・投資・費用の優先順位付けをFPと相談することを強くおすすめします。` };
-}
-
-/* ───────────────────────────────────────────
    UI Components
 ─────────────────────────────────────────── */
 
-function BenefitCard({ icon, title, desc }: { icon: string; title: string; desc: string }) {
-  return (
-    <div className="flex items-start gap-3 bg-slate-800 rounded-xl border border-slate-700 p-4">
-      <span className="text-2xl shrink-0 mt-0.5">{icon}</span>
-      <div>
-        <p className="text-sm font-bold text-slate-200">{title}</p>
-        <p className="text-xs text-slate-400 mt-0.5 leading-relaxed">{desc}</p>
-      </div>
-    </div>
-  );
-}
-
-function LogicPoint({ step, title, desc }: { step: string; title: string; desc: string }) {
+function LogicPoint({ title, desc }: { title: string; desc: string }) {
   return (
     <div className="flex items-start gap-3">
-      <span className="shrink-0 w-7 h-7 rounded-full bg-blue-500/20 text-blue-300 text-xs font-extrabold flex items-center justify-center mt-0.5">
-        {step}
-      </span>
       <div>
         <p className="text-sm font-bold text-slate-200">{title}</p>
         <p className="text-xs text-slate-400 mt-0.5 leading-relaxed">{desc}</p>
@@ -154,7 +126,7 @@ const phaseColors: Record<string, { border: string; bg: string; badgeText: strin
   "0〜2歳": { border: "border-blue-500/40", bg: "bg-blue-500/10", badgeText: "text-blue-300" },
   "3〜5歳": { border: "border-sky-500/40", bg: "bg-sky-500/10", badgeText: "text-sky-300" },
   "小学校（6〜12歳）": { border: "border-emerald-500/40", bg: "bg-emerald-500/10", badgeText: "text-emerald-300" },
-  "中学〜高校（13〜18歳）": { border: "border-amber-500/40", bg: "bg-amber-500/10", badgeText: "text-amber-300" },
+  "中学〜高校（13〜18歳）": { border: "border-blue-500/40", bg: "bg-blue-500/10", badgeText: "text-blue-400" },
   "大学（18〜22歳）": { border: "border-purple-500/40", bg: "bg-purple-500/10", badgeText: "text-purple-300" },
 };
 
@@ -229,8 +201,8 @@ function SubsidySection({ result, input }: { result: ChildResult | null; input: 
         </div>
       )}
 
-      <div className="rounded-xl bg-amber-500/10 border border-amber-500/30 px-4 py-3 space-y-1">
-        <ul className="text-xs text-amber-300 space-y-1 leading-relaxed">
+      <div className="rounded-xl bg-blue-500/10 border border-blue-500/20 px-4 py-3 space-y-1">
+        <ul className="text-xs text-slate-300 space-y-1 leading-relaxed">
           <li>・自治体（区・市）によって内容が大きく異なります。</li>
           <li>・制度は毎年見直されます。申請時期を逃さないよう市区町村の窓口やWebサイトで最新情報を確認してください。</li>
           <li>・東京都の例を参考にしています。</li>
@@ -300,8 +272,10 @@ function ChildCostPageInner() {
       ? { ...profileInput, parentIncome: snapNumber(profileInput.parentIncome, PARENT_INCOME_OPTIONS) }
       : {}),
   };
-  const [result, setResult] = useState<ChildResult | null>(null);
-  const [isLoading, setIsLoading] = useState(false);
+  const [opened, setOpened] = useState(false);
+  const result = calculateCosts(input);
+  const yearly = yearlyChildCosts(input);
+  const peak = Math.max(...yearly);
   const [mansionIncome, setMansionIncome] = useState<number | null>(null);
 
   useEffect(() => {
@@ -315,33 +289,24 @@ function ChildCostPageInner() {
   }, []);
 
   const handleCalculate = () => {
-    setIsLoading(true);
-    setResult(null);
-    setTimeout(() => {
-      const r = calculateCosts(input);
-      setResult(r);
-      sendGAEvent("event", "diagnosis_run", {
-        page: "child",
-        num_children: input.numChildren,
-        nursery: input.nursery,
-        school_policy: input.schoolPolicy,
-        university: input.university,
-        extracurriculars: input.extracurriculars,
-        grand_total_man: r.grandTotal,
-      });
-      if (fromPlan && profile) {
-        saveLifeProfile(applyChildResultToProfile(profile, input));
-        trackPlanEvent("plan_sync_writeback", { tool: "child" });
-      }
-      setIsLoading(false);
-      setTimeout(() => {
-        document.getElementById("child-result")?.scrollIntoView({ behavior: "smooth", block: "start" });
-      }, 100);
-    }, 500);
+    setOpened(true);
+    sendGAEvent("event", "diagnosis_run", {
+      page: "child",
+      num_children: input.numChildren,
+      nursery: input.nursery,
+      school_policy: input.schoolPolicy,
+      university: input.university,
+      extracurriculars: input.extracurriculars,
+      grand_total_man: result.grandTotal,
+    });
+    if (fromPlan && profile) {
+      saveLifeProfile(applyChildResultToProfile(profile, input));
+      trackPlanEvent("plan_sync_writeback", { tool: "child" });
+    }
+    setTimeout(() => document.getElementById("child-result")?.scrollIntoView({ behavior: "smooth", block: "start" }), 100);
   };
 
   const handleBridgeToPlan = () => {
-    if (!result) return;
     const base = profile ?? createDefaultProfile("all");
     saveLifeProfile(applyChildResultToProfile(base, input));
     trackPlanEvent("detail_tool_bridge", { tool: "child" });
@@ -355,16 +320,6 @@ function ChildCostPageInner() {
       sendGAEvent("event", "tool_start", { tool: "child_diagnosis" });
     }
     setManualInput({ ...input, [key]: value });
-    setResult(null);
-  };
-
-  const diagnosis = result ? getDiagnosisComment(result, input.numChildren) : null;
-
-  const diagnosisColors = {
-    green: { bg: "bg-emerald-500/10", border: "border-emerald-500/30", text: "text-emerald-400", icon: "" },
-    yellow: { bg: "bg-yellow-500/10", border: "border-yellow-500/30", text: "text-yellow-400", icon: "" },
-    orange: { bg: "bg-orange-500/10", border: "border-orange-500/30", text: "text-orange-400", icon: "" },
-    red: { bg: "bg-red-500/10", border: "border-red-500/30", text: "text-red-400", icon: "" },
   };
 
   const extraLabelMap: Record<ExtracurricularsLevel, string> = {
@@ -399,62 +354,26 @@ function ChildCostPageInner() {
         </div>
       )}
 
-      <div className="page-w tool-page px-4 py-10 space-y-8">
+      <ToolHero
+        title={<>子育て費用は、<br /><span className="text-blue-400">何歳でいちばんかかる？</span></>}
+        figure={<ChildYears yearly={yearly} now={input.childCurrentAge} />}
+        answers={[
+          { label: "1人あたり、大学まで", value: Math.round(result.totalPerChild).toLocaleString(), unit: "万円" },
+          { label: `いちばん重い${yearly.indexOf(peak)}歳の1年`, value: Math.round(peak).toLocaleString(), unit: "万円" },
+        ]}
+        choices={[
+          { label: "小中高は？", value: input.schoolPolicy, onChange: (v: SchoolPolicy) => update("schoolPolicy", v), options: [["all_public", "ずっと公立"], ["junior_private", "中学から私立"], ["elem_private", "小学校から私立"]] },
+          { label: "大学は？", value: input.university, onChange: (v: UniversityType) => update("university", v), options: [["national", "国立"], ["private_arts", "私立文系"], ["private_science", "私立理系"]] },
+        ]}
+        note="棒1本が1年分で、薄い棒はもう過ぎた年。食費や住居費、児童手当などの支援は入っていません。"
+      />
 
-        {/* ─── ヘッダー ─── */}
-        <header className="tool-head space-y-5 text-center">
-          <div className="space-y-3">
-            <h1 className="text-2xl sm:text-3xl font-extrabold text-white leading-tight">
-              子育て総費用<br />
-              <span className="text-blue-400">シミュレーター</span>
-            </h1>
-            <p className="text-sm text-slate-400 leading-relaxed max-w-md mx-auto">
-              保育園・学校・大学・習い事の選択肢ごとに、0歳〜大学卒業までの総費用を即座に試算します。
-            </p>
-          </div>
-          <p className="text-xs text-slate-400">無料で、登録はいりません。入れた数字はこの端末の中だけに残ります。</p>
-        </header>
-
-        {/* ─── この診断でわかること ─── */}
-        <section className="tool-about">
-          <div className="text-center mb-5">
-            <h2 className="text-lg font-extrabold text-white">この診断でわかること</h2>
-            <p className="text-xs text-slate-400 mt-1">教育費の「全体像」を把握して、住宅ローンとの両立を判断できます</p>
-          </div>
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-            <BenefitCard icon="" title="0歳〜大学卒業まで一括試算" desc="保育園・小中高・大学・習い事のフェーズ別費用を一覧化。教育方針を変えると総額がどう変わるかをすぐ確認できます。" />
-            <BenefitCard icon="" title="月換算の積立目安がわかる" desc="総額を264ヶ月（0〜22歳）で割った月々の積立目安を表示。学資保険やNISAの目標金額設定に活用できます。" />
-            <BenefitCard icon="" title="教育方針別のコスト差を比較" desc="全公立 vs 中学から私立 vs 小学から私立で、子ども1人あたりの差額がひと目でわかります。" />
-            <BenefitCard icon="" title="住宅ローンとの両立を確認" desc="マンション診断と連携し、月の積立目安が年収比何%かを表示。住宅費と教育費を合わせた家計全体で判断できます。" />
-          </div>
-        </section>
-
-        {/* ─── 計算の考え方 ─── */}
-        <section className="tool-about bg-slate-800 rounded-2xl border border-slate-700 p-6 space-y-5">
-          <div>
-            <p className="text-xs font-bold text-blue-400 uppercase tracking-wide mb-1">計算の考え方</p>
-            <h2 className="text-base font-extrabold text-white">「フェーズ別コスト」で教育費の全体像を把握します</h2>
-            <p className="text-xs text-slate-400 mt-1 leading-relaxed">
-              子育て費用は「生まれた瞬間から大学卒業まで」の長期にわたります。フェーズごとに費用の山があり、特に大学期と中高私立期は一時的に家計負担が急増します。
-            </p>
-          </div>
-          <div className="space-y-4">
-            <LogicPoint step="①" title="乳幼児期が最初の山（0〜5歳）" desc="認可外なら保育園が月7万円ほど、初期のベビー用品が50万円ほどかかります。都内の認可保育園は2025年9月から第1子も無償なので、0円で計算しています。3〜5歳は幼保無償化の対象ですが、副食費等の実費は発生します。" />
-            <LogicPoint step="②" title="教育方針で中高期が大きく変わる" desc="全公立なら中高の月コストは約0.5〜2万円ですが、中学から私立になると月7万円に跳ね上がります。この差が最も影響を与える選択です。" />
-            <LogicPoint step="③" title="大学費用は4年間で一気にかかる" desc="国立244万・私立文系350万・私立理系510万（入学金込み）。奨学金・学資保険・NISAなどの準備が間に合うよう、早めの積立計画が重要です。" />
-          </div>
-          <div className="rounded-xl bg-blue-500/10 border border-blue-500/20 px-4 py-3">
-            <p className="text-xs text-blue-300 leading-relaxed">
-              <strong>簡易試算について：</strong>費用は文部科学省・各種調査の平均値をもとにした参考値です。地域・学校・家庭状況により実際の費用は異なります。
-            </p>
-          </div>
-        </section>
+      <div className="page-w tool-page px-4 py-8 space-y-8">
 
         {/* ─── 入力フォーム ─── */}
         <section id="form" className="tool-form bg-slate-800 rounded-2xl border border-slate-700 px-6 py-6 space-y-5">
           <div>
-            <p className="text-xs font-bold text-blue-400 uppercase tracking-wide mb-1">条件を入力</p>
-            <h2 className="text-base font-extrabold text-white">お子さんの教育プランを選択してください</h2>
+            <h2 className="text-base font-extrabold text-white">条件を細かく合わせる</h2>
           </div>
 
           <div className="space-y-4">
@@ -512,35 +431,29 @@ function ChildCostPageInner() {
 
           <button
             onClick={handleCalculate}
-            disabled={isLoading}
-            className="w-full bg-blue-600 hover:bg-blue-500 disabled:bg-blue-800 disabled:text-blue-400 text-white font-bold text-base px-6 py-4 rounded-xl transition-colors"
+            className="w-full bg-blue-600 hover:bg-blue-500 text-white font-bold text-base px-6 py-4 rounded-xl transition-colors"
           >
-            {isLoading ? "計算中..." : "子育て総費用を試算する →"}
+            人数分の総額と内訳を見る
           </button>
         </section>
 
         {/* ─── 結果 ─── */}
-        {result && diagnosis && (
+        <SchoolRoutes
+          routes={([["all_public", "ずっと公立"], ["junior_private", "中学から私立"], ["elem_private", "小学校から私立"]] as const).map(([policy, name]) => ({
+            name,
+            yearly: yearlyChildCosts({ ...input, schoolPolicy: policy }),
+            selected: input.schoolPolicy === policy,
+          }))}
+        />
+
+        {opened && (
           <div id="child-result" className="scroll-mt-6 space-y-5">
 
             {/* 総額サマリー */}
             <section className="bg-slate-800 rounded-2xl border border-slate-700 px-6 py-6 space-y-4">
               <div>
-                <p className="text-xs font-bold text-blue-400 uppercase tracking-wide mb-1">試算結果</p>
-                <h2 className="text-base font-extrabold text-white">子育て総費用の内訳</h2>
-              </div>
-
-              <div className="rounded-xl bg-gradient-to-r from-blue-600 to-indigo-600 p-5 text-white text-center space-y-1">
-                <p className="text-xs font-semibold opacity-80">{input.numChildren}人分 総額</p>
-                <p className="text-4xl font-extrabold tracking-tight">
-                  {result.grandTotal.toLocaleString()}
-                  <span className="text-xl font-semibold ml-1">万円</span>
-                </p>
-                <p className="text-xs opacity-70">0歳〜大学卒業（約22年）の累計</p>
-              </div>
-
-              <div className="py-3">
-                <GrowthChart phases={result.phases} jukenMan={result.jukenCostPerChild} />
+                <p className="text-base font-bold text-slate-200">{input.numChildren}人分、0歳から大学卒業まで</p>
+                <p className="mt-1 whitespace-nowrap text-5xl font-black leading-none text-slate-100">{Math.round(result.grandTotal).toLocaleString()}<span className="ml-1 text-2xl font-bold">万円</span></p>
               </div>
 
               <div className="grid grid-cols-2 gap-3">
@@ -635,8 +548,7 @@ function ChildCostPageInner() {
             {/* フェーズ別カード */}
             <section className="bg-slate-800 rounded-2xl border border-slate-700 px-6 py-6 space-y-4">
               <div>
-                <p className="text-xs font-bold text-blue-400 uppercase tracking-wide mb-1">フェーズ別内訳</p>
-                <h2 className="text-base font-extrabold text-white">1人あたりの費用（フェーズ別）</h2>
+                <h2 className="text-base font-extrabold text-white">1人あたりの内訳</h2>
                 <p className="text-xs text-slate-400 mt-0.5">※ 習い事費用（6〜18歳）は各フェーズに含まれていません。総額に別途加算されています。</p>
               </div>
               <dl className="divide-y divide-slate-700 text-sm">
@@ -661,17 +573,6 @@ function ChildCostPageInner() {
               )}
             </section>
 
-            {/* 診断コメント */}
-            <section className={`rounded-2xl border ${diagnosisColors[diagnosis.level].border} ${diagnosisColors[diagnosis.level].bg} px-5 py-5`}>
-              <div className="flex items-start gap-3">
-                <span className="text-2xl shrink-0">{diagnosisColors[diagnosis.level].icon}</span>
-                <div className="space-y-1">
-                  <p className={`text-sm font-bold ${diagnosisColors[diagnosis.level].text}`}>キャッシュフロー診断</p>
-                  <p className="text-sm text-slate-300 leading-relaxed">{diagnosis.message}</p>
-                </div>
-              </div>
-            </section>
-
             <div className="rounded-xl bg-blue-500/10 border border-blue-500/20 px-4 py-3">
               <p className="text-xs text-blue-300 leading-relaxed">
                 <strong>簡易試算について：</strong>本ツールは一般的な費用相場をもとにした参考情報です。実際の費用は地域・学校・家庭状況により異なります。
@@ -683,7 +584,7 @@ function ChildCostPageInner() {
               <div className="flex-1 space-y-1">
                 <p className="text-xs font-bold text-teal-400 uppercase tracking-wide">PR</p>
                 <p className="text-sm font-bold text-white">
-                  {diagnosis && diagnosis.level !== "green" ? "住宅費＋教育費の両立プランをFPに無料相談しませんか？" : "学資保険・NISA・給付金活用をFPに無料で相談できます"}
+                  住宅費と教育費の両立を、FPに無料で相談できます
                 </p>
                 <p className="text-xs text-slate-400">お金のプロが家計全体を診断。子育て費用・積立プランを個別にアドバイス。</p>
               </div>
@@ -746,21 +647,42 @@ function ChildCostPageInner() {
             </div>
 
             {/* 学資保険 CTA */}
-            <div className="rounded-2xl border border-amber-500/30 bg-amber-500/10 px-5 py-4 flex flex-col sm:flex-row sm:items-center gap-4">
+            <div className="rounded-2xl border border-blue-500/30 bg-blue-500/10 px-5 py-4 flex flex-col sm:flex-row sm:items-center gap-4">
               <div className="flex-1 space-y-1">
-                <p className="text-xs font-bold text-amber-400 uppercase tracking-wide">PR</p>
+                <p className="text-xs font-bold text-blue-400 uppercase tracking-wide">PR</p>
                 <p className="text-sm font-bold text-white">学資保険で教育費を確実に準備しませんか？</p>
                 <p className="text-xs text-slate-400">元本保証＋返戻率110〜120%の学資保険。子どもが生まれたら早めに始めるほど有利。</p>
               </div>
               <a href="https://px.a8.net/svt/ejp?a8mat=4AZLSJ+7AK6K2+4GN2+5ZEMP" rel="sponsored nofollow noopener" target="_blank"
                 onClick={() => sendGAEvent("event", "affiliate_click", { link_name: "ガーデン学資保険", page: "child" })}
-                className="shrink-0 inline-block bg-amber-500 hover:bg-amber-400 text-white font-bold text-sm px-5 py-2.5 rounded-xl text-center transition-colors">
+                className="shrink-0 inline-block bg-blue-600 hover:bg-blue-500 text-white font-bold text-sm px-5 py-2.5 rounded-xl text-center transition-colors">
                 学資保険を無料で相談する →
               </a>
               <img width={1} height={1} src="https://www18.a8.net/0.gif?a8mat=4AZLSJ+7AK6K2+4GN2+5ZEMP" alt="" style={{ display: "block" }} />
             </div>
           </div>
         )}
+
+        {/* ─── 計算の考え方 ─── */}
+        <section className="tool-about bg-slate-800 rounded-2xl border border-slate-700 p-6 space-y-5">
+          <div>
+            <p className="text-xs font-bold text-blue-400 uppercase tracking-wide mb-1">計算の考え方</p>
+            <h2 className="text-base font-extrabold text-white">「フェーズ別コスト」で教育費の全体像を把握します</h2>
+            <p className="text-xs text-slate-400 mt-1 leading-relaxed">
+              子育て費用は「生まれた瞬間から大学卒業まで」の長期にわたります。フェーズごとに費用の山があり、特に大学期と中高私立期は一時的に家計負担が急増します。
+            </p>
+          </div>
+          <div className="space-y-4">
+            <LogicPoint title="乳幼児期が最初の山（0〜5歳）" desc="認可外なら保育園が月7万円ほど、初期のベビー用品が50万円ほどかかります。都内の認可保育園は2025年9月から第1子も無償なので、0円で計算しています。3〜5歳は幼保無償化の対象ですが、副食費等の実費は発生します。" />
+            <LogicPoint title="教育方針で中高期が大きく変わる" desc="全公立なら中高の月コストは約0.5〜2万円ですが、中学から私立になると月7万円に跳ね上がります。この差が最も影響を与える選択です。" />
+            <LogicPoint title="大学費用は4年間で一気にかかる" desc="国立244万・私立文系350万・私立理系510万（入学金込み）。奨学金・学資保険・NISAなどの準備が間に合うよう、早めの積立計画が重要です。" />
+          </div>
+          <div className="rounded-xl bg-blue-500/10 border border-blue-500/20 px-4 py-3">
+            <p className="text-xs text-blue-300 leading-relaxed">
+              <strong>簡易試算について：</strong>費用は文部科学省・各種調査の平均値をもとにした参考値です。地域・学校・家庭状況により実際の費用は異なります。
+            </p>
+          </div>
+        </section>
 
         {/* ─── 学資保険・NISA ─── */}
         <section className="tool-about bg-slate-800 rounded-2xl border border-slate-700 p-6 space-y-5">
@@ -771,9 +693,9 @@ function ChildCostPageInner() {
               子どもが0歳のうちに月3〜5万円の積立を始めると、大学入学までに200〜400万円を無理なく準備できます。
             </p>
           </div>
-          <div className="rounded-xl bg-amber-500/10 border border-amber-500/30 px-4 py-3 space-y-1">
-            <p className="text-xs font-bold text-amber-400">よくある準備パターン</p>
-            <ul className="text-xs text-amber-300 space-y-1 leading-relaxed">
+          <div className="rounded-xl bg-blue-500/10 border border-blue-500/20 px-4 py-3 space-y-1">
+            <p className="text-xs font-bold text-slate-200">よくある準備パターン</p>
+            <ul className="text-xs text-slate-300 space-y-1 leading-relaxed">
               <li>・<strong>学資保険</strong>：元本保証型。返戻率110〜120%が目安。低リスクで確実に積み立てたい方向け。</li>
               <li>・<strong>NISA（つみたて投資枠）</strong>：長期で運用すればリターンが期待できる。18年あれば複利効果も。</li>
               <li>・<strong>組み合わせ</strong>：必要額の半分を学資保険で確保、残りをNISAで運用するのが一般的。</li>
@@ -782,7 +704,7 @@ function ChildCostPageInner() {
         </section>
 
         {/* ─── 補助金セクション ─── */}
-        <SubsidySection result={result} input={input} />
+        <SubsidySection result={opened ? result : null} input={input} />
 
         {/* ─── FAQ ─── */}
         <section className="tool-after bg-slate-800 rounded-2xl border border-slate-700 px-6 py-6">
@@ -794,7 +716,7 @@ function ChildCostPageInner() {
         </section>
 
         {/* ─── フッター ─── */}
-        <footer className="text-center text-xs text-slate-400 pb-4 space-y-1">
+        <footer className="tool-after text-center text-xs text-slate-400 pb-4 space-y-1">
           <p>本ツールは参考情報の提供を目的としています。投資・金融アドバイスではありません。</p>
           <p>© 2026 30Lab</p>
         </footer>

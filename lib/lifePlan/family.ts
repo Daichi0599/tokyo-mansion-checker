@@ -35,8 +35,8 @@ export function toChildInput(profile: LifeProfile): ChildInput {
     university: family.university,
     extracurriculars: "standard",
     birthCost: family.birthPlan,
-    // 中学受験は「小学校から私立」でなければ発生し得るため、公立方針のときだけ既定でONにする
-    juken: family.educationPolicy === "all_public" ? "juken" : "none",
+    // 受験塾は家庭ごとの選択なので、既定では入れない。通わせる場合は /child で足す
+    juken: "none",
     childCurrentAge: 0,
     parentIncome: family.leaveTakerIncome,
   };

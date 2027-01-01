@@ -156,7 +156,7 @@ export default function DiagnosisResultCard({ result, input }: Props) {
               </div>
               <div className="flex justify-between">
                 <span className="text-slate-300">いまの家賃との差</span>
-                <span className={`font-bold ${rentComparison.diffGross > 0 ? "text-orange-400" : "text-emerald-400"}`}>
+                <span className={`font-bold ${rentComparison.diffGross > 0 ? "text-blue-400" : "text-emerald-400"}`}>
                   {rentComparison.diffGross > 0 ? "+" : ""}{rentComparison.diffGross.toFixed(1)} 万円 / 月
                 </span>
               </div>
@@ -174,7 +174,7 @@ export default function DiagnosisResultCard({ result, input }: Props) {
                 </div>
                 <div className="flex justify-between">
                   <span className="text-slate-300">家賃との差</span>
-                  <span className={`font-bold ${rentComparison.diffNet > 0 ? "text-orange-400" : "text-emerald-400"}`}>
+                  <span className={`font-bold ${rentComparison.diffNet > 0 ? "text-blue-400" : "text-emerald-400"}`}>
                     {rentComparison.diffNet > 0 ? "+" : ""}{rentComparison.diffNet.toFixed(1)} 万円 / 月
                   </span>
                 </div>
@@ -200,9 +200,9 @@ export default function DiagnosisResultCard({ result, input }: Props) {
 
         {/* 金利上昇シミュレーション */}
         {input && rateStress.length > 0 && monthlyPayment > 0 && (
-          <div className="rounded-xl border border-amber-500/30 bg-amber-500/10 p-4 space-y-3">
+          <div className="rounded-xl border border-blue-500/30 bg-blue-500/10 p-4 space-y-3">
             <div>
-              <p className="text-sm font-bold text-amber-300">金利が上がったら？</p>
+              <p className="text-sm font-bold text-blue-300">金利が上がったら？</p>
               <p className="text-xs text-slate-400 mt-0.5 leading-relaxed">
                 借入 {(safePrice - input.downPayment).toLocaleString()}万円・{input.repaymentYears}年のまま、金利だけが上がった場合の月返済額です。変動金利を選ぶなら、この幅に耐えられるかが判断基準になります。
               </p>
@@ -223,7 +223,7 @@ export default function DiagnosisResultCard({ result, input }: Props) {
                   <span className="text-sm font-black text-white">
                     {s.monthlyPayment.toFixed(1)}
                     <span className="text-xs font-normal text-slate-400 ml-1">万円</span>
-                    <span className="text-xs font-bold text-amber-400 ml-2">+{s.diff.toFixed(1)}万</span>
+                    <span className="text-xs font-bold text-blue-400 ml-2">+{s.diff.toFixed(1)}万</span>
                   </span>
                 </div>
               ))}
@@ -240,7 +240,7 @@ export default function DiagnosisResultCard({ result, input }: Props) {
           <p className="text-sm text-slate-200 leading-relaxed">{comment}</p>
           <p className="text-xs text-slate-400 mt-2 pt-2 border-t border-white/10">
             安全購入価格は年収の <strong className="text-slate-200">{incomeMultiple}倍</strong>
-            {cappedByMultiple && <span className="text-amber-400 font-semibold">（年収倍率の上限で判定）</span>}
+            {cappedByMultiple && <span className="text-blue-400 font-semibold">（年収倍率の上限で判定）</span>}
           </p>
         </div>
 

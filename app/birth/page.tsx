@@ -1,6 +1,8 @@
 "use client";
 
 import BirthTimeline from "@/components/figures/BirthTimeline";
+import BirthCalendar from "@/components/figures/BirthCalendar";
+import ToolHero from "@/components/ToolHero";
 import { BIRTH_FAQ as FAQ } from "@/lib/toolFaq";
 
 import { useState, Suspense } from "react";
@@ -13,8 +15,6 @@ import {
   calcBirth,
   BIRTH_GROSS,
   BIRTH_LUMP_SUM,
-  BIRTH_GIFT,
-  CHECKUP_SUBSIDY,
   CESAREAN_EXTRA,
   EPIDURAL_SUBSIDY_TOKYO,
   type BirthInput,
@@ -116,7 +116,8 @@ function Row({ label, value, positive }: { label: string; value: string; positiv
 const DEFAULT_BIRTH_INPUT: BirthInput = {
   birthCost: "standard",
   numChildren: 1,
-  parentIncome: 0,
+  // 給付金の入る時期まで図に出すため、例として400万円を入れておく
+  parentIncome: 400,
   leaveMonths: 10,
   cesarean: false,
   epiduralSubsidy: false,
@@ -146,14 +147,14 @@ function BirthCostPageInner() {
         }
       : {}),
   };
-  const [result, setResult] = useState<ReturnType<typeof calcBirth> | null>(null);
+  const [opened, setOpened] = useState(false);
+  const result = calcBirth(input);
 
   const update = <K extends keyof BirthInput>(k: K, v: BirthInput[K]) =>
     setManualInput({ ...input, [k]: v });
 
   const run = () => {
-    const diagnosis = calcBirth(input);
-    setResult(diagnosis);
+    setOpened(true);
     sendGAEvent("event", "diagnosis_run", { tool: "birth" });
     if (fromPlan && profile) {
       saveLifeProfile(applyBirthResultToProfile(profile, input));
@@ -163,20 +164,17 @@ function BirthCostPageInner() {
   };
 
   const handleBridgeToPlan = () => {
-    if (!result) return;
     const base = profile ?? createDefaultProfile("all");
     saveLifeProfile(applyBirthResultToProfile(base, input));
     trackPlanEvent("detail_tool_bridge", { tool: "birth" });
     router.push("/plan");
   };
 
-  const grossPerChild = BIRTH_GROSS[input.birthCost] + (input.cesarean ? CESAREAN_EXTRA : 0);
-
   return (
     <main className="min-h-screen bg-slate-900 text-white">
       {/* 構造化データは app/birth/layout.tsx（サーバー側）から出している */}
-      <div className="page-w tool-page px-4 py-6 space-y-8">
-        <div className="tool-head space-y-8">
+      <div className="border-b border-slate-700 bg-slate-800">
+      <div className="page-w space-y-3 px-4 py-3">
         <nav className="text-xs text-slate-400 flex items-center gap-1">
           <Link href="/" className="hover:text-pink-300">ホーム</Link>
           <span>/</span>
@@ -192,16 +190,24 @@ function BirthCostPageInner() {
           </div>
         )}
 
-        {/* ヒーロー：入力欄をすぐ触れるよう最小限に留める */}
-        <header className="space-y-3">
-          <h1 className="text-3xl font-black leading-tight">
-            出産って、<span className="text-pink-400">結局いくら</span>かかる？
-          </h1>
-          <p className="text-base text-slate-200 leading-relaxed">
-            費用だけでなく、<strong className="text-white">もらえる給付金</strong>まで差し引きした収支を出します。無痛分娩・帝王切開・育休の長さにも対応。
-          </p>
-        </header>
-        </div>
+      </div>
+      </div>
+
+      <ToolHero
+        title={<>出産って、<br /><span className="text-blue-400">結局いくらかかる？</span></>}
+        figure={<BirthCalendar result={result} monthlyIncome={input.parentIncome / 12} leaveMonths={input.leaveMonths ?? 10} />}
+        answers={[
+          { label: "窓口で払う", value: result.netCost.toLocaleString(), unit: "万円" },
+          { label: "産後に入ってくる", value: (result.maternityAllowance + result.parentalLeaveBenefit).toLocaleString(), unit: "万円" },
+        ]}
+        choices={[
+          { label: "どう産む？", value: input.birthCost, onChange: (v: BirthCost) => update("birthCost", v), options: [["standard", "正常分娩"], ["premium", "無痛・人気の産院"]] },
+          { label: "産む人の年収（賞与を除く）", value: input.parentIncome, onChange: (v: number) => update("parentIncome", v), options: [[300, "300万"], [400, "400万"], [500, "500万"], [600, "600万"]] },
+        ]}
+        note="単位は万円。窓口で払うのは、出産費用から一時金50万円を引いた額です。産後の入金は、出産手当金と育児休業給付金。最初の入金を産後5か月目と置いた目安で、勤務先が申請する時期によって前後します。"
+      />
+
+      <div className="page-w tool-page px-4 py-8 space-y-8">
 
         {/* 入力 */}
         <section className="tool-form tool-form-sticky bg-slate-800 rounded-2xl border border-slate-700 p-5 space-y-5">
@@ -271,13 +277,15 @@ function BirthCostPageInner() {
             onClick={run}
             className="w-full bg-pink-600 hover:bg-pink-500 text-white font-black text-lg px-6 py-4 rounded-xl transition-colors"
           >
-            出産の収支を試算する →
+            内訳を見る
           </button>
-          <p className="text-sm text-slate-300 text-center">完全無料・入力データは保存されません</p>
+          <p className="text-sm text-slate-300 text-center">無料で、登録はいりません</p>
         </section>
 
+        <BirthTimeline result={result} leaveMonths={input.leaveMonths ?? 10} />
+
         {/* 結果 */}
-        {result && (
+        {opened && (
           <section id="birth-result" className="scroll-mt-4 space-y-5">
             <div className="bg-slate-800 rounded-2xl border border-pink-500/30 p-5 space-y-4">
               <p className="text-sm font-bold text-pink-300">試算結果</p>
@@ -292,8 +300,6 @@ function BirthCostPageInner() {
                   総額 {result.grossCost.toLocaleString()}万円 のうち {result.lumpSum}万円は一時金でまかなわれます
                 </p>
               </div>
-
-              <BirthTimeline result={result} leaveMonths={input.leaveMonths ?? 10} />
 
               <div className="divide-y divide-slate-700">
                 <Row label="出産費用の総額" value={`−${result.grossCost.toLocaleString()}万円`} />
@@ -391,7 +397,7 @@ function BirthCostPageInner() {
         {/* 制度の動き。決定事項と要望・検討中を混ぜないため、断定できる事実だけを書く */}
         <section className="rounded-2xl border border-slate-700 bg-slate-800 p-5 space-y-3">
           <div>
-            <p className="text-xs font-bold text-amber-300">制度の動き（2026年10月時点）</p>
+            <p className="text-xs font-bold text-blue-300">制度の動き（2026年10月時点）</p>
             <h2 className="text-xl font-black text-white mt-1">一時金50万円は、これから変わるかもしれません</h2>
           </div>
           <ul className="space-y-3 text-sm text-slate-300 leading-relaxed">
