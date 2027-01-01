@@ -65,6 +65,16 @@ function investmentMonthly(profile: LifeProfile): number {
   return profile.household.monthlyInvestment;
 }
 
+/** 育休中・教育費ピークの住居費。買う予定がなければ、今の家賃を払い続ける前提にする */
+function futureHousingCost(profile: LifeProfile): { label: string; amount: number } {
+  if (profile.housing.intent === "none") return { label: "家賃", amount: profile.household.currentRent };
+  const amount =
+    calcHousingMetrics(profile).monthlyPayment +
+    profile.housing.managementFee +
+    estimateMonthlyPropertyTax(profile.housing.targetPrice);
+  return { label: "住宅費", amount: Math.round(amount * 10) / 10 };
+}
+
 /** A. 現在: 家賃ベースの現状の月間収支 */
 function buildCurrentScenario(profile: LifeProfile): ScenarioSnapshot {
   const income = householdMonthlyIncome(profile);
@@ -115,10 +125,7 @@ function buildAfterPurchaseScenario(profile: LifeProfile): ScenarioSnapshot {
     monthlyBalance: Math.round(balance * 10) / 10,
     status: judgeStatus(balance, income),
     costs,
-    notes:
-      profile.housing.intent === "none"
-        ? ["住宅購入の予定はまだ選択されていません。仮に targetPrice で購入した場合の試算です。"]
-        : [],
+    notes: [],
   };
 }
 
@@ -139,15 +146,11 @@ function buildParentalLeaveScenario(profile: LifeProfile): ScenarioSnapshot {
     profile.family.partnerLeaveMonths > 0 ? calcPartnerMonthlyParentalLeaveBenefit(profile) : 0;
   const income = Math.max(0, householdIncomeMonthly - leaveTakerMonthly - partnerMonthly) + benefit + partnerBenefit;
 
-  const metrics = calcHousingMetrics(profile);
-  const propertyTax = estimateMonthlyPropertyTax(profile.housing.targetPrice);
   const car = carMonthly(profile);
-  const housingCost =
-    profile.housing.intent === "none" ? 0 : metrics.monthlyPayment + profile.housing.managementFee + propertyTax;
   const investment = investmentMonthly(profile);
 
   const costs = [
-    ...(housingCost > 0 ? [{ label: "住宅費", amount: Math.round(housingCost * 10) / 10 }] : []),
+    futureHousingCost(profile),
     { label: "生活費", amount: profile.household.monthlyLivingCost },
     ...(car > 0 ? [{ label: "車", amount: car }] : []),
     ...(investment > 0 ? [{ label: "NISA・株などの積立", amount: investment }] : []),
@@ -159,9 +162,6 @@ function buildParentalLeaveScenario(profile: LifeProfile): ScenarioSnapshot {
   const notes: string[] = [];
   if (birth.netCost > 0) {
     notes.push(`出産費用の自己負担は一時金差し引き後で約${birth.netCost}万円（この月次収支には含めていません）`);
-  }
-  if (profile.family.children === 0) {
-    notes.push("子どもの人数が0のため、育休シナリオは参考値です。");
   }
 
   return {
@@ -179,16 +179,12 @@ function buildParentalLeaveScenario(profile: LifeProfile): ScenarioSnapshot {
 /** D. 教育費ピーク: 住宅費＋生活費＋教育方針のピーク月額＋車 */
 function buildEducationPeakScenario(profile: LifeProfile): ScenarioSnapshot {
   const income = householdMonthlyIncome(profile);
-  const metrics = calcHousingMetrics(profile);
-  const propertyTax = estimateMonthlyPropertyTax(profile.housing.targetPrice);
   const car = carMonthly(profile);
   const peak = calcEducationPeakMonthly(profile);
-  const housingCost =
-    profile.housing.intent === "none" ? 0 : metrics.monthlyPayment + profile.housing.managementFee + propertyTax;
   const investment = investmentMonthly(profile);
 
   const costs = [
-    ...(housingCost > 0 ? [{ label: "住宅費", amount: Math.round(housingCost * 10) / 10 }] : []),
+    futureHousingCost(profile),
     { label: "生活費", amount: profile.household.monthlyLivingCost },
     { label: `教育費(${peak.label})`, amount: peak.monthly },
     ...(car > 0 ? [{ label: "車", amount: car }] : []),
@@ -205,7 +201,7 @@ function buildEducationPeakScenario(profile: LifeProfile): ScenarioSnapshot {
     monthlyBalance: Math.round(balance * 10) / 10,
     status: judgeStatus(balance, income),
     costs,
-    notes: profile.family.children === 0 ? ["子どもの人数が0のため、教育費シナリオは参考値です。"] : [],
+    notes: [],
   };
 }
 
@@ -243,14 +239,18 @@ function buildRateRiseScenario(profile: LifeProfile): ScenarioSnapshot {
   };
 }
 
-/** 純粋関数: 同一入力から常に同一結果を返す。UI・ブラウザAPIに依存しない */
+/**
+ * 純粋関数: 同一入力から常に同一結果を返す。UI・ブラウザAPIに依存しない。
+ * 家を買わないなら購入後・金利上昇の時点を、子ども0人なら育休・教育費の時点は作らない（安全プランや提案が、予定のない支出に引っ張られるため）。
+ */
 export function buildScenarios(profile: LifeProfile): ScenarioSnapshot[] {
+  const willBuy = profile.housing.intent !== "none";
+  const hasChildren = profile.family.children > 0;
   return [
     buildCurrentScenario(profile),
-    buildAfterPurchaseScenario(profile),
-    buildParentalLeaveScenario(profile),
-    buildEducationPeakScenario(profile),
-    buildRateRiseScenario(profile),
+    ...(willBuy ? [buildAfterPurchaseScenario(profile)] : []),
+    ...(hasChildren ? [buildParentalLeaveScenario(profile), buildEducationPeakScenario(profile)] : []),
+    ...(willBuy ? [buildRateRiseScenario(profile)] : []),
   ];
 }
 

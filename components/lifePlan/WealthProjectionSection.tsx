@@ -47,7 +47,7 @@ export default function WealthProjectionSection({
         })}
       </div>
       <p className="text-xs text-slate-600">
-        グラフの緑の点に、その時点の資産合計をそのまま表示しています。現金と投資の内訳は上の凡例（紫＝現金、緑＝投資元本）で確認できます。
+        グラフの点は、その時点の資産合計です。色分けは、上の凡例のとおり現金と投資元本の内訳です。
       </p>
 
       {hasDeficitYear && (

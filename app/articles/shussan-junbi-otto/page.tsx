@@ -1,3 +1,4 @@
+import { ogImages } from "@/lib/ogImage";
 import type { Metadata } from "next";
 import Link from "next/link";
 import AffiliateCta from "@/components/AffiliateCta";
@@ -14,6 +15,7 @@ export const metadata: Metadata = {
     "妊娠 やることリスト 夫",
   ],
   openGraph: {
+    images: ogImages("articles"),
     title: "夫がやる出産準備ジャーニー｜お金で先回りすること",
     description:
       "妊娠判明から1歳まで、夫が担当できるお金の準備を時系列で。調べないともらえない給付を落とさないために。",

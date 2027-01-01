@@ -1,3 +1,4 @@
+import { ogImages } from "@/lib/ogImage";
 import type { Metadata } from "next";
 import Link from "next/link";
 import AffiliateCta from "@/components/AffiliateCta";
@@ -16,6 +17,7 @@ export const metadata: Metadata = {
     "城南エリア 狙い目",
   ],
   openGraph: {
+    images: ogImages("articles"),
     title: "城南エリアのマンションが高くて買えない人へ｜現実的な代替と狙い方",
     description: "城南が高くて買えない人向けに、同じ城南で狙える割安区・隣接エリア・妥協ポイントを坪単価データで解説。",
     locale: "ja_JP",

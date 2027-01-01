@@ -1,3 +1,4 @@
+import { ogImages } from "@/lib/ogImage";
 import type { Metadata } from "next";
 import LoanSimulatorPage from "@/components/LoanSimulatorPage";
 import JsonLd, { toolJsonLd } from "@/components/JsonLd";
@@ -24,6 +25,7 @@ export const metadata: Metadata = {
   ],
   alternates: { canonical: "/loan" },
   openGraph: {
+    images: ogImages("loan"),
     title: "住宅ローン返済シミュレーション｜月々いくら＋金利上昇後も同時計算",
     description:
       "借入額・金利・返済期間を入力するだけで月返済額・総返済額を即計算。金利が0.5%・1%上がったときの返済額も並べて表示します。",

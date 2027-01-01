@@ -1,3 +1,4 @@
+import { ogImages } from "@/lib/ogImage";
 import type { Metadata } from "next";
 import Link from "next/link";
 import ContentBridgeCta from "@/components/ContentBridgeCta";
@@ -14,6 +15,7 @@ export const metadata: Metadata = {
     "高齢出産 東京 費用",
   ],
   openGraph: {
+    images: ogImages("articles"),
     title: "高齢出産で費用は高くなる？35歳からの出産で実際に増えるお金",
     description:
       "分娩費用は年齢で変わらない。増えるのは検査のほう。NIPTの相場と、お金より先に来る期限を整理。",

@@ -1,3 +1,4 @@
+import { ogImages } from "@/lib/ogImage";
 import type { Metadata } from "next";
 import Link from "next/link";
 import AffiliateCta from "@/components/AffiliateCta";
@@ -15,6 +16,7 @@ export const metadata: Metadata = {
     "30代 マンション 購入 賃貸",
   ],
   openGraph: {
+    images: ogImages("articles"),
     title: "賃貸 vs 購入、結局どっちが得？費用・自由度・資産性を徹底比較",
     description:
       "30年間の総費用シミュレーションと、ライフステージ別の判断基準。賃貸派・購入派それぞれの現実を解説。",

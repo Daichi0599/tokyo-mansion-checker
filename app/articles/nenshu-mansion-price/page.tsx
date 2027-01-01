@@ -1,3 +1,4 @@
+import { ogImages } from "@/lib/ogImage";
 import type { Metadata } from "next";
 import Link from "next/link";
 import AffiliateCta from "@/components/AffiliateCta";
@@ -16,6 +17,7 @@ export const metadata: Metadata = {
     "住宅ローン 年収 いくらまで",
   ],
   openGraph: {
+    images: ogImages("articles"),
     title: "年収別マンション購入可能額の目安【早見表付き】",
     description:
       "年収500万〜1000万の購入可能額を返済比率別に一覧表示。計算方法と注意点も解説。",

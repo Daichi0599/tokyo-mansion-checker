@@ -115,9 +115,6 @@ export default function PlanResultPage() {
   };
 
   const annualNetBonus = householdAnnualNetBonus(profile);
-  // 子ども0人でも育休・教育費は参考として試算しているため、見出しでは仮定の話だと分かるようにする
-  const worstPrefix =
-    profile.family.children === 0 && (worst.id === "parental_leave" || worst.id === "education_peak") ? "子どもを持つなら、" : "";
 
   return (
     <div className="min-h-screen bg-slate-900 text-white">
@@ -133,10 +130,10 @@ export default function PlanResultPage() {
         <ResultSectionTracker section="scenarios">
           <section className="space-y-3">
             <h1 className="text-2xl font-black leading-snug text-white">
-              <span className="block">{worstPrefix}{worst.monthlyBalance < 0 ? "いちばん苦しいのは" : "いちばん余裕が少ないのは"}<span className="inline-block">{scenarioName(worst)}。</span></span>
+              <span className="block">{scenarios.length === 1 ? (profile.car.plan === "none" ? "いまの暮らしは、" : "車の費用も入れると、") : <>{worst.monthlyBalance < 0 ? "いちばん苦しいのは" : "いちばん余裕が少ないのは"}<span className="inline-block">{scenarioName(worst)}。</span></>}</span>
               {worst.monthlyBalance < 0
                 ? <span className="block text-red-400">毎月{-worst.monthlyBalance}万円足りない。</span>
-                : <span className="block">それでも毎月{worst.monthlyBalance}万円残る。</span>}
+                : <span className="block">{scenarios.length > 1 && "それでも"}毎月{worst.monthlyBalance}万円残る。</span>}
             </h1>
             <HouseholdTowers scenarios={scenarios} />
             <details className="text-sm">

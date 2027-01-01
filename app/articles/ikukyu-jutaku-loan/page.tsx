@@ -1,3 +1,4 @@
+import { ogImages } from "@/lib/ogImage";
 import type { Metadata } from "next";
 import Link from "next/link";
 import JsonLd from "@/components/JsonLd";
@@ -12,7 +13,7 @@ export const metadata: Metadata = {
   title: `${TITLE}｜30Lab`,
   description: DESCRIPTION,
   alternates: { canonical: "/articles/ikukyu-jutaku-loan" },
-  openGraph: { title: TITLE, description: DESCRIPTION, locale: "ja_JP", type: "article" },
+  openGraph: { images: ogImages("articles"), title: TITLE, description: DESCRIPTION, locale: "ja_JP", type: "article" },
   twitter: { card: "summary_large_image", title: TITLE, description: DESCRIPTION },
 };
 

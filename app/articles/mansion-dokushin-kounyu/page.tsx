@@ -1,3 +1,4 @@
+import { ogImages } from "@/lib/ogImage";
 import type { Metadata } from "next";
 import Link from "next/link";
 import AffiliateCta from "@/components/AffiliateCta";
@@ -14,6 +15,7 @@ export const metadata: Metadata = {
     "単身 マンション 購入 年収",
   ],
   openGraph: {
+    images: ogImages("articles"),
     title: "独身でマンションを買うのはアリ？メリット・デメリットを解説",
     description: "独身マンション購入のリスクと資産形成メリットを整理。転勤・結婚リスクへの備え方と、単身向けエリア・間取りの選び方。",
   },

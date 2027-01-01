@@ -1,3 +1,4 @@
+import { ogImages } from "@/lib/ogImage";
 import type { Metadata } from "next";
 import Link from "next/link";
 import AffiliateCta from "@/components/AffiliateCta";
@@ -15,6 +16,7 @@ export const metadata: Metadata = {
     "夫婦 住宅ローン いくらまで",
   ],
   openGraph: {
+    images: ogImages("articles"),
     title: "共働き夫婦の住宅ローン｜世帯年収別の購入可能額と注意すべきリスク",
     description: "ペアローン・収入合算の違いと、育休・転職リスクへの備え方を解説。",
   },

@@ -1,3 +1,4 @@
+import { ogImages } from "@/lib/ogImage";
 import type { Metadata } from "next";
 import Link from "next/link";
 
@@ -15,6 +16,7 @@ export const metadata: Metadata = {
     "出産育児一時金 75万円",
   ],
   openGraph: {
+    images: ogImages("articles"),
     title: "東京都の無痛分娩助成で落としやすい条件と申請の段取り",
     description:
       "最大10万円。ただし対象医療機関・都内での妊娠届と住民登録・電子申請のみ・後日振込。産院を決める前に確認すること。",

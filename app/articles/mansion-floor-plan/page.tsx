@@ -1,3 +1,4 @@
+import { ogImages } from "@/lib/ogImage";
 import type { Metadata } from "next";
 import Link from "next/link";
 import AffiliateCta from "@/components/AffiliateCta";
@@ -14,6 +15,7 @@ export const metadata: Metadata = {
     "マンション 角部屋 田の字",
   ],
   openGraph: {
+    images: ogImages("articles"),
     title: "マンションの間取り選び方｜1LDK・2LDK・3LDKの違いと資産価値を解説",
     description: "ライフステージ別おすすめ間取り・価格差比較・資産価値が高い条件（南向き・角部屋・田の字）を解説。",
   },

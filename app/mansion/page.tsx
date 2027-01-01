@@ -1,3 +1,4 @@
+import { ogImages } from "@/lib/ogImage";
 import type { Metadata } from "next";
 import { Suspense } from "react";
 import MansionDiagnosisPage from "@/components/MansionDiagnosisPage";
@@ -13,6 +14,7 @@ export const metadata: Metadata = {
     "マンション購入価格 年収", "住居費負担率", "共働き マンション 購入",
   ],
   openGraph: {
+    images: ogImages("mansion"),
     title: "都内マンション購入診断 | 無理なく買える価格を無料チェック",
     description:
       "世帯年収・頭金・生活費・管理費から、家計を崩しにくい安全購入価格を算出。約3分・完全無料・匿名OK。",

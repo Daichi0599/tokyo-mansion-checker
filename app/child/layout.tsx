@@ -1,3 +1,4 @@
+import { ogImages } from "@/lib/ogImage";
 import type { Metadata } from "next";
 import JsonLd, { toolJsonLd } from "@/components/JsonLd";
 import { CHILD_FAQ } from "@/lib/toolFaq";
@@ -12,6 +13,7 @@ export const metadata: Metadata = {
     "保育園 費用 計算", "大学費用 試算",
   ],
   openGraph: {
+    images: ogImages("child"),
     title: "子育て総費用シミュレーター | 0歳〜大学卒業まで無料試算",
     description:
       "保育園・学校・大学・習い事ごとに子育て総費用を即試算。補助金差し引きの実質負担額も表示。完全無料・匿名OK。",

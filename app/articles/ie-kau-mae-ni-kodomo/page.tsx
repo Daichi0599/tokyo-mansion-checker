@@ -1,3 +1,4 @@
+import { ogImages } from "@/lib/ogImage";
 import type { Metadata } from "next";
 import Link from "next/link";
 import ContentBridgeCta from "@/components/ContentBridgeCta";
@@ -15,6 +16,7 @@ export const metadata: Metadata = {
     "家を買う前に子ども",
   ],
   openGraph: {
+    images: ogImages("articles"),
     title: "家を買う前に子どもが生まれる年のお金の順番",
     description: "転職・妊娠・住宅ローン。同じ時期に重なったとき、何を先に確かめたかの備忘メモ。",
     locale: "ja_JP",

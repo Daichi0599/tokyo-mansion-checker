@@ -1,3 +1,4 @@
+import { ogImages } from "@/lib/ogImage";
 import type { Metadata } from "next";
 import Link from "next/link";
 
@@ -13,6 +14,7 @@ export const metadata: Metadata = {
     "生活費 折半 割合",
   ],
   openGraph: {
+    images: ogImages("articles"),
     title: "共働き夫婦の生活費、半分ずつでいい？",
     description: "折半と収入比を具体的な金額で比べ、夫婦で決める順番を整理します。",
     locale: "ja_JP",

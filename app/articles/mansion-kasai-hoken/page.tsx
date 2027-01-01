@@ -1,3 +1,4 @@
+import { ogImages } from "@/lib/ogImage";
 import type { Metadata } from "next";
 import Link from "next/link";
 import AffiliateCta from "@/components/AffiliateCta";
@@ -14,6 +15,7 @@ export const metadata: Metadata = {
     "マンション 地震保険 相場",
   ],
   openGraph: {
+    images: ogImages("articles"),
     title: "マンション火災保険の相場はいくら？【2026年】広さ・プラン別の早見表付き",
     description: "広さ×プラン別の相場早見表で自分の保険料の目安がすぐわかる。保険料を決める5要素と節約方法も解説。",
     locale: "ja_JP",

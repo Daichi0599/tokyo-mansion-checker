@@ -1,3 +1,4 @@
+import { ogImages } from "@/lib/ogImage";
 import type { Metadata } from "next";
 import Link from "next/link";
 
@@ -6,6 +7,7 @@ export const metadata: Metadata = {
   description:
     "都内で家を買うか、子どもをどう育てるか、車を持つか。30代が直面する大きな決断を、実際の数字と自分の目線で整理したノート。エリア・資産価値、出産・子育て、住まいの選び方まで。",
   openGraph: {
+    images: ogImages("articles"),
     title: "30代の決断ノート｜30Lab",
     description: "エリア選び・出産・子育て・住まいのお金。30代の大きな決断を数字で整理する。",
   },

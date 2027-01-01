@@ -1,3 +1,4 @@
+import { ogImages } from "@/lib/ogImage";
 import type { Metadata } from "next";
 import Link from "next/link";
 import AffiliateCta from "@/components/AffiliateCta";
@@ -14,6 +15,7 @@ export const metadata: Metadata = {
     "教育費 総額 目安",
   ],
   openGraph: {
+    images: ogImages("articles"),
     title: "子育て費用は総額いくら？0歳〜大学卒業までの目安【公立vs私立の早見表】",
     description: "教育費＋養育費で2,000万〜4,000万円超。公立・私立別の早見表とフェーズ別の負担の山を解説。",
     locale: "ja_JP",

@@ -1,3 +1,4 @@
+import { ogImages } from "@/lib/ogImage";
 import type { Metadata } from "next";
 import JsonLd, { toolJsonLd } from "@/components/JsonLd";
 import { BIRTH_FAQ } from "@/lib/toolFaq";
@@ -15,6 +16,7 @@ export const metadata: Metadata = {
     "出産一時金 差額",
   ],
   openGraph: {
+    images: ogImages("birth"),
     title: "出産費用シミュレーター【東京版】もらえる給付金まで差し引いた収支がわかる",
     description:
       "正常分娩・無痛分娩・帝王切開に対応。出産一時金・出産手当金・育休給付を差し引いた実際の負担額を無料で試算できます。",

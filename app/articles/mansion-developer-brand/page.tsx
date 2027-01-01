@@ -1,3 +1,4 @@
+import { ogImages } from "@/lib/ogImage";
 import type { Metadata } from "next";
 import Link from "next/link";
 import AffiliateCta from "@/components/AffiliateCta";
@@ -14,6 +15,7 @@ export const metadata: Metadata = {
     "マンション 売主 資産価値",
   ],
   openGraph: {
+    images: ogImages("articles"),
     title: "マンションデベロッパー大手のブランド比較｜三井・野村・東急・モリモト",
     description: "デベロッパー別のブランド特徴と資産価値の見方を比較。気になる物件メモも随時更新。",
     locale: "ja_JP",

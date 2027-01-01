@@ -1,3 +1,4 @@
+import { ogImages } from "@/lib/ogImage";
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
@@ -12,6 +13,7 @@ export const metadata: Metadata = {
     "産休 育休 手続き",
   ],
   openGraph: {
+    images: ogImages("birth"),
     title: "出産準備チェックリスト｜今週やることだけが出る",
     description:
       "予定日を入れると、いまの週数でやるべき手続きだけに絞られます。所要時間と動く金額つき。",

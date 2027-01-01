@@ -1,3 +1,4 @@
+import { ogImages } from "@/lib/ogImage";
 import type { Metadata } from "next";
 import JsonLd, { toolJsonLd } from "@/components/JsonLd";
 import { CAR_FAQ } from "@/lib/toolFaq";
@@ -11,6 +12,7 @@ export const metadata: Metadata = {
     "都内 駐車場 コスト", "マイカー カーシェア どっち", "車 コスト 診断",
   ],
   openGraph: {
+    images: ogImages("car"),
     title: "都内で車は持つべき？10年コスト診断 | 30Lab",
     description:
       "カーシェア・中古車・新車の10年コストを即比較。利用頻度・駐車場代で最適解がわかる。完全無料・匿名OK。",

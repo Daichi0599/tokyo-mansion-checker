@@ -1,3 +1,4 @@
+import { ogImages } from "@/lib/ogImage";
 import type { Metadata } from "next";
 import Link from "next/link";
 import AffiliateCta from "@/components/AffiliateCta";
@@ -15,6 +16,7 @@ export const metadata: Metadata = {
     "駐車場代 節約",
   ],
   openGraph: {
+    images: ogImages("articles"),
     title: "都内の駐車場代が高すぎる｜23区の相場と探し方",
     description:
       "都心で月4〜7万円、10年で最大840万円。区別相場と探し方、そして持つべきかどうかを整理しました。",

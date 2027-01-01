@@ -1,3 +1,4 @@
+import { ogImages } from "@/lib/ogImage";
 import type { Metadata } from "next";
 import Link from "next/link";
 import AffiliateCta from "@/components/AffiliateCta";
@@ -14,6 +15,7 @@ export const metadata: Metadata = {
     "電気自動車 補助金 いくら",
   ],
   openGraph: {
+    images: ogImages("articles"),
     title: "都内でEVを買うと実際いくらか｜補助金を引いた後の金額を車種別に",
     description:
       "国と都で最大260万円。ただし車種で額が全然違います。補助後価格を並べて、差が出る理由と期限を整理しました。",

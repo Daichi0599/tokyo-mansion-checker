@@ -1,3 +1,4 @@
+import { ogImages } from "@/lib/ogImage";
 import type { Metadata } from "next";
 import Link from "next/link";
 import AffiliateCta from "@/components/AffiliateCta";
@@ -15,6 +16,7 @@ export const metadata: Metadata = {
     "新生活 費用 目安",
   ],
   openGraph: {
+    images: ogImages("articles"),
     title: "結婚費用と貯金、30代夫婦のリアルな平均額",
     description:
       "挙式・新生活・新婚旅行の費用相場と、30代の貯蓄額の実態を解説。将来の住宅資金づくりの考え方も紹介。",

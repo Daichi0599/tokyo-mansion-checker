@@ -1,3 +1,4 @@
+import { ogImages } from "@/lib/ogImage";
 import type { Metadata } from "next";
 import Link from "next/link";
 import AffiliateCta from "@/components/AffiliateCta";
@@ -14,6 +15,7 @@ export const metadata: Metadata = {
     "固定金利 フラット35",
   ],
   openGraph: {
+    images: ogImages("articles"),
     title: "住宅ローンは変動金利と固定金利どっちがいい？2026年版の選び方",
     description: "2026年の金利動向・シミュレーション・タイプ別おすすめを解説。変動vs固定の総返済額比較付き。",
     locale: "ja_JP",

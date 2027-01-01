@@ -1,3 +1,4 @@
+import { ogImages } from "@/lib/ogImage";
 import type { Metadata } from "next";
 import { Suspense } from "react";
 import Link from "next/link";
@@ -10,6 +11,7 @@ export const metadata: Metadata = {
   description:
     "SUUMOなどで見つけた物件のスペックを入力するだけ。坪単価のエリア相場比較・管理費の適正チェック・10年後の推定売却価格を無料診断。結果をシェアしてパートナーと一緒に検討できます。",
   openGraph: {
+    images: ogImages("check"),
     title: "物件診断 | 坪単価・管理費・10年後まで即チェック",
     description:
       "気になるマンションのスペックを入力 → 予算・割安感・管理費を即判定。結果をシェアして相談できます。",

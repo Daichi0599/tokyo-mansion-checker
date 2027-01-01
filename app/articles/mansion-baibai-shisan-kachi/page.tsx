@@ -1,3 +1,4 @@
+import { ogImages } from "@/lib/ogImage";
 import type { Metadata } from "next";
 import Link from "next/link";
 import AffiliateCta from "@/components/AffiliateCta";
@@ -16,6 +17,7 @@ export const metadata: Metadata = {
     "マンション 中古 新築 どっち",
   ],
   openGraph: {
+    images: ogImages("articles"),
     title: "資産価値が落ちにくいマンションの条件とは？中古vs新築・立地・築年数で解説",
     description: "リセールバリューが高いマンションの条件と築年数別価格推移、中古と新築の比較を解説。",
   },

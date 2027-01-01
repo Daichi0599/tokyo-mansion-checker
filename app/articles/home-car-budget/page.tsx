@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { ogImages } from "@/lib/ogImage";
 import Link from "next/link";
 import MonthlyBudget from "./MonthlyBudget";
 
@@ -6,6 +7,13 @@ export const metadata: Metadata = {
   title: "住宅ローンと車、両方払える？ 手取り45万円の家計で比較｜30Lab",
   description: "住居費18万円と車の費用5万円が重なると毎月いくら残る？ 車の有無と育休中の収入減を、自分の数字に置き換えて比較できます。",
   alternates: { canonical: "/articles/home-car-budget" },
+  openGraph: {
+    images: ogImages("articles"),
+    title: "住宅ローンと車、両方払える？ 手取り45万円の家計で比較",
+    description: "住居費18万円と車の費用5万円が重なると毎月いくら残る？ 車の有無と育休中の収入減を比較できます。",
+    locale: "ja_JP",
+    type: "article",
+  },
 };
 
 export default function HomeCarBudget() {

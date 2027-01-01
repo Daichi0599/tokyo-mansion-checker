@@ -1,3 +1,4 @@
+import { ogImages } from "@/lib/ogImage";
 import type { Metadata } from "next";
 import Link from "next/link";
 import AffiliateCta from "@/components/AffiliateCta";
@@ -16,6 +17,7 @@ export const metadata: Metadata = {
     "資産価値 落ちにくい 区",
   ],
   openGraph: {
+    images: ogImages("articles"),
     title: "東京23区 マンション資産価値ランキング2026｜値下がりしにくい区を一覧解説",
     description: "坪単価・資産性グレード・価格トレンドで23区を一覧ランキング。エリア選びの判断軸を解説。",
     locale: "ja_JP",

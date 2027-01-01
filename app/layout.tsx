@@ -1,3 +1,4 @@
+import { ogImages } from "@/lib/ogImage";
 import type { Metadata } from "next";
 import Link from "next/link";
 import Script from "next/script";
@@ -35,6 +36,7 @@ export const metadata: Metadata = {
     "住宅ローン シミュレーション", "都内マンション", "住居費負担率",
   ],
   openGraph: {
+    images: ogImages("top"),
     title: "30Lab | 気になったら、まずここから。",
     description:
       "マンション・車・子育て費用。大きな決断の前に数字で整理できる無料ツール集。",

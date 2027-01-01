@@ -15,6 +15,8 @@ const CAR_DOWNGRADE: Record<CarPlan, CarPlan> = {
   none: "none",
 };
 
+const CAR_LABEL: Record<CarPlan, string> = { new: "新車", used: "中古車", carshare: "カーシェア", none: "車なし" };
+
 const PRICE_STEP = 500; // 万円単位
 const MAX_PRICE_STEPS = 20; // 上限1億円分下げても解消しない場合は打ち切る
 
@@ -49,7 +51,7 @@ export function buildSafePlan(profile: LifeProfile): SafePlanResult {
     if (downgraded !== current.car.plan) {
       const before = current.car.plan;
       current = { ...current, car: { ...current.car, plan: downgraded } };
-      adjustments.push(`車のプランを「${before}」から「${downgraded}」へ変更`);
+      adjustments.push(`車のプランを「${CAR_LABEL[before]}」から「${CAR_LABEL[downgraded]}」へ変更`);
       adjustmentType = "car";
     }
   }
@@ -58,9 +60,10 @@ export function buildSafePlan(profile: LifeProfile): SafePlanResult {
     return { profile: current, adjustments, adjustmentType };
   }
 
-  // 2. 住宅価格を500万円単位で下げる（頭金は変えない）
+  // 2. 住宅価格を500万円単位で下げる（頭金は変えない）。買う予定がなければ価格は家計に影響しない
+  const willBuy = current.housing.intent !== "none";
   let steps = 0;
-  while (!isAllSafe(current) && steps < MAX_PRICE_STEPS && current.housing.targetPrice > current.housing.downPayment) {
+  while (willBuy && !isAllSafe(current) && steps < MAX_PRICE_STEPS && current.housing.targetPrice > current.housing.downPayment) {
     const nextPrice = Math.max(current.housing.downPayment, current.housing.targetPrice - PRICE_STEP);
     if (nextPrice === current.housing.targetPrice) break;
     current = { ...current, housing: { ...current.housing, targetPrice: nextPrice } };

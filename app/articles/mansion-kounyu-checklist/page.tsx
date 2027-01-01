@@ -1,3 +1,4 @@
+import { ogImages } from "@/lib/ogImage";
 import type { Metadata } from "next";
 import Link from "next/link";
 import AffiliateCta from "@/components/AffiliateCta";
@@ -14,6 +15,7 @@ export const metadata: Metadata = {
     "マンション 内覧 チェックシート",
   ],
   openGraph: {
+    images: ogImages("articles"),
     title: "マンション購入チェックリスト｜契約前に必ず確認すべき15項目",
     description:
       "内覧から契約まで使えるチェックリスト15項目。見落としがちなポイントを網羅した保存版。",

@@ -118,17 +118,45 @@ check("v1 migration - 新項目を補完しNaNを発生させない", () => {
 });
 
 /* ケース1: 単身・住宅のみ */
-check("ケース1: 単身・住宅のみ - シナリオが5件返る", () => {
+check("ケース1: 単身・住宅のみ - 育休・教育費の時点は含まない", () => {
   const p = createDefaultProfile("housing");
   p.household.partnerIncome = 0;
   p.family.children = 0;
   p.car.plan = "none";
   const scenarios = buildScenarios(p);
-  assert.equal(scenarios.length, 5);
   assert.deepEqual(
     scenarios.map((s) => s.id),
+    ["current", "after_purchase", "rate_rise"]
+  );
+  p.family.children = 1;
+  assert.deepEqual(
+    buildScenarios(p).map((s) => s.id),
     ["current", "after_purchase", "parental_leave", "education_peak", "rate_rise"]
   );
+});
+
+check("子ども0人 - 安全プランが育休・教育費のために住宅価格を下げない", () => {
+  const p = createDefaultProfile("all");
+  const withChild = buildSafePlan(p).profile.housing.targetPrice;
+  p.family.children = 0;
+  const safe = buildSafePlan(p);
+  assert.ok(safe.profile.housing.targetPrice > withChild);
+  assert.ok(buildScenarios(safe.profile).every((s) => s.status !== "deficit"));
+});
+
+check("家を買わない - 購入後・金利上昇を外し、将来の住居費は家賃。住宅価格は調整しない", () => {
+  const p = createDefaultProfile("family");
+  p.family.children = 1;
+  p.household.currentRent = 30;
+  const scenarios = buildScenarios(p);
+  assert.deepEqual(scenarios.map((s) => s.id), ["current", "parental_leave", "education_peak"]);
+  for (const s of scenarios) {
+    assert.equal(s.costs.find((c) => c.label === "家賃")?.amount, 30);
+    assert.ok(Math.abs(s.costs.reduce((n, c) => n + c.amount, 0) - s.monthlyExpenses) < 0.11);
+  }
+  const safe = buildSafePlan(p);
+  assert.equal(safe.profile.housing.targetPrice, p.housing.targetPrice);
+  assert.equal(safe.adjustments.length, 0);
 });
 
 /* ケース2: 共働き・住宅・子ども1人 */

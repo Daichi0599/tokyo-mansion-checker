@@ -1,3 +1,4 @@
+import { ogImages } from "@/lib/ogImage";
 import type { Metadata } from "next";
 import Link from "next/link";
 import AffiliateCta from "@/components/AffiliateCta";
@@ -14,6 +15,7 @@ export const metadata: Metadata = {
     "マンション 選び方 注意点",
   ],
   openGraph: {
+    images: ogImages("articles"),
     title: "買ってはいけないマンションの特徴10選【後悔しない選び方】",
     description: "立地・建物・管理・契約で後悔しないためのチェックポイント10選。購入前に必ず確認を。",
   },

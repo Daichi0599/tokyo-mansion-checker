@@ -1,3 +1,4 @@
+import { ogImages } from "@/lib/ogImage";
 import type { Metadata } from "next";
 import Link from "next/link";
 import ContentBridgeCta from "@/components/ContentBridgeCta";
@@ -16,6 +17,7 @@ export const metadata: Metadata = {
     "出産費用 東京 平均",
   ],
   openGraph: {
+    images: ogImages("articles"),
     title: "帝王切開の費用はいくら？東京で産む場合の自己負担を調べたメモ",
     description:
       "手術部分は3割負担＋高額療養費の対象。一時金50万円とも併用できる。ただし差額ベッド代は別で、月をまたぐと損をする。",

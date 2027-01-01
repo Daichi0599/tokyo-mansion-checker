@@ -1,3 +1,4 @@
+import { ogImages } from "@/lib/ogImage";
 import type { Metadata } from "next";
 import Link from "next/link";
 import AffiliateCta from "@/components/AffiliateCta";
@@ -15,6 +16,7 @@ export const metadata: Metadata = {
     "マンション 購入 費用 総額",
   ],
   openGraph: {
+    images: ogImages("articles"),
     title: "マンションの諸費用・維持費の完全ガイド｜購入時＋購入後の全額【2026年】",
     description: "購入時の諸費用と購入後の維持費（管理費・修繕積立金・固定資産税）を一本に集約。生涯コストの試算例つき。",
     locale: "ja_JP",

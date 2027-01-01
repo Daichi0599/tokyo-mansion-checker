@@ -1,3 +1,4 @@
+import { ogImages } from "@/lib/ogImage";
 import type { Metadata } from "next";
 import Link from "next/link";
 
@@ -13,6 +14,7 @@ export const metadata: Metadata = {
     "30代 資産形成 いくら",
   ],
   openGraph: {
+    images: ogImages("articles"),
     title: "新NISA、30代はいくらから始めるべき？",
     description: "つみたて投資枠・成長投資枠の仕組みと、住宅資金と両立させる積立額の考え方を解説。",
     locale: "ja_JP",

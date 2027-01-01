@@ -1,3 +1,4 @@
+import { ogImages } from "@/lib/ogImage";
 import type { Metadata } from "next";
 import Link from "next/link";
 import AffiliateCta from "@/components/AffiliateCta";
@@ -15,6 +16,7 @@ export const metadata: Metadata = {
     "品川 アクセス 安い エリア マンション",
   ],
   openGraph: {
+    images: ogImages("articles"),
     title: "城南が高くて買えない人へ。予算内で\"それっぽく\"住める代替5エリア",
     description: "城南が高くて買えない人へ。代替候補5エリアを城南っぽさ・価格・アクセス・資産性で比較。",
     locale: "ja_JP",

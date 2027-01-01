@@ -1,3 +1,4 @@
+import { ogImages } from "@/lib/ogImage";
 import type { Metadata } from "next";
 import Link from "next/link";
 import EventCosts from "@/components/EventCosts";
@@ -8,6 +9,7 @@ export const metadata: Metadata = {
     "住宅ローン、出産・教育費、車の維持費をまとめて試算。どこが判断の分かれ目になるかを確認できる無料ツール。完全無料・匿名OK・入力内容はブラウザ内だけで使用。",
   keywords: ["マンション購入診断", "物件診断", "車コスト比較", "出産費用 シミュレーション", "子育て費用試算", "30代 お金", "ライフプラン"],
   openGraph: {
+    images: ogImages("top"),
     title: "30Lab｜30代の大きな決断を、数字で整理する",
     description: "家、車、出産、子育て。これからのお金をまとめて整理し、育休中の家計や、将来の貯蓄の変化を比べられます。",
     locale: "ja_JP",

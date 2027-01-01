@@ -1,3 +1,4 @@
+import { ogImages } from "@/lib/ogImage";
 import type { Metadata } from "next";
 import Link from "next/link";
 import AffiliateCta from "@/components/AffiliateCta";
@@ -14,6 +15,7 @@ export const metadata: Metadata = {
     "マンション 契約 流れ",
   ],
   openGraph: {
+    images: ogImages("articles"),
     title: "マンション購入の流れと手順【2026年版完全ガイド】",
     description: "予算決め→物件探し→申込→審査→契約→引渡しの全ステップを解説。各ステップの期間・費用も網羅。",
   },

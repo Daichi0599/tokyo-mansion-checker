@@ -1,3 +1,4 @@
+import { ogImages } from "@/lib/ogImage";
 import type { Metadata } from "next";
 import Link from "next/link";
 import AffiliateCta from "@/components/AffiliateCta";
@@ -14,6 +15,7 @@ export const metadata: Metadata = {
     "住宅ローン 審査 通らない 原因",
   ],
   openGraph: {
+    images: ogImages("articles"),
     title: "住宅ローン審査の完全ガイド｜年収基準・落ちる原因・収入合算・保証料【2026年】",
     description: "審査落ちの原因と対策、年収基準、収入合算・ペアローン、保証料までまとめて解説。",
     locale: "ja_JP",

@@ -1,3 +1,4 @@
+import { ogImages } from "@/lib/ogImage";
 import type { Metadata } from "next";
 import Link from "next/link";
 import AffiliateCta from "@/components/AffiliateCta";
@@ -14,6 +15,7 @@ export const metadata: Metadata = {
     "不動産 買い時 2026",
   ],
   openGraph: {
+    images: ogImages("articles"),
     title: "マンションの買い時はいつ？相場予測より先に自分の限度額を無料診断",
     description: "2026年の不動産市況と「今買うべき人・待つべき人」の判断基準。無料診断ツールで予算確認も。",
     locale: "ja_JP",
