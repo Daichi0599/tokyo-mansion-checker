@@ -55,6 +55,7 @@ export default function CheckPageTabs() {
   return (
     <div>
       <ToolHero
+        tool="property"
         title={<>気になる物件、<br /><span className="text-blue-400">この値段は高い？</span></>}
         figure={<StreetScene price={price} areaPrice={areaPrice} areaName={form.area} futurePrice={futurePrice} age={age} walk={walk} />}
         answers={[

@@ -5,7 +5,7 @@ import BirthCalendar from "@/components/figures/BirthCalendar";
 import ToolHero from "@/components/ToolHero";
 import { BIRTH_FAQ as FAQ } from "@/lib/toolFaq";
 
-import { useState, Suspense } from "react";
+import { useState, useRef, Suspense } from "react";
 import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
 import { sendGAEvent } from "@next/third-parties/google";
@@ -150,8 +150,14 @@ function BirthCostPageInner() {
   const [opened, setOpened] = useState(false);
   const result = calcBirth(input);
 
-  const update = <K extends keyof BirthInput>(k: K, v: BirthInput[K]) =>
+  const hasStarted = useRef(false);
+  const update = <K extends keyof BirthInput>(k: K, v: BirthInput[K]) => {
+    if (!hasStarted.current) {
+      hasStarted.current = true;
+      sendGAEvent("event", "tool_start", { tool: "birth_diagnosis" });
+    }
     setManualInput({ ...input, [k]: v });
+  };
 
   const run = () => {
     setOpened(true);
@@ -194,6 +200,7 @@ function BirthCostPageInner() {
       </div>
 
       <ToolHero
+        tool="birth"
         title={<>出産って、<br /><span className="text-blue-400">結局いくらかかる？</span></>}
         figure={<BirthCalendar result={result} monthlyIncome={input.parentIncome / 12} leaveMonths={input.leaveMonths ?? 10} />}
         answers={[

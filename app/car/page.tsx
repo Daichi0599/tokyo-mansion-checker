@@ -175,6 +175,7 @@ function CarPageInner() {
       )}
 
       <ToolHero
+        tool="car"
         title={<>都内で車は持つべき？<br /><span className="text-blue-400">乗るのは、月{inputs.usageDaysPerMonth}日。</span></>}
         figure={<ParkingMonth days={inputs.usageDaysPerMonth} />}
         answers={[

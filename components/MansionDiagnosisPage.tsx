@@ -106,11 +106,15 @@ export default function Home() {
   // 入力の途中の値（年収「8」など）でも図が壊れないよう、計算に渡すときだけ下限をかける
   const live = diagnose({ ...values, annualIncome: Math.max(100, values.annualIncome), repaymentYears: Math.max(5, values.repaymentYears) });
 
-  const changeValue = (key: keyof DiagnosisInput, value: number) => {
+  const markStarted = () => {
     if (!hasStarted.current) {
       hasStarted.current = true;
       sendGAEvent("event", "tool_start", { tool: "mansion_diagnosis" });
     }
+  };
+
+  const changeValue = (key: keyof DiagnosisInput, value: number) => {
+    markStarted();
     setManualValues({ ...values, [key]: value });
   };
 
@@ -187,6 +191,7 @@ export default function Home() {
       )}
 
       <ToolHero
+        tool="mansion"
         title={<>都内マンション、<br /><span className="text-blue-400">どの区なら買える？</span></>}
         figure={<WardSkyline priceMan={live.safePrice} sqm={sqm} />}
         answers={[
@@ -195,7 +200,7 @@ export default function Home() {
         ]}
         choices={[
           { label: "世帯年収は？", value: values.annualIncome, onChange: (v: number) => changeValue("annualIncome", v), options: [[600, "600万"], [800, "800万"], [1000, "1,000万"], [1200, "1,200万"]] },
-          { label: "どのくらいの広さ？", value: sqm, onChange: (v: number) => setSqm(v), options: [[40, "40㎡"], [50, "50㎡"], [60, "60㎡"], [70, "70㎡"]] },
+          { label: "どのくらいの広さ？", value: sqm, onChange: (v: number) => { markStarted(); setSqm(v); }, options: [[40, "40㎡"], [50, "50㎡"], [60, "60㎡"], [70, "70㎡"]] },
         ]}
         note={`建物の高さが、その区の${sqm}㎡の平均価格（2024年の推計単価から計算）。青い区は予算の中に入ります。頭金${values.downPayment.toLocaleString()}万円・金利${values.interestRate}%・${values.repaymentYears}年、管理費などを入れて計算しています。`}
       />

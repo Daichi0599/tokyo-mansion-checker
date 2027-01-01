@@ -1,6 +1,7 @@
 "use client";
 
-import type { ReactNode } from "react";
+import { useRef, type ReactNode } from "react";
+import { trackPlanEvent } from "@/lib/analytics";
 
 export interface HeroAnswer { label: string; value: string; unit: string }
 export interface HeroChoice {
@@ -14,13 +15,23 @@ export interface HeroChoice {
  * 各ツールの最初の画面。トップと同じ並びで、問い・図・答え・選択肢を1画面に収める。
  * 何も押さなくても例の答えが出ていて、選ぶと図と数字がその場で変わる。
  */
-export default function ToolHero({ title, figure, answers = [], choices = [], note }: {
+export default function ToolHero({ tool, title, figure, answers = [], choices = [], note }: {
+  tool: "mansion" | "property" | "car" | "birth" | "child";
   title: ReactNode;
   figure: ReactNode;
   answers?: HeroAnswer[];
   choices?: HeroChoice[];
   note?: ReactNode;
 }) {
+  const tracked = useRef(false);
+  const choose = (choice: HeroChoice, value: string | number) => {
+    if (!tracked.current) {
+      tracked.current = true;
+      trackPlanEvent("hero_choice", { tool });
+    }
+    choice.onChange(value as never);
+  };
+
   return (
     <section>
       <div className="bg-[var(--pale)]">
@@ -55,7 +66,7 @@ export default function ToolHero({ title, figure, answers = [], choices = [], no
                     key={value}
                     type="button"
                     aria-pressed={c.value === value}
-                    onClick={() => c.onChange(value as never)}
+                    onClick={() => choose(c, value)}
                     className="min-h-11 flex-1 whitespace-nowrap bg-[#f1f3f4] px-1 text-sm font-bold text-[var(--ink)] hover:bg-[var(--rule)] aria-pressed:bg-[var(--main)] aria-pressed:font-extrabold aria-pressed:text-white"
                   >
                     {label}

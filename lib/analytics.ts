@@ -23,6 +23,8 @@ export type ContentBridgeSource =
 export type ContentBridgeDestination = "car" | "mansion" | "loan" | "plan" | "birth";
 
 type PlanEventMap = {
+  /** ツール上部の図の下にあるボタンに触ったか（1回の表示につき1度）。選んだ値は送らない */
+  hero_choice: { tool: "mansion" | "property" | "car" | "birth" | "child" };
   /** トップの費用一覧に触ったか。選んだ内容は送らない */
   event_cost_change: { event: "home" | "birth" | "car" };
   event_cost_detail: { event: "home" | "birth" | "car" };

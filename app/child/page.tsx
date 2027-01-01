@@ -355,6 +355,7 @@ function ChildCostPageInner() {
       )}
 
       <ToolHero
+        tool="child"
         title={<>子育て費用は、<br /><span className="text-blue-400">何歳でいちばんかかる？</span></>}
         figure={<ChildYears yearly={yearly} now={input.childCurrentAge} />}
         answers={[
