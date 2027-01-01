@@ -158,7 +158,7 @@ export default function RateTypeSimulator({ loanAmount, repaymentYears, defaultR
 
           {diffRiseVsFixed > 0 && (
             <div className="rounded-xl p-3 bg-yellow-500/10 border border-yellow-500/20 text-xs text-yellow-300">
-              ⚠️ 変動金利が <span className="font-bold">{riseRate}%</span> まで上昇すると、
+              変動金利が <span className="font-bold">{riseRate}%</span> まで上昇すると、
               固定より利息が <span className="font-bold">{diffRiseVsFixed.toLocaleString()}万円 多く</span> なります。
               金利上昇リスクが心配な場合は固定への切り替えを検討してください。
             </div>

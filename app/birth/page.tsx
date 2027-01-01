@@ -1,5 +1,6 @@
 "use client";
 
+import BirthTimeline from "@/components/figures/BirthTimeline";
 import { BIRTH_FAQ as FAQ } from "@/lib/toolFaq";
 
 import { useState, Suspense } from "react";
@@ -90,7 +91,7 @@ function Field({ label, hint, value, onChange, options }: {
         className="w-full border border-slate-600 rounded-xl px-4 py-3.5 text-base text-white bg-slate-700 focus:outline-none focus:ring-2 focus:ring-pink-500 focus:border-transparent appearance-none"
         style={{
           backgroundImage:
-            "url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%23cbd5e1' stroke-width='2'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E\")",
+            "url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%2358636a' stroke-width='2'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E\")",
           backgroundRepeat: "no-repeat",
           backgroundPosition: "right 14px center",
         }}
@@ -183,7 +184,7 @@ function BirthCostPageInner() {
 
         {fromPlan && profile && (
           <div className="flex items-center justify-between gap-3 bg-indigo-500/10 border border-indigo-500/30 rounded-xl px-4 py-2.5">
-            <p className="text-xs text-indigo-300">📋 『わが家のプラン』の内容を表示しています</p>
+            <p className="text-xs text-indigo-300">『わが家のプラン』の内容を表示しています</p>
             <Link href="/plan/result" className="text-xs font-bold text-indigo-300 hover:text-indigo-200 shrink-0 whitespace-nowrap">
               プランに戻る →
             </Link>
@@ -192,9 +193,6 @@ function BirthCostPageInner() {
 
         {/* ヒーロー：入力欄をすぐ触れるよう最小限に留める */}
         <header className="space-y-3">
-          <span className="inline-block text-xs font-bold bg-pink-500/15 text-pink-200 border border-pink-500/30 px-2.5 py-1 rounded-full">
-            東京版・無料
-          </span>
           <h1 className="text-3xl font-black leading-tight">
             出産って、<span className="text-pink-400">結局いくら</span>かかる？
           </h1>
@@ -293,6 +291,8 @@ function BirthCostPageInner() {
                 </p>
               </div>
 
+              <BirthTimeline result={result} leaveMonths={input.leaveMonths ?? 10} />
+
               <div className="divide-y divide-slate-700">
                 <Row label="出産費用の総額" value={`−${result.grossCost.toLocaleString()}万円`} />
                 <Row label={`出産育児一時金`} value={`＋${result.lumpSum}万円`} positive />
@@ -380,7 +380,7 @@ function BirthCostPageInner() {
                 href="/child"
                 className="inline-block bg-slate-700 hover:bg-slate-600 text-white font-bold text-base px-5 py-3 rounded-xl transition-colors"
               >
-                👶 子育て総費用シミュレーターへ →
+                子育て総費用シミュレーターへ →
               </Link>
             </div>
           </section>
@@ -454,13 +454,13 @@ function BirthCostPageInner() {
               href="/birth/checklist"
               className="inline-block bg-pink-600 hover:bg-pink-500 text-white font-bold text-base px-5 py-3 rounded-xl transition-colors"
             >
-              ✅ 出産準備チェックリストを開く →
+              出産準備チェックリストを開く →
             </Link>
             <Link
               href="/articles/shussan-junbi-otto"
               className="inline-block bg-slate-700 hover:bg-slate-600 text-white font-bold text-base px-5 py-3 rounded-xl transition-colors"
             >
-              📝 背景を読む
+              背景を読む
             </Link>
           </div>
         </section>

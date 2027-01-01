@@ -132,7 +132,7 @@ export default function Tokyo23kuShisanKachiRankingPage() {
         {/* ━━ ランキング表 ━━ */}
         <section className="mb-10">
           <h2 className="text-lg font-black text-white mb-4 pb-2 border-b-2 border-blue-500/20">
-            🗺️ 東京23区 資産価値ランキング一覧
+            東京23区 資産価値ランキング一覧
           </h2>
           <div className="overflow-x-auto rounded-xl border border-slate-700 mb-3">
             <table className="w-full text-sm">
@@ -182,7 +182,7 @@ export default function Tokyo23kuShisanKachiRankingPage() {
         {/* ━━ 値下がりしにくい条件 ━━ */}
         <section className="mb-10">
           <h2 className="text-lg font-black text-white mb-4 pb-2 border-b-2 border-blue-500/20">
-            🔑 値下がりしにくいマンションの4条件
+            値下がりしにくいマンションの4条件
           </h2>
           <p className="text-sm text-slate-300 leading-relaxed mb-4">
             上位グレードの区に共通するのは、次の4つを高い水準で満たしていることです。区を選ぶだけでなく、この条件で<strong className="text-white">物件単位</strong>でも見ていくと精度が上がります。
@@ -215,15 +215,15 @@ export default function Tokyo23kuShisanKachiRankingPage() {
 
         {/* ━━ 診断ツールCTA（本体導線） ━━ */}
         <div className="bg-gradient-to-r from-blue-600/20 to-indigo-600/20 border border-blue-500/30 rounded-2xl p-5 mb-10">
-          <p className="text-xs font-bold text-blue-300 mb-1">🏠 まず「自分がどのグレードの区を狙えるか」を知る</p>
+          <p className="text-xs font-bold text-blue-300 mb-1">まず「自分がどのグレードの区を狙えるか」を知る</p>
           <p className="text-sm font-black text-white mb-2">無料診断で安全購入価格 → 買えるエリアがわかる</p>
           <p className="text-xs text-slate-400 mb-3">年収・頭金を入れるだけで「無理なく買える価格」を算出。その金額で23区のどこが射程内かをエリア比較で確認できます。</p>
           <div className="flex flex-col sm:flex-row gap-2">
             <Link href="/mansion" className="flex-1 inline-flex items-center justify-center bg-blue-600 hover:bg-blue-500 text-white font-extrabold text-sm px-4 py-3 rounded-xl transition-colors">
-              🏠 安全購入価格を診断する →
+              安全購入価格を診断する →
             </Link>
             <Link href="/check" className="flex-1 inline-flex items-center justify-center bg-slate-700 hover:bg-slate-600 text-slate-200 font-bold text-sm px-4 py-3 rounded-xl border border-slate-600 transition-colors">
-              🔍 物件の坪単価を診断する
+              物件の坪単価を診断する
             </Link>
           </div>
         </div>
@@ -231,7 +231,7 @@ export default function Tokyo23kuShisanKachiRankingPage() {
         {/* ━━ グレード別の狙い方 ━━ */}
         <section className="mb-10">
           <h2 className="text-lg font-black text-white mb-4 pb-2 border-b-2 border-blue-500/20">
-            🎯 予算別・エリアの狙い方
+            予算別・エリアの狙い方
           </h2>
           <div className="space-y-3">
             {[
@@ -250,7 +250,7 @@ export default function Tokyo23kuShisanKachiRankingPage() {
         {/* ━━ FAQ ━━ */}
         <section className="mb-10">
           <h2 className="text-lg font-black text-white mb-4 pb-2 border-b-2 border-blue-500/20">
-            ❓ よくある質問
+            よくある質問
           </h2>
           <div className="space-y-3">
             {FAQ_ITEMS.map((item, i) => (
@@ -265,7 +265,7 @@ export default function Tokyo23kuShisanKachiRankingPage() {
         {/* 著者情報 */}
         <div className="mt-12 border-t border-slate-700 pt-8">
           <div className="flex items-start gap-4 bg-slate-800 rounded-2xl p-5">
-            <div className="w-12 h-12 rounded-full bg-blue-500/20 flex items-center justify-center text-xl flex-shrink-0">🏠</div>
+            <div className="w-12 h-12 rounded-full bg-blue-500/20 flex items-center justify-center text-xl flex-shrink-0"></div>
             <div className="flex-1">
               <p className="font-bold text-white text-sm">たろう｜都内マンション研究中</p>
               <p className="text-xs text-slate-400 mt-0.5">大企業勤務・アラサー・東京都在住</p>
@@ -290,15 +290,12 @@ export default function Tokyo23kuShisanKachiRankingPage() {
           <h2 className="text-sm font-bold text-slate-200 mb-3">関連記事</h2>
           <div className="space-y-2">
             <Link href="/articles/mansion-baibai-shisan-kachi" className="flex items-center gap-3 bg-slate-800 rounded-xl p-3 border border-slate-700 hover:border-blue-500/40 transition-colors group">
-              <span className="text-xl">📈</span>
               <span className="text-sm text-slate-200 group-hover:text-blue-400">資産価値が落ちにくいマンションの条件とは？立地・築年数で解説</span>
             </Link>
             <Link href="/articles/mansion-kaidoki-2025" className="flex items-center gap-3 bg-slate-800 rounded-xl p-3 border border-slate-700 hover:border-blue-500/40 transition-colors group">
-              <span className="text-xl">📅</span>
               <span className="text-sm text-slate-200 group-hover:text-blue-400">マンションの買い時はいつ？2026年の相場予測と判断基準</span>
             </Link>
             <Link href="/articles/nenshu-mansion-price" className="flex items-center gap-3 bg-slate-800 rounded-xl p-3 border border-slate-700 hover:border-blue-500/40 transition-colors group">
-              <span className="text-xl">🏙️</span>
               <span className="text-sm text-slate-200 group-hover:text-blue-400">年収別マンション購入可能額の目安【早見表・返済比率・頭金】</span>
             </Link>
           </div>

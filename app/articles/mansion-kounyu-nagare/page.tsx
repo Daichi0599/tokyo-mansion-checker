@@ -164,7 +164,7 @@ export default function MansionKounyuNagarePage() {
 
         {/* ━━ 全体スケジュール ━━ */}
         <div className="bg-blue-500/10 border border-blue-200 rounded-2xl p-5 mb-10">
-          <p className="text-sm font-black text-blue-200 mb-3">📅 マンション購入にかかる全体期間</p>
+          <p className="text-sm font-black text-blue-200 mb-3">マンション購入にかかる全体期間</p>
           <div className="space-y-2">
             {[
               { phase: "予算決め〜物件探し", period: "1〜6ヶ月" },
@@ -205,7 +205,7 @@ export default function MansionKounyuNagarePage() {
               {step.tip && (
                 <div className="bg-slate-800/70 rounded-xl px-3 py-2">
                   <p className="text-xs text-slate-300">
-                    💡 <strong>ポイント：</strong>{step.tip}
+                    <strong>ポイント：</strong>{step.tip}
                     {step.tipLink && (
                       <Link href={step.tipLink} className="text-blue-400 hover:underline ml-1">→ 診断ツールで確認</Link>
                     )}
@@ -219,7 +219,7 @@ export default function MansionKounyuNagarePage() {
         {/* ━━ 諸費用一覧 ━━ */}
         <section className="mb-10">
           <h2 className="text-lg font-black text-white mb-4 pb-2 border-b-2 border-blue-500/20">
-            💴 購入時にかかる諸費用の目安
+            購入時にかかる諸費用の目安
           </h2>
           <p className="text-sm text-slate-300 leading-relaxed mb-4">
             物件価格以外に「諸費用」がかかります。新築で物件価格の3〜5%、中古で5〜8%が目安です。
@@ -270,7 +270,7 @@ export default function MansionKounyuNagarePage() {
         <div className="mt-12 border-t border-slate-700 pt-8">
           <div className="flex items-start gap-4 bg-slate-800 rounded-2xl p-5">
             <div className="w-12 h-12 rounded-full bg-blue-500/20 flex items-center justify-center text-xl flex-shrink-0">
-              🏠
+              
             </div>
             <div className="flex-1">
               <p className="font-bold text-white text-sm">たろう｜都内マンション研究中</p>
@@ -309,19 +309,15 @@ export default function MansionKounyuNagarePage() {
           <h2 className="text-sm font-bold text-slate-200 mb-3">関連記事</h2>
           <div className="space-y-2">
             <Link href="/articles/nenshu-mansion-price" className="flex items-center gap-3 bg-slate-800 rounded-xl p-3 border border-slate-700 hover:border-blue-500/40 transition-colors group">
-              <span className="text-xl">💰</span>
               <span className="text-sm text-slate-200 group-hover:text-blue-400">年収別マンション購入可能額の目安【早見表付き】</span>
             </Link>
             <Link href="/articles/mansion-shohiyo" className="flex items-center gap-3 bg-slate-800 rounded-xl p-3 border border-slate-700 hover:border-blue-500/40 transition-colors group">
-              <span className="text-xl">💴</span>
               <span className="text-sm text-slate-200 group-hover:text-blue-400">マンション購入の諸費用はいくら？内訳と相場を解説</span>
             </Link>
             <Link href="/articles/jutaku-loan-shinsa-ochita" className="flex items-center gap-3 bg-slate-800 rounded-xl p-3 border border-slate-700 hover:border-blue-500/40 transition-colors group">
-              <span className="text-xl">🔎</span>
               <span className="text-sm text-slate-200 group-hover:text-blue-400">住宅ローン審査の完全ガイド｜年収基準・落ちる原因・収入合算</span>
             </Link>
             <Link href="/articles/mansion-kounyu-checklist" className="flex items-center gap-3 bg-slate-800 rounded-xl p-3 border border-slate-700 hover:border-blue-500/40 transition-colors group">
-              <span className="text-xl">✅</span>
               <span className="text-sm text-slate-200 group-hover:text-blue-400">マンション購入チェックリスト｜契約前に必ず確認すべき15項目【保存版】</span>
             </Link>
           </div>

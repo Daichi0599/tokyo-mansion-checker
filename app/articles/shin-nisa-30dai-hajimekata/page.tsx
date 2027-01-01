@@ -58,7 +58,7 @@ export default function ShinNisa30daiHajimekataPage() {
         {/* ━━ セクション1 ━━ */}
         <section className="mb-10">
           <h2 className="text-lg font-black text-white mb-4 pb-2 border-b-2 border-blue-500/20">
-            🧾 新NISAの基本をおさらい
+            新NISAの基本をおさらい
           </h2>
           <div className="bg-slate-800 rounded-xl border border-slate-700 p-4 mb-4">
             <div className="space-y-1 text-sm text-slate-300">
@@ -91,7 +91,7 @@ export default function ShinNisa30daiHajimekataPage() {
         {/* ━━ セクション2 ━━ */}
         <section className="mb-10">
           <h2 className="text-lg font-black text-white mb-4 pb-2 border-b-2 border-blue-500/20">
-            🏠 住宅資金とNISA、両立できる？
+            住宅資金とNISA、両立できる？
           </h2>
           <p className="text-sm text-slate-300 leading-relaxed mb-4">
             30代がつまずきやすいのが「住宅の頭金」と「NISAでの資産形成」のどちらを優先すべきかという問題です。考え方の目安は次の通りです。
@@ -122,7 +122,7 @@ export default function ShinNisa30daiHajimekataPage() {
         {/* ━━ セクション3 ━━ */}
         <section className="mb-10">
           <h2 className="text-lg font-black text-white mb-4 pb-2 border-b-2 border-blue-500/20">
-            📈 毎月の積立額別・将来の到達額目安
+            毎月の積立額別・将来の到達額目安
           </h2>
           <p className="text-sm text-slate-300 leading-relaxed mb-4">
             年利4%で運用できたと仮定した場合の、積立額別のシミュレーションです（あくまで一つの前提に基づく試算で、将来の運用成果を保証するものではありません）。
@@ -157,7 +157,7 @@ export default function ShinNisa30daiHajimekataPage() {
         {/* ━━ セクション4 まとめ ━━ */}
         <section className="mb-10">
           <h2 className="text-lg font-black text-white mb-4 pb-2 border-b-2 border-blue-500/20">
-            📌 まとめ：まず「使う時期」で資金を仕分ける
+            まとめ：まず「使う時期」で資金を仕分ける
           </h2>
           <div className="bg-blue-500/10 rounded-xl border border-blue-500/30 p-5 space-y-3 text-sm text-slate-300 leading-relaxed">
             <p>
@@ -187,7 +187,7 @@ export default function ShinNisa30daiHajimekataPage() {
         {/* 著者情報 */}
         <div className="mt-12 border-t border-slate-700 pt-8">
           <div className="flex items-start gap-4 bg-slate-800 rounded-2xl p-5">
-            <div className="w-12 h-12 rounded-full bg-blue-500/20 flex items-center justify-center text-xl flex-shrink-0">🏠</div>
+            <div className="w-12 h-12 rounded-full bg-blue-500/20 flex items-center justify-center text-xl flex-shrink-0"></div>
             <div className="flex-1">
               <p className="font-bold text-white text-sm">たろう｜都内マンション研究中</p>
               <p className="text-xs text-slate-400 mt-0.5">大企業勤務・アラサー・東京都在住</p>
@@ -212,15 +212,12 @@ export default function ShinNisa30daiHajimekataPage() {
           <h2 className="text-sm font-bold text-slate-200 mb-3">関連記事</h2>
           <div className="space-y-2">
             <Link href="/articles/kekkon-chochiku-30dai" className="flex items-center gap-3 bg-slate-800 rounded-xl p-3 border border-slate-700 hover:border-blue-500/40 transition-colors group">
-              <span className="text-xl">💒</span>
               <span className="text-sm text-slate-200 group-hover:text-blue-400">結婚費用と貯金、30代夫婦のリアルな平均額</span>
             </Link>
             <Link href="/articles/tomobataraki-kakei-buntan" className="flex items-center gap-3 bg-slate-800 rounded-xl p-3 border border-slate-700 hover:border-blue-500/40 transition-colors group">
-              <span className="text-xl">🤝</span>
               <span className="text-sm text-slate-200 group-hover:text-blue-400">共働き夫婦の家計分担、みんなどうしてる？</span>
             </Link>
             <Link href="/articles/nenshu-mansion-price" className="flex items-center gap-3 bg-slate-800 rounded-xl p-3 border border-slate-700 hover:border-blue-500/40 transition-colors group">
-              <span className="text-xl">💰</span>
               <span className="text-sm text-slate-200 group-hover:text-blue-400">年収別マンション購入可能額の目安【早見表付き】</span>
             </Link>
           </div>

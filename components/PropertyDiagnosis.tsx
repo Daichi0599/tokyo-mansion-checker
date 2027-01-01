@@ -6,6 +6,7 @@ import { TOKYO_AREAS, findArea } from "@/lib/areaData";
 import { calcPriceMetrics } from "@/lib/calculator";
 import { DiagnosisInput } from "@/types";
 import { priceBand } from "@/lib/analytics";
+import PropertyTowers from "@/components/figures/PropertyTowers";
 
 type Signal = "ok" | "warn" | "ng" | "na";
 
@@ -32,20 +33,13 @@ interface ResultState {
   area:          string;
 }
 
-const SIGNAL_CONFIG: Record<Signal, { icon: string; label: string; bg: string; text: string; border: string }> = {
-  ok:   { icon: "✅", label: "OK",    bg: "bg-emerald-500/10", text: "text-emerald-400", border: "border-emerald-500/30" },
-  warn: { icon: "⚠️", label: "要確認", bg: "bg-yellow-500/10",  text: "text-yellow-400",  border: "border-yellow-500/30"  },
-  ng:   { icon: "❌", label: "注意",  bg: "bg-red-500/10",     text: "text-red-400",     border: "border-red-500/30"      },
-  na:   { icon: "—",  label: "未入力", bg: "bg-slate-700/50",   text: "text-slate-500",   border: "border-slate-600"       },
-};
-
-function getVerdict(signals: Signal[]): { label: string; icon: string; bg: string; text: string; border: string } {
-  const ngCount   = signals.filter((s) => s === "ng").length;
+/** GA4のシェア計測にだけ使う区分。画面では判定せず、数字の比較だけを見せる */
+function getVerdict(signals: Signal[]): string {
+  if (signals.includes("ng")) return "慎重に検討を";
   const warnCount = signals.filter((s) => s === "warn").length;
-  if (ngCount >= 1)   return { label: "慎重に検討を",         icon: "🔴", bg: "bg-red-500/10",     text: "text-red-400",     border: "border-red-500/30"     };
-  if (warnCount >= 2) return { label: "要確認項目あり",       icon: "🟠", bg: "bg-orange-500/10",  text: "text-orange-400",  border: "border-orange-500/30"  };
-  if (warnCount >= 1) return { label: "概ね良好・要確認あり", icon: "🟡", bg: "bg-yellow-500/10",  text: "text-yellow-400",  border: "border-yellow-500/30"  };
-  return                     { label: "買い候補",             icon: "🟢", bg: "bg-emerald-500/10", text: "text-emerald-400", border: "border-emerald-500/30" };
+  if (warnCount >= 2) return "要確認項目あり";
+  if (warnCount === 1) return "概ね良好・要確認あり";
+  return "買い候補";
 }
 
 function calcFutureRatio(area: string, walkMinutes: number, buildingAge: number): number {
@@ -156,7 +150,7 @@ export default function PropertyDiagnosis({ input, safePrice }: Props) {
     <div className="rounded-2xl border border-slate-700 bg-slate-800 overflow-hidden">
       {/* ヘッダー */}
       <div className="px-6 py-4 border-b border-slate-700 bg-slate-900/50">
-        <h2 className="text-base font-bold text-white">🔍 気になる物件を診断する</h2>
+        <h2 className="text-base font-bold text-white">気になる物件を診断する</h2>
         <p className="text-xs text-slate-400 mt-0.5">
           SUUMOなどで見つけた物件のスペックを入力 → 予算・割安感・管理費を即確認
         </p>
@@ -195,7 +189,7 @@ export default function PropertyDiagnosis({ input, safePrice }: Props) {
             <select
               value={form.area} onChange={set("area")}
               className={inputCls}
-              style={{ backgroundImage: `url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 20 20'%3E%3Cpath stroke='%2394a3b8' stroke-linecap='round' stroke-linejoin='round' stroke-width='1.5' d='M6 8l4 4 4-4'/%3E%3C/svg%3E")`, backgroundPosition: "right 0.5rem center", backgroundRepeat: "no-repeat", backgroundSize: "1.5em 1.5em", paddingRight: "2.5rem", appearance: "none" }}
+              style={{ backgroundImage: `url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 20 20'%3E%3Cpath stroke='%2358636a' stroke-linecap='round' stroke-linejoin='round' stroke-width='1.5' d='M6 8l4 4 4-4'/%3E%3C/svg%3E")`, backgroundPosition: "right 0.5rem center", backgroundRepeat: "no-repeat", backgroundSize: "1.5em 1.5em", paddingRight: "2.5rem", appearance: "none" }}
             >
               {sortedAreas.map((a) => (
                 <option key={a.name} value={a.name}>
@@ -247,187 +241,50 @@ export default function PropertyDiagnosis({ input, safePrice }: Props) {
         </button>
 
         {/* 診断結果 */}
-        {result && verdict && (
-          <div className="space-y-4 pt-2 border-t border-slate-700">
-
-            {/* 総合判定ヒーロー */}
-            <div className={`rounded-xl border-2 p-5 ${verdict.border} ${verdict.bg}`}>
-              <p className="text-xs font-semibold text-slate-400 mb-1">総合判定</p>
-              <p className={`text-2xl font-black ${verdict.text}`}>
-                {verdict.icon} {verdict.label}
-              </p>
-              <div className="flex flex-wrap gap-2 mt-3">
-                {[
-                  { key: "予算",   sig: budgetSignal },
-                  { key: "割安感", sig: priceSignal  },
-                  { key: "管理費", sig: mgmtSignal   },
-                ].map(({ key, sig }) => {
-                  const sc = SIGNAL_CONFIG[sig];
-                  return (
-                    <span
-                      key={key}
-                      className={`flex items-center gap-1 text-xs font-semibold px-2.5 py-1 rounded-full border ${sc.bg} ${sc.text} ${sc.border}`}
-                    >
-                      {sc.icon} {key}
-                    </span>
-                  );
-                })}
-              </div>
-            </div>
-
-            {/* ① 予算チェック */}
-            <div className="rounded-xl border border-slate-700 bg-slate-900/30 p-4 space-y-3">
-              <p className="text-xs font-bold text-slate-300">① 予算チェック</p>
-              <div className="grid grid-cols-3 gap-2 text-center">
-                <div className="rounded-lg bg-slate-700/50 px-2 py-3">
-                  <p className="text-xs text-slate-400 mb-1">月ローン目安</p>
-                  <p className="text-base font-black text-slate-100">
-                    {metrics
-                      ? `${metrics.monthlyPayment.toFixed(1)}万`
-                      : `${(result.price * 0.9 * 0.0026).toFixed(1)}万`}
-                  </p>
-                  <p className="text-xs text-slate-400">/月</p>
+        {result && futurePrice !== null && (
+          <div className="space-y-5 border-t border-slate-700 pt-5">
+            <p className="text-xl font-black leading-snug text-white">
+              {priceVsAvg === null
+                ? "この物件を、10年後の推計と比べると"
+                : Math.round(priceVsAvg) === 0
+                  ? `${result.area}の平均と、ほぼ同じ価格。`
+                  : <>{result.area}の平均より、<span className="inline-block">{Math.abs(Math.round(priceVsAvg))}%{priceVsAvg > 0 ? "高い" : "安い"}。</span></>}
+            </p>
+            <PropertyTowers
+              price={result.price}
+              areaPrice={areaAvgPerSqm ? areaAvgPerSqm * result.sqm : null}
+              areaName={result.area}
+              futurePrice={futurePrice}
+              safePrice={effectiveSafePrice}
+              walkMinutes={result.walkMinutes}
+            />
+            <dl className="divide-y divide-slate-700 border-y border-slate-700 text-sm">
+              {[
+                {
+                  name: "毎月の支払い",
+                  value: `${((metrics ? metrics.monthlyPayment : result.price * 0.9 * 0.0026) + result.managementFee).toFixed(1)}万円`,
+                  note: result.managementFee > 0 ? `うち管理費・修繕積立金 ${result.managementFee}万円` : "管理費・修繕積立金は未入力のため含めていません",
+                },
+                ...(pricePerTsubo !== null && areaAvgPerTsubo !== null
+                  ? [{ name: "坪単価", value: `${pricePerTsubo.toLocaleString()}万円`, note: `${result.area}の平均は${areaAvgPerTsubo.toLocaleString()}万円` }]
+                  : []),
+                ...(mgmtPerSqm !== null
+                  ? [{ name: "管理費など（1㎡・月）", value: `${mgmtPerSqm.toLocaleString()}円`, note: "目安は250〜300円" }]
+                  : []),
+                ...(effectiveSafePrice
+                  ? [{
+                      name: "無理なく買える価格との差",
+                      value: `${result.price > effectiveSafePrice ? "＋" : "−"}${Math.abs(result.price - effectiveSafePrice).toLocaleString()}万円`,
+                      note: result.price > effectiveSafePrice ? "図の赤い部分" : "範囲に収まっています",
+                    }]
+                  : []),
+              ].map((row) => (
+                <div key={row.name} className="flex items-start justify-between gap-4 py-3">
+                  <dt className="text-slate-200">{row.name}<span className="mt-0.5 block text-xs text-slate-400">{row.note}</span></dt>
+                  <dd className="whitespace-nowrap text-lg font-extrabold tabular-nums text-white">{row.value}</dd>
                 </div>
-                <div className="rounded-lg bg-slate-700/50 px-2 py-3">
-                  <p className="text-xs text-slate-400 mb-1">管理費等</p>
-                  <p className="text-base font-black text-slate-100">
-                    {result.managementFee > 0 ? `${result.managementFee}万` : "—"}
-                  </p>
-                  <p className="text-xs text-slate-400">/月</p>
-                </div>
-                <div className="rounded-lg bg-slate-700/50 px-2 py-3">
-                  <p className="text-xs text-slate-400 mb-1">月々の実質</p>
-                  <p className={`text-base font-black ${
-                    metrics && metrics.burdenRate > 30 ? "text-red-400" : "text-slate-100"
-                  }`}>
-                    {(() => {
-                      const loan = metrics
-                        ? metrics.monthlyPayment
-                        : result.price * 0.9 * 0.0026;
-                      return `${(loan + result.managementFee).toFixed(1)}万`;
-                    })()}
-                  </p>
-                  <p className="text-xs text-slate-400">/月</p>
-                </div>
-              </div>
-              {effectiveSafePrice && (
-                <p className={`text-xs font-semibold ${
-                  budgetSignal === "ok"   ? "text-emerald-400"
-                  : budgetSignal === "warn" ? "text-yellow-400"
-                  : "text-red-400"
-                }`}>
-                  {budgetSignal === "ok"
-                    ? `✅ 安全購入価格（${effectiveSafePrice.toLocaleString()}万円）の範囲内`
-                    : budgetSignal === "warn"
-                    ? `⚠️ 安全購入価格より ${(result.price - effectiveSafePrice).toLocaleString()}万円 オーバー（±10%以内）`
-                    : `❌ 安全購入価格より ${(result.price - effectiveSafePrice).toLocaleString()}万円 オーバー`}
-                </p>
-              )}
-            </div>
-
-            {/* ② 坪単価 vs エリア相場 */}
-            {pricePerTsubo !== null && areaAvgPerTsubo !== null && priceVsAvg !== null && (
-              <div className={`rounded-xl border p-4 ${
-                priceVsAvg <= 0    ? "bg-emerald-500/10 border-emerald-500/30"
-                : priceVsAvg <= 20 ? "bg-slate-700/50 border-slate-700"
-                : "bg-orange-500/10 border-orange-500/30"
-              }`}>
-                <p className="text-xs font-bold text-slate-300 mb-3">② 坪単価 vs エリア相場</p>
-                <div className="flex items-end justify-between">
-                  <div>
-                    <p className="text-xs text-slate-400">この物件の坪単価</p>
-                    <p className="text-2xl font-black text-slate-100">
-                      {pricePerTsubo.toLocaleString()}
-                      <span className="text-sm font-normal text-slate-400 ml-1">万円/坪</span>
-                    </p>
-                  </div>
-                  <div className="text-right">
-                    <p className="text-xs text-slate-400">{result.area}の相場</p>
-                    <p className="text-base font-bold text-slate-200">
-                      {areaAvgPerTsubo.toLocaleString()}万円/坪
-                    </p>
-                  </div>
-                </div>
-                <p className={`mt-2 text-sm font-bold ${
-                  priceVsAvg <= 0    ? "text-emerald-400"
-                  : priceVsAvg <= 20 ? "text-slate-300"
-                  : "text-orange-400"
-                }`}>
-                  {priceVsAvg > 0
-                    ? `相場より +${Math.round(priceVsAvg)}% 高め`
-                    : `相場より ${Math.abs(Math.round(priceVsAvg))}% 安め`}
-                  {priceVsAvg <= -10 && " — 掘り出し物の可能性あり"}
-                  {priceVsAvg > 25   && " — 割高感あり、要注意"}
-                </p>
-              </div>
-            )}
-
-            {/* ③ 管理費・修繕積立金チェック */}
-            {result.managementFee > 0 && mgmtPerSqm !== null && (
-              <div className={`rounded-xl border p-4 ${
-                mgmtSignal === "ok"   ? "bg-emerald-500/10 border-emerald-500/30"
-                : mgmtSignal === "warn" ? "bg-yellow-500/10 border-yellow-500/30"
-                : "bg-red-500/10 border-red-500/30"
-              }`}>
-                <p className="text-xs font-bold text-slate-300 mb-3">③ 管理費・修繕積立金チェック</p>
-                <div className="flex items-end justify-between">
-                  <div>
-                    <p className="text-xs text-slate-400">1㎡あたり月額</p>
-                    <p className="text-2xl font-black text-slate-100">
-                      {mgmtPerSqm.toLocaleString()}
-                      <span className="text-sm font-normal text-slate-400 ml-1">円/㎡/月</span>
-                    </p>
-                  </div>
-                  <div className="text-right">
-                    <p className="text-xs text-slate-400">適正目安</p>
-                    <p className="text-base font-bold text-slate-300">250〜300円/㎡</p>
-                  </div>
-                </div>
-                <p className={`mt-2 text-sm font-bold ${
-                  mgmtSignal === "ok"   ? "text-emerald-400"
-                  : mgmtSignal === "warn" ? "text-yellow-400"
-                  : "text-red-400"
-                }`}>
-                  {mgmtSignal === "ok"   && "✅ 適正範囲内"}
-                  {mgmtSignal === "warn" && "⚠️ やや高め — 長期的な家計負担に注意"}
-                  {mgmtSignal === "ng"   && "❌ 高すぎ — 管理組合の財務状況を要確認"}
-                </p>
-              </div>
-            )}
-
-            {/* ④ 10年後推定売却価格 */}
-            {futurePrice !== null && futureRatio !== null && (
-              <div className="rounded-xl border border-slate-700 bg-slate-900/30 p-4">
-                <p className="text-xs font-bold text-slate-300 mb-2">④ 10年後の推定売却価格</p>
-                <div className="flex items-end justify-between">
-                  <div>
-                    <p className={`text-2xl font-black ${
-                      futureRatio >= 0.9  ? "text-emerald-400"
-                      : futureRatio >= 0.75 ? "text-slate-100"
-                      : "text-red-400"
-                    }`}>
-                      {futurePrice.toLocaleString()}万円
-                    </p>
-                    <p className={`text-sm font-semibold mt-0.5 ${
-                      futureRatio >= 1.0  ? "text-emerald-400"
-                      : futureRatio >= 0.9 ? "text-blue-400"
-                      : futureRatio >= 0.75 ? "text-slate-300"
-                      : "text-red-400"
-                    }`}>
-                      （購入価格の {Math.round(futureRatio * 100)}%）
-                    </p>
-                  </div>
-                  <div className="text-right text-xs text-slate-400">
-                    <p>購入価格</p>
-                    <p className="font-bold text-slate-200">{result.price.toLocaleString()}万円</p>
-                  </div>
-                </div>
-                <p className="text-xs text-slate-400 mt-2">
-                  ※ エリア・駅徒歩・築年数をもとにした推計です
-                </p>
-              </div>
-            )}
-
+              ))}
+            </dl>
           </div>
         )}
 
@@ -468,16 +325,15 @@ export default function PropertyDiagnosis({ input, safePrice }: Props) {
                 const lines = [
                   `この物件どう思う？みんなの意見が聞きたい`,
                   ``,
-                  `📍 ${result.area} ${result.price.toLocaleString()}万円 / ${result.sqm}㎡`,
+                  `${result.area} ${result.price.toLocaleString()}万円 / ${result.sqm}㎡`,
                   `　築${result.buildingAge}年・徒歩${result.walkMinutes}分`,
                   ``,
-                  `診断結果：${verdict.icon} ${verdict.label}`,
                   pricePerTsubo !== null && priceVsAvg !== null
-                    ? `🏠 坪単価 ${pricePerTsubo}万円（エリア相場比 ${priceVsAvg >= 0 ? "+" : ""}${Math.round(priceVsAvg)}%）`
+                    ? `坪単価 ${pricePerTsubo}万円（エリア相場比 ${priceVsAvg >= 0 ? "+" : ""}${Math.round(priceVsAvg)}%）`
                     : null,
-                  `💴 月々の実質負担：${totalMonthly.toFixed(1)}万円`,
+                  `月々の実質負担：${totalMonthly.toFixed(1)}万円`,
                   futureRatio !== null
-                    ? `📈 10年後推定：購入価格の${Math.round(futureRatio * 100)}%`
+                    ? `10年後推定：購入価格の${Math.round(futureRatio * 100)}%`
                     : null,
                   ``,
                   `#マンション購入 #物件診断 #30Lab`,
@@ -491,7 +347,7 @@ export default function PropertyDiagnosis({ input, safePrice }: Props) {
                       href={`https://twitter.com/intent/tweet?text=${encodeURIComponent(lines)}&url=${encodeURIComponent(shareUrl)}`}
                       target="_blank"
                       rel="noopener noreferrer"
-                      onClick={() => sendGAEvent("event", "property_share_click", { platform: "x", verdict: verdict.label })}
+                      onClick={() => sendGAEvent("event", "property_share_click", { platform: "x", verdict })}
                       className="flex-1 flex items-center justify-center gap-1.5 bg-black hover:bg-gray-800 text-white text-xs font-bold py-2.5 rounded-xl transition-colors"
                     >
                       <span>𝕏</span> でシェア
@@ -500,7 +356,7 @@ export default function PropertyDiagnosis({ input, safePrice }: Props) {
                       href={`https://line.me/R/msg/text/?${encodeURIComponent(lines + "\n" + shareUrl)}`}
                       target="_blank"
                       rel="noopener noreferrer"
-                      onClick={() => sendGAEvent("event", "property_share_click", { platform: "line", verdict: verdict.label })}
+                      onClick={() => sendGAEvent("event", "property_share_click", { platform: "line", verdict })}
                       className="flex-1 flex items-center justify-center gap-1.5 bg-[#06C755] hover:bg-[#05b34c] text-white text-xs font-bold py-2.5 rounded-xl transition-colors"
                     >
                       LINE
@@ -511,11 +367,11 @@ export default function PropertyDiagnosis({ input, safePrice }: Props) {
                           setCopied(true);
                           setTimeout(() => setCopied(false), 2000);
                         });
-                        sendGAEvent("event", "property_share_click", { platform: "copy", verdict: verdict.label });
+                        sendGAEvent("event", "property_share_click", { platform: "copy", verdict });
                       }}
                       className="flex-1 flex items-center justify-center gap-1.5 bg-slate-700 hover:bg-slate-600 text-slate-200 text-xs font-bold py-2.5 rounded-xl transition-colors"
                     >
-                      {copied ? "✓ コピー済" : "🔗 URLコピー"}
+                      {copied ? "✓ コピー済" : "URLコピー"}
                     </button>
                   </>
                 );

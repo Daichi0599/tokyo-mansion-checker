@@ -57,7 +57,7 @@ export default function MansionBaibaiShisanKachiPage() {
         {/* ━━ セクション1 ━━ */}
         <section className="mb-10">
           <h2 className="text-lg font-black text-white mb-4 pb-2 border-b-2 border-blue-500/20">
-            🏆 資産価値が落ちにくいマンションの条件
+            資産価値が落ちにくいマンションの条件
           </h2>
           <div className="space-y-3 mb-4">
             {[
@@ -108,7 +108,7 @@ export default function MansionBaibaiShisanKachiPage() {
         {/* ━━ セクション2 ━━ */}
         <section className="mb-10">
           <h2 className="text-lg font-black text-white mb-4 pb-2 border-b-2 border-blue-500/20">
-            📉 築年数ごとの価格推移（都内マンションの目安）
+            築年数ごとの価格推移（都内マンションの目安）
           </h2>
           <p className="text-sm text-slate-300 mb-4">
             都内マンションの価格推移は、エリアや立地によって大きく異なりますが、一般的な傾向として以下の通りです。
@@ -148,7 +148,7 @@ export default function MansionBaibaiShisanKachiPage() {
         {/* ━━ 中古vs新築 ━━ */}
         <section className="mb-10">
           <h2 className="text-lg font-black text-white mb-4 pb-2 border-b-2 border-blue-500/20">
-            🆚 資産価値の面では、中古と新築どちらが有利？
+            資産価値の面では、中古と新築どちらが有利？
           </h2>
           <p className="text-sm text-slate-300 leading-relaxed mb-4">
             上の表の通り、価格は新築が最も高く、引き渡し直後に「新築プレミアム」が剥がれて10〜20%ほど下がります。つまり資産価値の下落だけを見れば、そのプレミアムを最初から払わない中古の方が有利です。一方で新築には住宅ローン控除の控除期間（新築13年・中古10年）が長い、瑕疵担保責任が10年間あるといった中古にはない利点もあります。
@@ -175,7 +175,7 @@ export default function MansionBaibaiShisanKachiPage() {
         {/* ━━ セクション3 ━━ */}
         <section className="mb-10">
           <h2 className="text-lg font-black text-white mb-4 pb-2 border-b-2 border-blue-500/20">
-            ⚠️ 資産価値が下がりやすいマンションの特徴
+            資産価値が下がりやすいマンションの特徴
           </h2>
           <div className="space-y-3">
             {[
@@ -185,7 +185,7 @@ export default function MansionBaibaiShisanKachiPage() {
               { point: "再開発・建て替えが難しいエリア", detail: "容積率が既に使い切られているエリアや、旧耐震基準（1981年以前）の物件は建て替えが困難で将来の価値に不確実性。" },
             ].map((item, i) => (
               <div key={i} className="bg-slate-800 rounded-xl p-4 border border-slate-700">
-                <p className="text-sm font-bold text-red-400 mb-1">❌ {item.point}</p>
+                <p className="text-sm font-bold text-red-400 mb-1">{item.point}</p>
                 <p className="text-xs text-slate-300 leading-relaxed">{item.detail}</p>
               </div>
             ))}
@@ -195,7 +195,7 @@ export default function MansionBaibaiShisanKachiPage() {
         {/* ━━ セクション4 ━━ */}
         <section className="mb-10">
           <h2 className="text-lg font-black text-white mb-4 pb-2 border-b-2 border-blue-500/20">
-            💡 リセールバリューを意識した選び方のポイント
+            リセールバリューを意識した選び方のポイント
           </h2>
           <div className="bg-blue-500/10 rounded-xl p-5 border border-blue-500/20">
             <ul className="text-sm text-slate-200 space-y-3">
@@ -219,7 +219,7 @@ export default function MansionBaibaiShisanKachiPage() {
         <div className="mt-12 border-t border-slate-700 pt-8">
           <div className="flex items-start gap-4 bg-slate-800 rounded-2xl p-5">
             <div className="w-12 h-12 rounded-full bg-blue-500/20 flex items-center justify-center text-xl flex-shrink-0">
-              🏠
+              
             </div>
             <div className="flex-1">
               <p className="font-bold text-white text-sm">たろう｜都内マンション研究中</p>
@@ -258,11 +258,9 @@ export default function MansionBaibaiShisanKachiPage() {
           <h2 className="text-sm font-bold text-slate-200 mb-3">関連記事</h2>
           <div className="space-y-2">
             <Link href="/articles/mansion-kaidoki-2025" className="flex items-center gap-3 bg-slate-800 rounded-xl p-3 border border-slate-700 hover:border-blue-500/40 transition-colors group">
-              <span className="text-xl">📅</span>
               <span className="text-sm text-slate-200 group-hover:text-blue-400">マンションの買い時はいつ？2026年の相場予測と判断基準を解説</span>
             </Link>
             <Link href="/articles/mansion-kattewa-ikenai-joken" className="flex items-center gap-3 bg-slate-800 rounded-xl p-3 border border-slate-700 hover:border-blue-500/40 transition-colors group">
-              <span className="text-xl">🚩</span>
               <span className="text-sm text-slate-200 group-hover:text-blue-400">買ってはいけないマンションの特徴10選【立地・建物・管理で後悔しない】</span>
             </Link>
           </div>

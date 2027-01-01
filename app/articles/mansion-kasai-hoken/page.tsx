@@ -118,7 +118,7 @@ export default function MansionKasaiHokenPage() {
         {/* ━━ セクション1：相場早見表（最重要・最上部） ━━ */}
         <section className="mb-10">
           <h2 className="text-lg font-black text-white mb-4 pb-2 border-b-2 border-blue-500/20">
-            💰 マンション火災保険の相場早見表【広さ×プラン別】
+            マンション火災保険の相場早見表【広さ×プラン別】
           </h2>
           <p className="text-sm text-slate-300 leading-relaxed mb-4">
             東京都内・築15年以内・鉄筋コンクリート造（M構造）のマンションを想定した、年間保険料の目安です。
@@ -153,7 +153,7 @@ export default function MansionKasaiHokenPage() {
           <p className="text-xs text-slate-400 mb-4">※年払い換算の目安。築年数・所在地・保険金額・免責金額により変動します。木造（H構造）の戸建てはこの2〜4倍が相場です。</p>
 
           <div className="bg-blue-500/10 border border-blue-500/20 rounded-xl p-4">
-            <p className="text-sm font-bold text-blue-300 mb-1">💡 マンションが戸建てより安い理由</p>
+            <p className="text-sm font-bold text-blue-300 mb-1">マンションが戸建てより安い理由</p>
             <p className="text-xs text-slate-300 leading-relaxed">
               鉄筋コンクリート造のマンションは「M構造」という最も保険料率が低い区分に分類されます。木造戸建て（H構造）と比べて火災リスクが低いため、同じ補償内容でも保険料は半分以下になることが一般的です。
             </p>
@@ -163,7 +163,7 @@ export default function MansionKasaiHokenPage() {
         {/* ━━ セクション2：保険料を決める5要素 ━━ */}
         <section className="mb-10">
           <h2 className="text-lg font-black text-white mb-4 pb-2 border-b-2 border-blue-500/20">
-            🧮 保険料を決める5つの要素
+            保険料を決める5つの要素
           </h2>
           <p className="text-sm text-slate-300 leading-relaxed mb-4">
             同じマンションでも見積もり条件によって保険料は大きく変わります。影響が大きい順に並べると次の通りです。
@@ -198,7 +198,7 @@ export default function MansionKasaiHokenPage() {
         {/* ━━ セクション3：計算例 ━━ */}
         <section className="mb-10">
           <h2 className="text-lg font-black text-white mb-4 pb-2 border-b-2 border-blue-500/20">
-            📐 具体例：70㎡・6,000万円のマンションの場合
+            具体例：70㎡・6,000万円のマンションの場合
           </h2>
           <p className="text-sm text-slate-300 leading-relaxed mb-4">
             都内・築10年・70㎡（2LDK）・6,000万円のマンションを購入したケースの試算例です。
@@ -233,7 +233,7 @@ export default function MansionKasaiHokenPage() {
         {/* ━━ セクション4：補償対象の整理 ━━ */}
         <section className="mb-10">
           <h2 className="text-lg font-black text-white mb-4 pb-2 border-b-2 border-blue-500/20">
-            🏠 何に保険をかける？専有部分・家財・共用部分の違い
+            何に保険をかける？専有部分・家財・共用部分の違い
           </h2>
           <div className="overflow-x-auto rounded-xl border border-slate-700 mb-4">
             <table className="w-full text-sm">
@@ -263,7 +263,7 @@ export default function MansionKasaiHokenPage() {
             自分で加入が必要なのは<strong className="text-white">専有部分＋家財</strong>のみ。共用部分は管理組合が一括加入しているため個人での加入は不要です。
           </p>
           <div className="bg-orange-500/10 border border-orange-500/30 rounded-xl p-4">
-            <p className="text-sm font-bold text-orange-300 mb-1">⚠️ マンションで一番多い事故は「水漏れ」</p>
+            <p className="text-sm font-bold text-orange-300 mb-1">マンションで一番多い事故は「水漏れ」</p>
             <p className="text-xs text-slate-300 leading-relaxed">
               マンションの保険請求で最も多いのは火災ではなく水濡れ事故（上階からの漏水・給排水管トラブル）です。「水濡れ補償」と、自分が加害者になった場合に備える「個人賠償責任特約」（年間1,000〜2,000円程度）はセットで付けることを強くおすすめします。
             </p>
@@ -273,7 +273,7 @@ export default function MansionKasaiHokenPage() {
         {/* ━━ セクション5：地震保険 ━━ */}
         <section className="mb-10">
           <h2 className="text-lg font-black text-white mb-4 pb-2 border-b-2 border-blue-500/20">
-            🌋 地震保険はセットすべき？東京の保険料目安
+            地震保険はセットすべき？東京の保険料目安
           </h2>
           <p className="text-sm text-slate-300 leading-relaxed mb-4">
             地震保険は火災保険とセットでのみ加入できます。<strong className="text-white">火災保険単体では、地震を原因とする火災・損壊は一切補償されません。</strong>
@@ -285,7 +285,7 @@ export default function MansionKasaiHokenPage() {
               { title: "東京の保険料目安", body: "東京都は地震保険料率が最も高い区分。マンション（イ構造）・保険金額600万円で年間約1.0〜1.2万円が目安。耐震等級割引（10〜50%）が使える物件もあります。" },
             ].map((item, i) => (
               <div key={i} className="bg-slate-800 rounded-xl p-4 border border-slate-700">
-                <p className="text-sm font-bold text-white mb-1">📌 {item.title}</p>
+                <p className="text-sm font-bold text-white mb-1">{item.title}</p>
                 <p className="text-xs text-slate-300 leading-relaxed">{item.body}</p>
               </div>
             ))}
@@ -295,7 +295,7 @@ export default function MansionKasaiHokenPage() {
         {/* ━━ FAQ ━━ */}
         <section className="mb-10">
           <h2 className="text-lg font-black text-white mb-4 pb-2 border-b-2 border-blue-500/20">
-            ❓ よくある質問
+            よくある質問
           </h2>
           <div className="space-y-3">
             {FAQ_ITEMS.map((item, i) => (
@@ -311,7 +311,7 @@ export default function MansionKasaiHokenPage() {
         <div className="mt-12 border-t border-slate-700 pt-8">
           <div className="flex items-start gap-4 bg-slate-800 rounded-2xl p-5">
             <div className="w-12 h-12 rounded-full bg-blue-500/20 flex items-center justify-center text-xl flex-shrink-0">
-              🏠
+              
             </div>
             <div className="flex-1">
               <p className="font-bold text-white text-sm">たろう｜都内マンション研究中</p>
@@ -358,15 +358,12 @@ export default function MansionKasaiHokenPage() {
           <h2 className="text-sm font-bold text-slate-200 mb-3">関連記事</h2>
           <div className="space-y-2">
             <Link href="/articles/jutaku-loan-hendokinri-koteikinri" className="flex items-center gap-3 bg-slate-800 rounded-xl p-3 border border-slate-700 hover:border-blue-500/40 transition-colors group">
-              <span className="text-xl">🛡️</span>
               <span className="text-sm text-slate-200 group-hover:text-blue-400">住宅ローン金利の完全ガイド｜変動vs固定・団信・繰上返済</span>
             </Link>
             <Link href="/articles/mansion-shohiyo" className="flex items-center gap-3 bg-slate-800 rounded-xl p-3 border border-slate-700 hover:border-blue-500/40 transition-colors group">
-              <span className="text-xl">💴</span>
               <span className="text-sm text-slate-200 group-hover:text-blue-400">マンション購入の諸費用はいくら？内訳と相場を解説</span>
             </Link>
             <Link href="/articles/mansion-kounyu-checklist" className="flex items-center gap-3 bg-slate-800 rounded-xl p-3 border border-slate-700 hover:border-blue-500/40 transition-colors group">
-              <span className="text-xl">✅</span>
               <span className="text-sm text-slate-200 group-hover:text-blue-400">マンション購入チェックリスト｜契約前に必ず確認すべき15項目</span>
             </Link>
           </div>

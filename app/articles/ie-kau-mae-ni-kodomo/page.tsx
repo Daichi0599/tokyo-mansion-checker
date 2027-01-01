@@ -107,7 +107,7 @@ export default function IeKauMaeNiKodomoPage() {
 
         <section className="mb-10">
           <h2 className="text-lg font-black text-white mb-4 pb-2 border-b-2 border-pink-500/20">
-            🗓️ 調べた順番
+            調べた順番
           </h2>
           <ol className="space-y-3">
             {ORDER.map((o, i) => (
@@ -126,7 +126,7 @@ export default function IeKauMaeNiKodomoPage() {
 
         <section className="mb-10">
           <h2 className="text-lg font-black text-white mb-4 pb-2 border-b-2 border-pink-500/20">
-            🔁 家を先にする案と、子どもを先にする案
+            家を先にする案と、子どもを先にする案
           </h2>
           <p className="text-sm text-slate-300 leading-relaxed mb-3">
             家を先にする案は、出産の前に買ってしまう形です。ただ、いまの自分の条件だとローンの審査がそもそも厳しいので、現実的ではありませんでした。かりに通っても、購入直後に出産費用が出て、そのあと収入が下がる期間が来ます。重なる時期の資金が、いちばん薄くなります。
@@ -141,7 +141,7 @@ export default function IeKauMaeNiKodomoPage() {
 
         <section className="mb-10">
           <h2 className="text-lg font-black text-white mb-4 pb-2 border-b-2 border-pink-500/20">
-            🧮 重なる年を、数字で並べたもの
+            重なる年を、数字で並べたもの
           </h2>
           <p className="text-sm text-slate-300 leading-relaxed mb-3">
             頭で考えるより、年収と家賃を入れて並べたほうが早かったので、自分用に作ったツールを使いました。出産費用の試算では、一時金や助成を引いた実質の手出しが出ます。育休中の収入減は、本人とパートナーの年収を入れて見られる形にしています。
@@ -160,14 +160,14 @@ export default function IeKauMaeNiKodomoPage() {
               href="/birth?source=ie_article"
               className="inline-block bg-slate-700 hover:bg-slate-600 text-white font-bold text-sm px-5 py-3 rounded-xl transition-colors"
             >
-              🤰 出産費用だけ試算する →
+              出産費用だけ試算する →
             </Link>
           </div>
         </section>
 
         <section className="mb-10">
           <h2 className="text-lg font-black text-white mb-4 pb-2 border-b-2 border-pink-500/20">
-            ⚠️ まだ決まっていないこと
+            まだ決まっていないこと
           </h2>
           <p className="text-sm text-slate-300 leading-relaxed mb-3">
             ローンの審査基準は銀行ごとに違うので、「転職直後は通らない」とは言い切れません。勤続年数の見方も、年収や職種との組み合わせで変わります。自分の場合も、実際に事前審査を出して確かめたわけではないので、そこは仮定のままです。

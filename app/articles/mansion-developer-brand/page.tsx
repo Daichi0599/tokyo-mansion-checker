@@ -182,7 +182,7 @@ export default function MansionDeveloperBrandPage() {
         {/* ━━ デベロッパー比較 ━━ */}
         <section className="mb-10">
           <h2 className="text-lg font-black text-white mb-4 pb-2 border-b-2 border-blue-500/20">
-            🏗️ 主要デベロッパーのブランド特徴
+            主要デベロッパーのブランド特徴
           </h2>
           <div className="space-y-4">
             {DEVELOPERS.map((d) => (
@@ -191,7 +191,7 @@ export default function MansionDeveloperBrandPage() {
                   <p className="text-sm font-bold text-white">{d.name}</p>
                   <span className={`text-xs font-bold px-2 py-0.5 rounded border shrink-0 ${d.tierColor}`}>{d.tier}</span>
                 </div>
-                <p className="text-xs text-blue-300 mb-2">🏷️ {d.brands}</p>
+                <p className="text-xs text-blue-300 mb-2">{d.brands}</p>
                 <p className="text-xs text-slate-300 leading-relaxed mb-1">{d.feature}</p>
                 <p className="text-xs text-slate-400 leading-relaxed">
                   <span className="text-emerald-400 font-bold">資産性：</span>{d.asset}
@@ -205,7 +205,7 @@ export default function MansionDeveloperBrandPage() {
         {/* ━━ ブランドより大事なこと ━━ */}
         <section className="mb-10">
           <h2 className="text-lg font-black text-white mb-4 pb-2 border-b-2 border-blue-500/20">
-            ⚖️ ブランドより「立地・管理」が先
+            ブランドより「立地・管理」が先
           </h2>
           <p className="text-sm text-slate-300 leading-relaxed mb-4">
             デベロッパーのブランドは安心材料になりますが、資産価値への影響度で言えば<strong className="text-white">「駅距離・再開発・管理状態」の方が大きい</strong>のが実際です。大手ブランドでも駅遠・管理不全なら値下がりしますし、中堅でも希少立地なら評価されます。
@@ -226,7 +226,7 @@ export default function MansionDeveloperBrandPage() {
         {/* ━━ 気になる物件メモ ━━ */}
         <section className="mb-10">
           <h2 className="text-lg font-black text-white mb-4 pb-2 border-b-2 border-blue-500/20">
-            📝 気になる物件メモ（随時更新）
+            気になる物件メモ（随時更新）
           </h2>
           <p className="text-sm text-slate-300 leading-relaxed mb-4">
             個人的に気になっている・話題になっている物件を、自分の視点でメモしています。物件情報の転載はせず、感想と公式情報へのリンクのみ。順次追加していきます。
@@ -238,7 +238,7 @@ export default function MansionDeveloperBrandPage() {
                   <span className="text-xs font-bold text-purple-300 bg-purple-500/15 px-2 py-0.5 rounded border border-purple-500/25 shrink-0">{w.developer}</span>
                   <span className="text-sm font-bold text-white">{w.name}</span>
                 </div>
-                <p className="text-xs text-slate-400 mb-2">📍 {w.area}</p>
+                <p className="text-xs text-slate-400 mb-2">{w.area}</p>
                 <p className="text-xs text-slate-300 leading-relaxed">{w.comment}</p>
                 {w.url && (
                   <a href={w.url} target="_blank" rel="noopener noreferrer" className="inline-block mt-2 text-xs font-bold text-blue-400 hover:text-blue-300">公式情報を見る →</a>
@@ -253,15 +253,15 @@ export default function MansionDeveloperBrandPage() {
 
         {/* ━━ 診断ツールCTA ━━ */}
         <div className="bg-gradient-to-r from-blue-600/20 to-indigo-600/20 border border-blue-500/30 rounded-2xl p-5 mb-10">
-          <p className="text-xs font-bold text-blue-300 mb-1">🏠 気になる物件、まず「自分に買えるか」を確認</p>
+          <p className="text-xs font-bold text-blue-300 mb-1">気になる物件、まず「自分に買えるか」を確認</p>
           <p className="text-sm font-black text-white mb-2">無料診断で安全購入価格 → 物件の坪単価もチェック</p>
           <p className="text-xs text-slate-400 mb-3">ブランドや見た目で惹かれた物件こそ、冷静に「無理なく買える価格か」「坪単価は相場か」を数字で確認しましょう。</p>
           <div className="flex flex-col sm:flex-row gap-2">
             <Link href="/mansion" className="flex-1 inline-flex items-center justify-center bg-blue-600 hover:bg-blue-500 text-white font-extrabold text-sm px-4 py-3 rounded-xl transition-colors">
-              🏠 安全購入価格を診断する →
+              安全購入価格を診断する →
             </Link>
             <Link href="/check" className="flex-1 inline-flex items-center justify-center bg-slate-700 hover:bg-slate-600 text-slate-200 font-bold text-sm px-4 py-3 rounded-xl border border-slate-600 transition-colors">
-              🔍 物件の坪単価を診断する
+              物件の坪単価を診断する
             </Link>
           </div>
         </div>
@@ -269,7 +269,7 @@ export default function MansionDeveloperBrandPage() {
         {/* ━━ FAQ ━━ */}
         <section className="mb-10">
           <h2 className="text-lg font-black text-white mb-4 pb-2 border-b-2 border-blue-500/20">
-            ❓ よくある質問
+            よくある質問
           </h2>
           <div className="space-y-3">
             {FAQ_ITEMS.map((item, i) => (
@@ -284,7 +284,7 @@ export default function MansionDeveloperBrandPage() {
         {/* 著者情報 */}
         <div className="mt-12 border-t border-slate-700 pt-8">
           <div className="flex items-start gap-4 bg-slate-800 rounded-2xl p-5">
-            <div className="w-12 h-12 rounded-full bg-blue-500/20 flex items-center justify-center text-xl flex-shrink-0">🏠</div>
+            <div className="w-12 h-12 rounded-full bg-blue-500/20 flex items-center justify-center text-xl flex-shrink-0"></div>
             <div className="flex-1">
               <p className="font-bold text-white text-sm">たろう｜都内マンション研究中</p>
               <p className="text-xs text-slate-400 mt-0.5">大企業勤務・アラサー・東京都在住</p>
@@ -309,15 +309,12 @@ export default function MansionDeveloperBrandPage() {
           <h2 className="text-sm font-bold text-slate-200 mb-3">関連記事</h2>
           <div className="space-y-2">
             <Link href="/articles/tokyo-23ku-shisan-kachi-ranking" className="flex items-center gap-3 bg-slate-800 rounded-xl p-3 border border-slate-700 hover:border-blue-500/40 transition-colors group">
-              <span className="text-xl">🗺️</span>
               <span className="text-sm text-slate-200 group-hover:text-blue-400">東京23区 マンション資産価値ランキング2026</span>
             </Link>
             <Link href="/articles/mansion-baibai-shisan-kachi" className="flex items-center gap-3 bg-slate-800 rounded-xl p-3 border border-slate-700 hover:border-blue-500/40 transition-colors group">
-              <span className="text-xl">📈</span>
               <span className="text-sm text-slate-200 group-hover:text-blue-400">資産価値が落ちにくいマンションの条件とは？</span>
             </Link>
             <Link href="/articles/mansion-kounyu-checklist" className="flex items-center gap-3 bg-slate-800 rounded-xl p-3 border border-slate-700 hover:border-blue-500/40 transition-colors group">
-              <span className="text-xl">✅</span>
               <span className="text-sm text-slate-200 group-hover:text-blue-400">マンション購入チェックリスト｜契約前に必ず確認すべき15項目</span>
             </Link>
           </div>

@@ -12,9 +12,9 @@ interface Props {
 }
 
 const TABS = [
-  { id: "rate",  label: "金利比較", icon: "📊" },
-  { id: "area",  label: "エリア",   icon: "🗺️" },
-  { id: "price", label: "価格表",   icon: "💰" },
+  { id: "rate",  label: "金利比較", icon: "" },
+  { id: "area",  label: "エリア",   icon: "" },
+  { id: "price", label: "価格表",   icon: "" },
 ] as const;
 
 type TabId = (typeof TABS)[number]["id"];

@@ -322,7 +322,7 @@ export default function TokyoChushajoPage() {
             href="/car"
             className="inline-block bg-blue-600 hover:bg-blue-500 text-white font-bold px-5 py-3 rounded-xl transition-colors"
           >
-            🚗 車コスト診断をひらく
+            車コスト診断をひらく
           </Link>
         </section>
 

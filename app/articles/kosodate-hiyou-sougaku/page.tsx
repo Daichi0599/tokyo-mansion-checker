@@ -112,19 +112,19 @@ export default function KosodateHiyouSougakuPage() {
         {/* ━━ 総額の内訳 ━━ */}
         <section className="mb-10">
           <h2 className="text-lg font-black text-white mb-4 pb-2 border-b-2 border-amber-500/20">
-            💰 総額の構造：教育費＋養育費
+            総額の構造：教育費＋養育費
           </h2>
           <p className="text-sm text-slate-300 leading-relaxed mb-4">
             子育て費用は大きく2つに分かれます。
           </p>
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-4">
             <div className="bg-slate-800 rounded-xl border border-slate-700 p-4">
-              <p className="text-sm font-bold text-amber-300 mb-1">📚 教育費</p>
+              <p className="text-sm font-bold text-amber-300 mb-1">教育費</p>
               <p className="text-xs text-slate-300 leading-relaxed mb-2">学校の学費・給食費・塾・習い事など。<strong className="text-white">進路によって差が激しい</strong>のがこちら。</p>
               <p className="text-xs text-slate-400">オール公立：約800〜1,000万円<br />私立中心：約2,000〜2,500万円超</p>
             </div>
             <div className="bg-slate-800 rounded-xl border border-slate-700 p-4">
-              <p className="text-sm font-bold text-emerald-300 mb-1">🍚 養育費</p>
+              <p className="text-sm font-bold text-emerald-300 mb-1">養育費</p>
               <p className="text-xs text-slate-300 leading-relaxed mb-2">食費・衣類・医療・レジャーなど生活にかかるお金。<strong className="text-white">進路に関係なくほぼ一定</strong>。</p>
               <p className="text-xs text-slate-400">22年間で約1,300〜1,600万円が目安</p>
             </div>
@@ -135,7 +135,7 @@ export default function KosodateHiyouSougakuPage() {
         {/* ━━ 早見表 ━━ */}
         <section className="mb-10">
           <h2 className="text-lg font-black text-white mb-4 pb-2 border-b-2 border-amber-500/20">
-            📊 教育費の早見表【公立 vs 私立】
+            教育費の早見表【公立 vs 私立】
           </h2>
           <div className="overflow-x-auto rounded-xl border border-slate-700 mb-3">
             <table className="w-full text-sm">
@@ -166,7 +166,7 @@ export default function KosodateHiyouSougakuPage() {
           <p className="text-xs text-slate-400 mb-4">※幼保無償化（2019年〜）により認可保育園・幼稚園の保育料は3〜5歳で大きく軽減されています。表は給食費・課外活動等を含む目安。塾・習い事は別途（月1〜5万円が目安）。</p>
 
           <div className="bg-amber-500/10 border border-amber-500/20 rounded-xl p-4">
-            <p className="text-sm font-bold text-amber-300 mb-1">💡 分かれ道は「中学から私立にするか」</p>
+            <p className="text-sm font-bold text-amber-300 mb-1">分かれ道は「中学から私立にするか」</p>
             <p className="text-xs text-slate-300 leading-relaxed">
               オール公立と「中学から私立」の差は、中高6年＋私立大で<strong className="text-white">約1,000万円</strong>。東京では中学受験率が高く、この選択が家計計画の最大の分岐点になります。マンション購入の予算を決める前に、教育方針の方向性だけでも夫婦で揃えておくと後悔が減ります。
             </p>
@@ -175,18 +175,18 @@ export default function KosodateHiyouSougakuPage() {
 
         {/* ━━ ツールCTA ━━ */}
         <div className="bg-gradient-to-r from-amber-600/20 to-orange-600/20 border border-amber-500/30 rounded-2xl p-5 mb-10">
-          <p className="text-xs font-bold text-amber-300 mb-1">👶 わが家の場合はいくら？を60秒で試算</p>
+          <p className="text-xs font-bold text-amber-300 mb-1">わが家の場合はいくら？を60秒で試算</p>
           <p className="text-sm font-black text-white mb-2">進路別・子どもの人数別に総額をシミュレーション</p>
           <p className="text-xs text-slate-400 mb-3">保育園・小中高・大学・習い事の選択肢を選ぶだけで、0歳〜大学卒業までの総費用と月々の積立目安を自動計算。児童手当などの支援制度の概算も差し引けます。</p>
           <Link href="/child" className="inline-flex items-center justify-center bg-amber-600 hover:bg-amber-500 text-white font-extrabold text-sm px-6 py-3 rounded-xl transition-colors">
-            👶 子育て費用シミュレーターを使う →
+            子育て費用シミュレーターを使う →
           </Link>
         </div>
 
         {/* ━━ フェーズ別の山 ━━ */}
         <section className="mb-10">
           <h2 className="text-lg font-black text-white mb-4 pb-2 border-b-2 border-amber-500/20">
-            ⛰️ 家計負担の「山」はいつ来るか
+            家計負担の「山」はいつ来るか
           </h2>
           <div className="space-y-3">
             {[
@@ -209,7 +209,7 @@ export default function KosodateHiyouSougakuPage() {
 
           <p className="text-xs text-slate-300 leading-relaxed mb-3">無痛分娩か正常分娩か、育休をどれだけ取るかで収支は大きく変わります。出産一時金・育児休業給付金まで差し引いた実際の負担額は専用ツールで試算できます。</p>
 
-          <Link href="/birth" className="inline-block bg-pink-600 hover:bg-pink-500 text-white font-bold text-xs px-4 py-2.5 rounded-lg transition-colors">🤰 出産費用シミュレーターを使う →</Link>
+          <Link href="/birth" className="inline-block bg-pink-600 hover:bg-pink-500 text-white font-bold text-xs px-4 py-2.5 rounded-lg transition-colors">出産費用シミュレーターを使う →</Link>
 
         </div>
 
@@ -222,7 +222,7 @@ export default function KosodateHiyouSougakuPage() {
         {/* ━━ 住宅ローンとの両立 ━━ */}
         <section className="mb-10">
           <h2 className="text-lg font-black text-white mb-4 pb-2 border-b-2 border-amber-500/20">
-            🏠 マンション購入と子育て費用の両立
+            マンション購入と子育て費用の両立
           </h2>
           <p className="text-sm text-slate-300 leading-relaxed mb-4">
             30代の家計で最大の判断は「住宅ローンと教育費の山を同時に乗り切れるか」です。順番を間違えると、教育費のピーク時にローンが重くのしかかります。
@@ -240,7 +240,7 @@ export default function KosodateHiyouSougakuPage() {
         {/* ━━ FAQ ━━ */}
         <section className="mb-10">
           <h2 className="text-lg font-black text-white mb-4 pb-2 border-b-2 border-amber-500/20">
-            ❓ よくある質問
+            よくある質問
           </h2>
           <div className="space-y-3">
             {FAQ_ITEMS.map((item, i) => (
@@ -255,7 +255,7 @@ export default function KosodateHiyouSougakuPage() {
         {/* 著者情報 */}
         <div className="mt-12 border-t border-slate-700 pt-8">
           <div className="flex items-start gap-4 bg-slate-800 rounded-2xl p-5">
-            <div className="w-12 h-12 rounded-full bg-blue-500/20 flex items-center justify-center text-xl flex-shrink-0">🏠</div>
+            <div className="w-12 h-12 rounded-full bg-blue-500/20 flex items-center justify-center text-xl flex-shrink-0"></div>
             <div className="flex-1">
               <p className="font-bold text-white text-sm">たろう｜都内マンション研究中</p>
               <p className="text-xs text-slate-400 mt-0.5">大企業勤務・アラサー・東京都在住</p>
@@ -280,15 +280,12 @@ export default function KosodateHiyouSougakuPage() {
           <h2 className="text-sm font-bold text-slate-200 mb-3">関連記事</h2>
           <div className="space-y-2">
             <Link href="/articles/tomobataraki-jutaku-loan" className="flex items-center gap-3 bg-slate-800 rounded-xl p-3 border border-slate-700 hover:border-blue-500/40 transition-colors group">
-              <span className="text-xl">👫</span>
               <span className="text-sm text-slate-200 group-hover:text-blue-400">共働き夫婦の住宅ローン｜世帯年収別の購入可能額</span>
             </Link>
             <Link href="/articles/nenshu-mansion-price" className="flex items-center gap-3 bg-slate-800 rounded-xl p-3 border border-slate-700 hover:border-blue-500/40 transition-colors group">
-              <span className="text-xl">📊</span>
               <span className="text-sm text-slate-200 group-hover:text-blue-400">年収別マンション購入可能額の目安【早見表・返済比率・頭金】</span>
             </Link>
             <Link href="/articles/chintai-vs-kounyu" className="flex items-center gap-3 bg-slate-800 rounded-xl p-3 border border-slate-700 hover:border-blue-500/40 transition-colors group">
-              <span className="text-xl">🏠</span>
               <span className="text-sm text-slate-200 group-hover:text-blue-400">賃貸 vs 購入、結局どっちが得？30代向けに徹底比較</span>
             </Link>
           </div>

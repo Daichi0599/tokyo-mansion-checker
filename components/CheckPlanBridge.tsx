@@ -16,7 +16,7 @@ export function CheckPlanBanner() {
 
   return (
     <div className="flex items-center justify-between gap-3 bg-indigo-500/10 border border-indigo-500/30 rounded-xl px-4 py-2.5">
-      <p className="text-xs text-indigo-300">📋 『わが家のプラン』から来ました</p>
+      <p className="text-xs text-indigo-300">『わが家のプラン』から来ました</p>
       <Link href="/plan/result" className="text-xs font-bold text-indigo-300 hover:text-indigo-200 shrink-0 whitespace-nowrap">
         プランに戻る →
       </Link>

@@ -67,7 +67,7 @@ export default function ChintaiVsKounyuPage() {
         {/* ━━ セクション1 ━━ */}
         <section className="mb-10">
           <h2 className="text-lg font-black text-white mb-4 pb-2 border-b-2 border-blue-500/20">
-            💴 30年間の総費用シミュレーション
+            30年間の総費用シミュレーション
           </h2>
           <p className="text-sm text-slate-300 leading-relaxed mb-4">
             まず数字で比較します。都内・70㎡・2LDKを想定したケースです。
@@ -75,7 +75,7 @@ export default function ChintaiVsKounyuPage() {
 
           {/* 賃貸ケース */}
           <div className="bg-slate-800 rounded-xl border border-slate-700 p-4 mb-4">
-            <p className="text-xs font-bold text-blue-300 mb-2">🏠 賃貸ケース（月20万円・30年間）</p>
+            <p className="text-xs font-bold text-blue-300 mb-2">賃貸ケース（月20万円・30年間）</p>
             <div className="space-y-1 text-sm text-slate-300">
               <div className="flex justify-between">
                 <span>月額家賃</span><span className="font-semibold text-white">20万円/月</span>
@@ -95,7 +95,7 @@ export default function ChintaiVsKounyuPage() {
 
           {/* 購入ケース */}
           <div className="bg-slate-800 rounded-xl border border-slate-700 p-4 mb-4">
-            <p className="text-xs font-bold text-emerald-300 mb-2">🏢 購入ケース（6,000万円・頭金1,000万円・金利0.7%・35年返済）</p>
+            <p className="text-xs font-bold text-emerald-300 mb-2">購入ケース（6,000万円・頭金1,000万円・金利0.7%・35年返済）</p>
             <div className="space-y-1 text-sm text-slate-300">
               <div className="flex justify-between">
                 <span>頭金</span><span className="font-semibold text-white">1,000万円</span>
@@ -123,7 +123,7 @@ export default function ChintaiVsKounyuPage() {
           </div>
 
           <div className="bg-blue-500/10 rounded-xl border border-blue-500/20 p-4 text-sm text-slate-300">
-            <p className="font-bold text-blue-300 mb-2">💡 ポイント：純粋なコストはほぼ同じ</p>
+            <p className="font-bold text-blue-300 mb-2">ポイント：純粋なコストはほぼ同じ</p>
             <p className="leading-relaxed">
               この条件では30年間の総コストは賃貸・購入ともに<strong className="text-white">約7,300〜7,500万円</strong>とほぼ同等です。ただし購入の場合、30年後に<strong className="text-white">不動産という資産が残ります</strong>（売却価格によって大きく異なる）。
             </p>
@@ -133,12 +133,12 @@ export default function ChintaiVsKounyuPage() {
         {/* ━━ セクション2 ━━ */}
         <section className="mb-10">
           <h2 className="text-lg font-black text-white mb-4 pb-2 border-b-2 border-blue-500/20">
-            ⚖️ 賃貸 vs 購入：メリット・デメリット比較
+            賃貸 vs 購入：メリット・デメリット比較
           </h2>
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             {/* 賃貸 */}
             <div className="bg-slate-800 rounded-xl border border-slate-700 p-4">
-              <p className="text-sm font-bold text-blue-300 mb-3">🏠 賃貸</p>
+              <p className="text-sm font-bold text-blue-300 mb-3">賃貸</p>
               <div className="space-y-2">
                 <p className="text-xs font-bold text-emerald-400 mb-1">メリット</p>
                 {[
@@ -166,7 +166,7 @@ export default function ChintaiVsKounyuPage() {
             </div>
             {/* 購入 */}
             <div className="bg-slate-800 rounded-xl border border-slate-700 p-4">
-              <p className="text-sm font-bold text-emerald-300 mb-3">🏢 購入</p>
+              <p className="text-sm font-bold text-emerald-300 mb-3">購入</p>
               <div className="space-y-2">
                 <p className="text-xs font-bold text-emerald-400 mb-1">メリット</p>
                 {[
@@ -197,7 +197,7 @@ export default function ChintaiVsKounyuPage() {
 
         {/* ━━ アフィリエイト CTA ━━ */}
         <div className="bg-slate-900 border border-blue-500/25 rounded-2xl p-5 mb-10">
-          <p className="text-xs font-bold text-blue-400 mb-1">💡 購入を検討するなら、まず予算を数字で確認</p>
+          <p className="text-xs font-bold text-blue-400 mb-1">購入を検討するなら、まず予算を数字で確認</p>
           <p className="text-sm font-black text-white mb-2">「無理なく買える額」を3分で無料診断</p>
           <p className="text-xs text-slate-400 mb-3">年収・頭金・金利・管理費を入れるだけで安全購入価格を自動計算。購入派も賃貸派も、一度数字を出してみることをおすすめします。</p>
           <Link
@@ -211,7 +211,7 @@ export default function ChintaiVsKounyuPage() {
         {/* ━━ セクション3 ━━ */}
         <section className="mb-10">
           <h2 className="text-lg font-black text-white mb-4 pb-2 border-b-2 border-blue-500/20">
-            👤 ライフステージ別：あなたはどっち？
+            ライフステージ別：あなたはどっち？
           </h2>
           <div className="space-y-3">
             {[
@@ -258,7 +258,7 @@ export default function ChintaiVsKounyuPage() {
         {/* ━━ セクション4 ━━ */}
         <section className="mb-10">
           <h2 className="text-lg font-black text-white mb-4 pb-2 border-b-2 border-blue-500/20">
-            🏙️ 都内特有の事情：購入が難しい理由と突破口
+            都内特有の事情：購入が難しい理由と突破口
           </h2>
           <p className="text-sm text-slate-300 leading-relaxed mb-4">
             東京23区の新築マンション平均価格は2024年に<strong className="text-white">1億円超</strong>。年収1,000万円でも「安全購入価格」を大幅に超えます。これが都内で「賃貸のほうが合理的」と感じる人が多い理由です。
@@ -280,7 +280,7 @@ export default function ChintaiVsKounyuPage() {
         {/* ━━ セクション5 まとめ ━━ */}
         <section className="mb-10">
           <h2 className="text-lg font-black text-white mb-4 pb-2 border-b-2 border-blue-500/20">
-            📌 結論：「どっちが得か」より「今の自分に合うか」
+            結論：「どっちが得か」より「今の自分に合うか」
           </h2>
           <div className="bg-blue-500/10 rounded-xl border border-blue-500/30 p-5 space-y-3 text-sm text-slate-300 leading-relaxed">
             <p>
@@ -310,7 +310,7 @@ export default function ChintaiVsKounyuPage() {
         {/* 著者情報 */}
         <div className="mt-12 border-t border-slate-700 pt-8">
           <div className="flex items-start gap-4 bg-slate-800 rounded-2xl p-5">
-            <div className="w-12 h-12 rounded-full bg-blue-500/20 flex items-center justify-center text-xl flex-shrink-0">🏠</div>
+            <div className="w-12 h-12 rounded-full bg-blue-500/20 flex items-center justify-center text-xl flex-shrink-0"></div>
             <div className="flex-1">
               <p className="font-bold text-white text-sm">たろう｜都内マンション研究中</p>
               <p className="text-xs text-slate-400 mt-0.5">大企業勤務・アラサー・東京都在住</p>
@@ -335,15 +335,12 @@ export default function ChintaiVsKounyuPage() {
           <h2 className="text-sm font-bold text-slate-200 mb-3">関連記事</h2>
           <div className="space-y-2">
             <Link href="/articles/nenshu-mansion-price" className="flex items-center gap-3 bg-slate-800 rounded-xl p-3 border border-slate-700 hover:border-blue-500/40 transition-colors group">
-              <span className="text-xl">💰</span>
               <span className="text-sm text-slate-200 group-hover:text-blue-400">年収別マンション購入可能額の目安【早見表付き】</span>
             </Link>
             <Link href="/articles/mansion-kounyu-checklist" className="flex items-center gap-3 bg-slate-800 rounded-xl p-3 border border-slate-700 hover:border-blue-500/40 transition-colors group">
-              <span className="text-xl">✅</span>
               <span className="text-sm text-slate-200 group-hover:text-blue-400">マンション購入チェックリスト｜契約前に必ず確認すべき15項目</span>
             </Link>
             <Link href="/articles/mansion-kattewa-ikenai-joken" className="flex items-center gap-3 bg-slate-800 rounded-xl p-3 border border-slate-700 hover:border-blue-500/40 transition-colors group">
-              <span className="text-xl">🚨</span>
               <span className="text-sm text-slate-200 group-hover:text-blue-400">マンション「買ってはいけない」物件の条件とは？</span>
             </Link>
           </div>

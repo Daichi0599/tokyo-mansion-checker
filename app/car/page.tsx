@@ -1,5 +1,6 @@
 "use client";
 
+import { CarAnatomy, CarRoads } from "@/components/figures/CarFigures";
 import { CAR_FAQ } from "@/lib/toolFaq";
 
 import { useState, useEffect, useRef, Suspense } from "react";
@@ -86,45 +87,6 @@ function SelectField({
           <option key={opt.value} value={opt.value}>{opt.label}</option>
         ))}
       </select>
-    </div>
-  );
-}
-
-function CostCard({ result }: { result: CostResult }) {
-  return (
-    <div
-      className={`relative rounded-2xl border-2 p-5 space-y-3 transition-all ${result.colorClass} ${
-        result.isRecommended ? "ring-2 ring-offset-2 ring-offset-slate-900 ring-blue-500 shadow-lg shadow-blue-500/20" : ""
-      }`}
-    >
-      {result.isRecommended && (
-        <div className="absolute -top-3.5 left-1/2 -translate-x-1/2">
-          <span className="bg-blue-600 text-white text-xs font-extrabold px-3 py-1 rounded-full shadow">
-            おすすめ
-          </span>
-        </div>
-      )}
-
-      <div className="flex items-center gap-2">
-        <span className="text-2xl">{result.icon}</span>
-        <span className="text-base font-extrabold text-white">{result.label}</span>
-      </div>
-
-      <div>
-        <p className="text-xs text-slate-400 mb-0.5">10年間総コスト</p>
-        <p className="text-3xl font-extrabold text-white">
-          {result.totalMan.toLocaleString()}
-          <span className="text-base font-bold text-slate-400 ml-1">万円</span>
-        </p>
-      </div>
-
-      <div className="bg-slate-700/50 rounded-xl px-3 py-2 inline-block">
-        <p className="text-xs text-slate-400">月あたり換算</p>
-        <p className="text-lg font-bold text-slate-200">
-          約 {result.monthlyMan.toLocaleString()}
-          <span className="text-sm font-semibold text-slate-400 ml-1">万円/月</span>
-        </p>
-      </div>
     </div>
   );
 }
@@ -217,7 +179,7 @@ function CarPageInner() {
       <div className="bg-slate-800 border-b border-slate-700">
         <div className="max-w-2xl mx-auto px-4 py-3 flex items-center gap-2 text-xs text-slate-400">
           <Link href="/" className="hover:text-slate-300 transition-colors">ホーム</Link>
-          <span>›</span>
+          <span>/</span>
           <span>車コスト診断</span>
         </div>
       </div>
@@ -225,7 +187,7 @@ function CarPageInner() {
       {fromPlan && profile && (
         <div className="max-w-2xl mx-auto px-4 pt-4">
           <div className="flex items-center justify-between gap-3 bg-indigo-500/10 border border-indigo-500/30 rounded-xl px-4 py-2.5">
-            <p className="text-xs text-indigo-300">📋 『わが家のプラン』の内容を表示しています</p>
+            <p className="text-xs text-indigo-300">『わが家のプラン』の内容を表示しています</p>
             <Link href="/plan/result" className="text-xs font-bold text-indigo-300 hover:text-indigo-200 shrink-0 whitespace-nowrap">
               プランに戻る →
             </Link>
@@ -255,17 +217,7 @@ function CarPageInner() {
             </p>
           </div>
 
-          <div className="flex flex-wrap gap-2 justify-center">
-            {[
-              { icon: "✓", label: "完全無料" },
-              { icon: "✓", label: "約3分" },
-              { icon: "✓", label: "端末内にのみ保存" },
-            ].map((b) => (
-              <span key={b.label} className="inline-flex items-center gap-1 text-xs font-semibold text-emerald-400 bg-emerald-500/10 border border-emerald-500/20 px-2.5 py-1 rounded-full">
-                <span>{b.icon}</span>{b.label}
-              </span>
-            ))}
-          </div>
+          <p className="text-xs text-slate-400">無料で、登録はいりません。入れた数字はこの端末の中だけに残ります。</p>
         </header>
 
         {/* ─── この診断でわかること ─── */}
@@ -275,10 +227,10 @@ function CarPageInner() {
             <p className="text-xs text-slate-400 mt-1">都内の車にまつわる「本当のコスト」を可視化します</p>
           </div>
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-            <BenefitCard icon="💰" title="10年間の総コスト比較" desc="カーシェア・中古車・新車の10年間コストを同条件で比較。月々の差だけでなく総額でどれだけ違うかがわかります。" />
-            <BenefitCard icon="🅿️" title="駐車場代の影響を試算" desc="都内の月額駐車場代（0〜5万円）がコストにどれほど影響するかを可視化。地域差を踏まえた判断ができます。" />
-            <BenefitCard icon="📊" title="利用頻度別の最適解" desc="月に何日・何時間使うかで、カーシェアが得か所有が得かが変わります。あなたの使い方に合った答えが出ます。" />
-            <BenefitCard icon="🏠" title="住宅費との合算確認" desc="マンション診断と連携し、住宅ローン＋車コストの合計負担を文脈表示。家計全体の視点で判断できます。" />
+            <BenefitCard icon="" title="10年間の総コスト比較" desc="カーシェア・中古車・新車の10年間コストを同条件で比較。月々の差だけでなく総額でどれだけ違うかがわかります。" />
+            <BenefitCard icon="" title="駐車場代の影響を試算" desc="都内の月額駐車場代（0〜5万円）がコストにどれほど影響するかを可視化。地域差を踏まえた判断ができます。" />
+            <BenefitCard icon="" title="利用頻度別の最適解" desc="月に何日・何時間使うかで、カーシェアが得か所有が得かが変わります。あなたの使い方に合った答えが出ます。" />
+            <BenefitCard icon="" title="住宅費との合算確認" desc="マンション診断と連携し、住宅ローン＋車コストの合計負担を文脈表示。家計全体の視点で判断できます。" />
           </div>
         </section>
 
@@ -376,16 +328,15 @@ function CarPageInner() {
 
             <section className="space-y-4">
               <div className="text-center">
-                <p className="text-xs font-bold text-blue-400 uppercase tracking-wide mb-1">RESULT</p>
+                <p className="text-xs font-bold text-blue-400 uppercase tracking-wide mb-1">計算結果</p>
                 <h2 className="text-lg font-extrabold text-white">10年間コスト比較</h2>
                 <p className="text-xs text-slate-400 mt-1">
                   利用{inputs.usageDaysPerMonth}日/月・{inputs.hoursPerUse}時間/回・駐車場{inputs.parkingFeeMan}万円/月
                 </p>
               </div>
-              <div className="grid grid-cols-1 gap-4">
-                {results.map((r) => (
-                  <CostCard key={r.label} result={r} />
-                ))}
+              <CarRoads results={results} />
+              <div className="pt-4">
+                <CarAnatomy parkingFeeMan={inputs.parkingFeeMan} />
               </div>
             </section>
 
@@ -396,7 +347,7 @@ function CarPageInner() {
               const carIncomeRatio = (carAnnualMan / mansionIncome) * 100;
               return (
                 <div className="rounded-xl bg-indigo-500/10 border border-indigo-500/30 px-4 py-3 space-y-1">
-                  <p className="text-xs font-bold text-indigo-400">📊 マンション診断との連携</p>
+                  <p className="text-xs font-bold text-indigo-400">マンション診断との連携</p>
                   <p className="text-xs text-slate-300 leading-relaxed">
                     マンション診断の年収 <strong>{mansionIncome.toLocaleString()}万円</strong> をベースにすると、最安の {recommended.label}（月 <strong>{recommended.monthlyMan}万円</strong>）は年収比 <strong className={carIncomeRatio > 10 ? "text-orange-400" : "text-indigo-300"}>{carIncomeRatio.toFixed(1)}%</strong>{carIncomeRatio > 10 ? "（住居費と合わせると家計が圧迫されやすい水準です）" : "（家計への負担は比較的小さい水準です）"}
                   </p>
@@ -528,7 +479,6 @@ function CarPageInner() {
         <section className="bg-slate-800 rounded-2xl border border-slate-700 p-5 space-y-3">
           <h3 className="text-xs font-bold text-slate-500 uppercase tracking-widest">30Labの他の診断ツール</h3>
           <Link href="/" className="flex items-center gap-3 p-3 rounded-xl border border-slate-700 hover:border-slate-500 transition-colors group">
-            <span className="text-2xl">🏠</span>
             <div>
               <p className="text-sm font-bold text-slate-200 group-hover:text-white transition-colors">都内マンション購入診断</p>
               <p className="text-xs text-slate-400">無理なく買える価格を3分でチェック</p>
@@ -536,7 +486,6 @@ function CarPageInner() {
             <span className="ml-auto text-slate-600 group-hover:text-slate-400 transition-colors">→</span>
           </Link>
           <Link href="/child" className="flex items-center gap-3 p-3 rounded-xl border border-slate-700 hover:border-slate-500 transition-colors group">
-            <span className="text-2xl">👶</span>
             <div>
               <p className="text-sm font-bold text-slate-200 group-hover:text-white transition-colors">子育て総費用シミュレーター</p>
               <p className="text-xs text-slate-400">0歳〜大学卒業まで費用を一括試算</p>

@@ -123,8 +123,8 @@ export default function TomobatarakiKakeiBuntanPage() {
               <div key={i} className="bg-slate-800 rounded-xl p-4 border border-slate-700">
                 <p className="text-sm font-black text-white mb-1">{item.title}</p>
                 <p className="text-xs text-slate-300 mb-2">{item.desc}</p>
-                <p className="text-xs text-emerald-400 mb-1">✅ メリット：{item.merit}</p>
-                <p className="text-xs text-red-400">❌ デメリット：{item.demerit}</p>
+                <p className="text-xs text-emerald-400 mb-1">メリット：{item.merit}</p>
+                <p className="text-xs text-red-400">デメリット：{item.demerit}</p>
               </div>
             ))}
           </div>
@@ -133,7 +133,7 @@ export default function TomobatarakiKakeiBuntanPage() {
         {/* ━━ セクション3 ━━ */}
         <section className="mb-10">
           <h2 className="text-lg font-black text-white mb-4 pb-2 border-b-2 border-blue-500/20">
-            🤝 揉めないための3つのルール
+            揉めないための3つのルール
           </h2>
           <div className="space-y-3 mb-4">
             {[
@@ -182,7 +182,7 @@ export default function TomobatarakiKakeiBuntanPage() {
         {/* 著者情報 */}
         <div className="mt-12 border-t border-slate-700 pt-8">
           <div className="flex items-start gap-4 bg-slate-800 rounded-2xl p-5">
-            <div className="w-12 h-12 rounded-full bg-blue-500/20 flex items-center justify-center text-xl flex-shrink-0">🏠</div>
+            <div className="w-12 h-12 rounded-full bg-blue-500/20 flex items-center justify-center text-xl flex-shrink-0"></div>
             <div className="flex-1">
               <p className="font-bold text-white text-sm">たろう｜都内マンション研究中</p>
               <p className="text-xs text-slate-400 mt-0.5">大企業勤務・アラサー・東京都在住</p>
@@ -207,15 +207,12 @@ export default function TomobatarakiKakeiBuntanPage() {
           <h2 className="text-sm font-bold text-slate-200 mb-3">関連記事</h2>
           <div className="space-y-2">
             <Link href="/articles/tomobataraki-jutaku-loan" className="flex items-center gap-3 bg-slate-800 rounded-xl p-3 border border-slate-700 hover:border-blue-500/40 transition-colors group">
-              <span className="text-xl">💑</span>
               <span className="text-sm text-slate-200 group-hover:text-blue-400">共働き夫婦の住宅ローン｜世帯年収別の購入可能額</span>
             </Link>
             <Link href="/articles/kekkon-chochiku-30dai" className="flex items-center gap-3 bg-slate-800 rounded-xl p-3 border border-slate-700 hover:border-blue-500/40 transition-colors group">
-              <span className="text-xl">💒</span>
               <span className="text-sm text-slate-200 group-hover:text-blue-400">結婚費用と貯金、30代夫婦のリアルな平均額</span>
             </Link>
             <Link href="/articles/nenshu-mansion-price" className="flex items-center gap-3 bg-slate-800 rounded-xl p-3 border border-slate-700 hover:border-blue-500/40 transition-colors group">
-              <span className="text-xl">💰</span>
               <span className="text-sm text-slate-200 group-hover:text-blue-400">年収別マンション購入可能額の目安【早見表付き】</span>
             </Link>
           </div>

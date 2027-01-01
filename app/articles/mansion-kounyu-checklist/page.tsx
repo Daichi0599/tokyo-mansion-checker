@@ -29,7 +29,7 @@ export const metadata: Metadata = {
 
 const CHECKLIST = [
   {
-    category: "📍 立地・周辺環境",
+    category: "立地・周辺環境",
     color: { border: "border-blue-500/40", bg: "bg-blue-500/10", text: "text-blue-300", badge: "bg-blue-500/20" },
     items: [
       {
@@ -53,7 +53,7 @@ const CHECKLIST = [
     ],
   },
   {
-    category: "🏢 物件・建物",
+    category: "物件・建物",
     color: { border: "border-indigo-500/40", bg: "bg-indigo-500/10", text: "text-indigo-300", badge: "bg-indigo-500/20" },
     items: [
       {
@@ -77,7 +77,7 @@ const CHECKLIST = [
     ],
   },
   {
-    category: "💴 価格・費用",
+    category: "価格・費用",
     color: { border: "border-emerald-500/40", bg: "bg-emerald-500/10", text: "text-emerald-300", badge: "bg-emerald-500/20" },
     items: [
       {
@@ -101,7 +101,7 @@ const CHECKLIST = [
     ],
   },
   {
-    category: "🏗️ 管理組合・修繕",
+    category: "管理組合・修繕",
     color: { border: "border-amber-500/40", bg: "bg-amber-500/10", text: "text-amber-300", badge: "bg-amber-500/20" },
     items: [
       {
@@ -125,7 +125,7 @@ const CHECKLIST = [
     ],
   },
   {
-    category: "🏦 住宅ローン・資金",
+    category: "住宅ローン・資金",
     color: { border: "border-purple-500/40", bg: "bg-purple-500/10", text: "text-purple-300", badge: "bg-purple-500/20" },
     items: [
       {
@@ -143,7 +143,7 @@ const CHECKLIST = [
     ],
   },
   {
-    category: "📄 契約・重要事項",
+    category: "契約・重要事項",
     color: { border: "border-rose-500/40", bg: "bg-rose-500/10", text: "text-rose-300", badge: "bg-rose-500/20" },
     items: [
       {
@@ -238,7 +238,7 @@ export default function MansionChecklistPage() {
 
         {/* 診断ツールCTA */}
         <div className="bg-slate-900 border border-blue-500/25 rounded-2xl p-5 mb-10">
-          <p className="text-xs font-bold text-blue-400 mb-1">💡 予算チェックを自動化</p>
+          <p className="text-xs font-bold text-blue-400 mb-1">予算チェックを自動化</p>
           <p className="text-sm font-black text-white mb-2">チェックNo.7・No.14はツールで即確認できます</p>
           <p className="text-xs text-slate-400 mb-3">
             坪単価のエリア相場比較（物件診断）・安全購入価格の算出（マンション診断）を無料で。
@@ -248,13 +248,13 @@ export default function MansionChecklistPage() {
               href="/mansion"
               className="flex-1 inline-flex items-center justify-center bg-blue-600 hover:bg-blue-500 text-white font-extrabold text-sm px-4 py-3 rounded-xl transition-colors"
             >
-              🏠 安全購入価格を診断する →
+              安全購入価格を診断する →
             </Link>
             <Link
               href="/check"
               className="flex-1 inline-flex items-center justify-center bg-slate-700 hover:bg-slate-600 text-slate-200 font-bold text-sm px-4 py-3 rounded-xl border border-slate-600 transition-colors"
             >
-              🔍 物件の坪単価を診断する
+              物件の坪単価を診断する
             </Link>
           </div>
         </div>
@@ -262,7 +262,7 @@ export default function MansionChecklistPage() {
         {/* よくある落とし穴 */}
         <section className="mb-10">
           <h2 className="text-lg font-black text-white mb-4 pb-2 border-b-2 border-blue-500/20">
-            ⚠️ チェックリストを使う際の3つの注意点
+            チェックリストを使う際の3つの注意点
           </h2>
           <div className="space-y-3">
             {[
@@ -280,7 +280,7 @@ export default function MansionChecklistPage() {
               },
             ].map((item, i) => (
               <div key={i} className="bg-slate-800 rounded-xl p-4 border border-slate-700">
-                <p className="text-sm font-bold text-slate-100 mb-1">⚠️ {item.title}</p>
+                <p className="text-sm font-bold text-slate-100 mb-1">{item.title}</p>
                 <p className="text-xs text-slate-300 leading-relaxed">{item.body}</p>
               </div>
             ))}
@@ -297,7 +297,7 @@ export default function MansionChecklistPage() {
         <div className="mt-12 border-t border-slate-700 pt-8">
           <div className="flex items-start gap-4 bg-slate-800 rounded-2xl p-5">
             <div className="w-12 h-12 rounded-full bg-blue-500/20 flex items-center justify-center text-xl flex-shrink-0">
-              🏠
+              
             </div>
             <div className="flex-1">
               <p className="font-bold text-white text-sm">たろう｜都内マンション研究中</p>
@@ -324,15 +324,12 @@ export default function MansionChecklistPage() {
           <h2 className="text-sm font-bold text-slate-200 mb-3">関連記事</h2>
           <div className="space-y-2">
             <Link href="/articles/mansion-kattewa-ikenai-joken" className="flex items-center gap-3 bg-slate-800 rounded-xl p-3 border border-slate-700 hover:border-blue-500/40 transition-colors group">
-              <span className="text-xl">🚨</span>
               <span className="text-sm text-slate-200 group-hover:text-blue-400">マンション「買ってはいけない」物件の条件とは？</span>
             </Link>
             <Link href="/articles/mansion-shohiyo" className="flex items-center gap-3 bg-slate-800 rounded-xl p-3 border border-slate-700 hover:border-blue-500/40 transition-colors group">
-              <span className="text-xl">🏢</span>
               <span className="text-sm text-slate-200 group-hover:text-blue-400">マンションの諸費用・維持費の完全ガイド｜購入時＋購入後の全額</span>
             </Link>
             <Link href="/articles/mansion-kounyu-nagare" className="flex items-center gap-3 bg-slate-800 rounded-xl p-3 border border-slate-700 hover:border-blue-500/40 transition-colors group">
-              <span className="text-xl">📋</span>
               <span className="text-sm text-slate-200 group-hover:text-blue-400">マンション購入の流れを全ステップで解説</span>
             </Link>
           </div>

@@ -1,5 +1,6 @@
 "use client";
 
+import LoanHouses from "@/components/figures/LoanHouses";
 import { useState, useMemo, useRef } from "react";
 import { useRouter } from "next/navigation";
 import { applyLoanToProfile, loadLifeProfile, saveLifeProfile } from "@/lib/lifePlan";
@@ -109,7 +110,7 @@ export default function LoanSimulatorPage() {
       <div className="bg-slate-800 border-b border-slate-700">
         <div className="max-w-xl mx-auto px-4 py-3 flex items-center gap-2 text-xs text-slate-400">
           <Link href="/" className="hover:text-slate-300 transition-colors">ホーム</Link>
-          <span>›</span>
+          <span>/</span>
           <span>住宅ローン返済シミュレーター</span>
         </div>
       </div>
@@ -117,9 +118,6 @@ export default function LoanSimulatorPage() {
       <div className="max-w-xl mx-auto px-4 py-8">
         {/* タイトル */}
         <div className="text-center mb-8">
-          <div className="inline-block bg-blue-500/15 text-blue-300 text-xs font-bold px-3 py-1 rounded-full border border-blue-500/25 mb-3">
-            🏦 無料シミュレーター
-          </div>
           <h1 className="text-2xl font-black text-white mb-2">
             住宅ローン返済シミュレーター
           </h1>
@@ -283,7 +281,7 @@ export default function LoanSimulatorPage() {
         </label>
         {/* 結果カード */}
         <div className="bg-slate-800 rounded-2xl border border-slate-700 p-5 mb-6">
-          <h2 className="text-xs font-bold text-slate-400 uppercase tracking-widest mb-4">📊 計算結果</h2>
+          <h2 className="text-xs font-bold text-slate-400 mb-4">計算結果</h2>
 
           <div className="text-center mb-5">
             <p className="text-xs text-slate-400 mb-1">月返済額（元利均等）</p>
@@ -309,6 +307,10 @@ export default function LoanSimulatorPage() {
               <p className="text-xs text-slate-400 mb-1">うち利息</p>
               <p className="text-lg font-black text-red-400">{fmtMan(result.interest)}</p>
             </div>
+          </div>
+
+          <div className="mt-6 border-t border-slate-600 pt-5">
+            <LoanHouses loanMan={loanMan} rate={rate} years={years} />
           </div>
 
           {result.burdenRate != null && (
@@ -372,7 +374,7 @@ export default function LoanSimulatorPage() {
 
         {/* 金利上昇シナリオ比較 */}
         <div className="bg-slate-800 rounded-2xl border border-slate-700 p-5 mb-6">
-          <h2 className="text-sm font-bold text-white mb-1">⚠️ 金利上昇シナリオ比較</h2>
+          <h2 className="text-sm font-bold text-white mb-1">金利上昇シナリオ比較</h2>
           <p className="text-xs text-slate-400 mb-4">変動金利選択時に知っておきたいリスク</p>
           <div className="overflow-x-auto">
             <table className="w-full text-sm">
@@ -410,7 +412,7 @@ export default function LoanSimulatorPage() {
 
         {/* モゲチェックCTA */}
         <div className="border border-amber-500/40 bg-amber-500/10 rounded-2xl p-5 mb-6">
-          <p className="text-sm font-black text-amber-300 mb-1">💡 最安金利で借りると、利息が大幅に減ります</p>
+          <p className="text-sm font-black text-amber-300 mb-1">最安金利で借りると、利息が大幅に減ります</p>
           <p className="text-xs text-amber-400/80 mb-3">
             上の表を見ると、金利0.5%の違いで利息が{fmtMan(scenarios[1].interest - scenarios[0].interest)}も変わります。
             まず複数銀行を無料で比較しましょう。
@@ -422,7 +424,7 @@ export default function LoanSimulatorPage() {
             onClick={() => sendGAEvent("event", "affiliate_click", { link_name: "モゲチェック", page: "loan" })}
             className="block text-center bg-amber-500 hover:bg-amber-400 text-white font-black text-sm px-6 py-3 rounded-xl transition-colors"
           >
-            ✨ 無料でローン金利を一括比較する →
+            無料でローン金利を一括比較する →
           </a>
           <p className="text-xs text-amber-500/70 text-center mt-2">モゲチェック：累計100万件超の診断実績・提携金融機関50行以上</p>
           <img width={1} height={1} src="https://www12.a8.net/0.gif?a8mat=4AZGC3+F9J44Y+3SUE+15RCDE" alt="" style={{ display: "none" }} />
@@ -442,7 +444,7 @@ export default function LoanSimulatorPage() {
 
         {/* 計算方式の説明 */}
         <div className="bg-slate-800 rounded-2xl border border-slate-700 p-4 mb-6">
-          <h3 className="text-sm font-bold text-slate-300 mb-2">📝 計算方式について</h3>
+          <h3 className="text-sm font-bold text-slate-300 mb-2">計算方式について</h3>
           <ul className="text-xs text-slate-400 space-y-1">
             <li>• 元利均等返済（毎月の返済額が一定）で計算しています</li>
             <li>• 返済比率 = 年間ローン返済額 ÷ 世帯年収 × 100</li>
@@ -472,17 +474,14 @@ export default function LoanSimulatorPage() {
           <h2 className="text-xs font-bold text-slate-400 uppercase tracking-widest mb-3">関連記事</h2>
           <div className="space-y-2">
             <Link href="/articles/jutaku-loan-hendokinri-koteikinri" className="flex items-center gap-3 bg-slate-800 rounded-xl p-3 border border-slate-700 hover:border-slate-500 transition-colors group">
-              <span className="text-xl">📊</span>
               <span className="text-sm text-slate-300 group-hover:text-white transition-colors">住宅ローン金利の完全ガイド｜変動vs固定・団信・繰上返済</span>
               <span className="ml-auto text-slate-600 group-hover:text-slate-400 text-xs">→</span>
             </Link>
             <Link href="/articles/nenshu-mansion-price" className="flex items-center gap-3 bg-slate-800 rounded-xl p-3 border border-slate-700 hover:border-slate-500 transition-colors group">
-              <span className="text-xl">💰</span>
               <span className="text-sm text-slate-300 group-hover:text-white transition-colors">年収別マンション購入可能額の目安【早見表・返済比率】</span>
               <span className="ml-auto text-slate-600 group-hover:text-slate-400 text-xs">→</span>
             </Link>
             <Link href="/articles/jutaku-loan-shinsa-ochita" className="flex items-center gap-3 bg-slate-800 rounded-xl p-3 border border-slate-700 hover:border-slate-500 transition-colors group">
-              <span className="text-xl">🔎</span>
               <span className="text-sm text-slate-300 group-hover:text-white transition-colors">住宅ローン審査の完全ガイド｜年収基準・落ちる原因</span>
               <span className="ml-auto text-slate-600 group-hover:text-slate-400 text-xs">→</span>
             </Link>

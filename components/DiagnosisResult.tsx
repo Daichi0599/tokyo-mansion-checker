@@ -1,5 +1,6 @@
 "use client";
 
+import PriceTowers from "@/components/figures/PriceTowers";
 import { sendGAEvent } from "@next/third-parties/google";
 import { DiagnosisInput, DiagnosisResult } from "@/types";
 import { DEFAULT_SAFE_RATIO } from "@/lib/calculator";
@@ -16,7 +17,7 @@ const levelConfig = {
     border:  "border-emerald-400",
     text:    "text-emerald-400",
     badge:   "bg-emerald-500/20 text-emerald-300",
-    icon:    "✅",
+    icon:    "",
     gauge:   "bg-emerald-400",
   },
   caution: {
@@ -25,7 +26,7 @@ const levelConfig = {
     border:  "border-blue-400",
     text:    "text-blue-400",
     badge:   "bg-blue-500/20 text-blue-300",
-    icon:    "🟢",
+    icon:    "",
     gauge:   "bg-blue-400",
   },
   warning: {
@@ -34,7 +35,7 @@ const levelConfig = {
     border:  "border-yellow-400",
     text:    "text-yellow-400",
     badge:   "bg-yellow-500/20 text-yellow-300",
-    icon:    "⚠️",
+    icon:    "",
     gauge:   "bg-yellow-400",
   },
   danger: {
@@ -43,7 +44,7 @@ const levelConfig = {
     border:  "border-orange-400",
     text:    "text-orange-400",
     badge:   "bg-orange-500/20 text-orange-300",
-    icon:    "🔶",
+    icon:    "",
     gauge:   "bg-orange-400",
   },
   critical: {
@@ -52,38 +53,10 @@ const levelConfig = {
     border:  "border-red-400",
     text:    "text-red-400",
     badge:   "bg-red-500/20 text-red-300",
-    icon:    "🚨",
+    icon:    "",
     gauge:   "bg-red-500",
   },
 };
-
-interface PriceCardProps {
-  title:      string;
-  subtitle:   string;
-  price:      number;
-  cardStyle:  string;
-  titleStyle: string;
-  badge?:     string;
-  badgeStyle?: string;
-}
-
-function PriceCard({ title, subtitle, price, cardStyle, titleStyle, badge, badgeStyle }: PriceCardProps) {
-  return (
-    <div className={`rounded-xl border-2 p-4 flex flex-col gap-1 ${cardStyle}`}>
-      <div className="flex items-center justify-between">
-        <span className={`text-sm font-semibold ${titleStyle}`}>{title}</span>
-        {badge && (
-          <span className={`text-xs font-bold px-2 py-0.5 rounded-full ${badgeStyle}`}>{badge}</span>
-        )}
-      </div>
-      <p className="text-2xl font-extrabold text-slate-100">
-        {price.toLocaleString()}
-        <span className="text-base font-normal text-slate-400 ml-1">万円</span>
-      </p>
-      <p className="text-sm text-slate-300 leading-relaxed">{subtitle}</p>
-    </div>
-  );
-}
 
 export default function DiagnosisResultCard({ result, input }: Props) {
   const { safePrice, aggressivePrice, dangerPrice, burdenRate, monthlyPayment, monthlyTotal, comment, level, incomeMultiple, cappedByMultiple, rateStress, rentComparison } = result;
@@ -100,21 +73,21 @@ export default function DiagnosisResultCard({ result, input }: Props) {
     ? (monthlyTotal * 12) / (input.annualIncome / 2) * 100
     : 0;
   const riskConfig = riskBurdenRate < 30
-    ? { label: "余裕あり", bg: "bg-emerald-500/10", border: "border-emerald-500/20", text: "text-emerald-400", icon: "✅" }
+    ? { label: "余裕あり", bg: "bg-emerald-500/10", border: "border-emerald-500/20", text: "text-emerald-400", icon: "" }
     : riskBurdenRate < 40
-    ? { label: "やや注意", bg: "bg-yellow-500/10",  border: "border-yellow-500/20",  text: "text-yellow-400",  icon: "⚠️" }
+    ? { label: "やや注意", bg: "bg-yellow-500/10",  border: "border-yellow-500/20",  text: "text-yellow-400",  icon: "" }
     : riskBurdenRate < 50
-    ? { label: "要注意",   bg: "bg-orange-500/10",  border: "border-orange-500/20",  text: "text-orange-400",  icon: "🔶" }
-    : { label: "危険域",   bg: "bg-red-500/10",     border: "border-red-500/20",     text: "text-red-400",     icon: "🚨" };
+    ? { label: "要注意",   bg: "bg-orange-500/10",  border: "border-orange-500/20",  text: "text-orange-400",  icon: "" }
+    : { label: "危険域",   bg: "bg-red-500/10",     border: "border-red-500/20",     text: "text-red-400",     icon: "" };
 
   // Xシェアテキスト（長文・詳細）
   const shareText = input
-    ? `年収${input.annualIncome.toLocaleString()}万・頭金${input.downPayment.toLocaleString()}万で都内マンション診断してみた\n\n${config.icon} ${config.label}：安全購入価格 ${safePrice.toLocaleString()}万円\n💰 月々の実質住居費：${monthlyTotal.toFixed(1)}万円\n📊 住居費負担率：${burdenRate.toFixed(1)}%\n\n「借りられる額」じゃなく「無理なく買える額」がわかる👇\n#マンション購入 #住宅ローン #都内マンション`
+    ? `年収${input.annualIncome.toLocaleString()}万・頭金${input.downPayment.toLocaleString()}万で都内マンション診断してみた\n\n${config.icon} ${config.label}：安全購入価格 ${safePrice.toLocaleString()}万円\n月々の実質住居費：${monthlyTotal.toFixed(1)}万円\n住居費負担率：${burdenRate.toFixed(1)}%\n\n「借りられる額」じゃなく「無理なく買える額」がわかる\n#マンション購入 #住宅ローン #都内マンション`
     : "";
 
   // Xシェアテキスト（診断コメント直下用・短め）
   const xShareTextShort = input
-    ? `年収${input.annualIncome.toLocaleString()}万で都内マンション診断してみた！\n\n✅ 安全購入価格：${safePrice.toLocaleString()}万円\n📊 住居費負担率：${burdenRate.toFixed(1)}%\n\nあなたも無料で診断できます👇\n#マンション購入 #住宅ローン`
+    ? `年収${input.annualIncome.toLocaleString()}万で都内マンション診断してみた！\n\n安全購入価格：${safePrice.toLocaleString()}万円\n住居費負担率：${burdenRate.toFixed(1)}%\n\nあなたも無料で診断できます\n#マンション購入 #住宅ローン`
     : "";
 
   const siteUrl = "https://tokyo-mansion-checker.vercel.app";
@@ -137,39 +110,12 @@ export default function DiagnosisResultCard({ result, input }: Props) {
       </div>
 
       <div className="bg-slate-800 px-6 py-5 space-y-6">
-        {/* 価格カード 3枚 */}
-        <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
-          <PriceCard
-            title="安全圏"
-            subtitle="家計を崩しにくい目安"
-            price={safePrice}
-            cardStyle="border-emerald-500/40 bg-emerald-500/10"
-            titleStyle="text-emerald-400"
-            badge="推奨"
-            badgeStyle="bg-emerald-500/20 text-emerald-300"
-          />
-          <PriceCard
-            title="背伸び圏"
-            subtitle="購入可能だが余裕は少ない"
-            price={aggressivePrice}
-            cardStyle="border-yellow-500/40 bg-yellow-500/10"
-            titleStyle="text-yellow-400"
-          />
-          <PriceCard
-            title="注意圏"
-            subtitle="家計への圧迫リスクあり"
-            price={dangerPrice}
-            cardStyle="border-red-500/40 bg-red-500/10"
-            titleStyle="text-red-400"
-            badge="要注意"
-            badgeStyle="bg-red-500/20 text-red-300"
-          />
-        </div>
+        <PriceTowers prices={[safePrice, aggressivePrice, dangerPrice]} downPayment={input?.downPayment ?? 0} />
 
         {/* ⑥ 計算根拠 */}
         {input && (
           <div className="rounded-xl bg-slate-700/50 border border-slate-600 px-4 py-3">
-            <p className="text-xs font-bold text-slate-400 mb-1.5">💡 計算根拠（安全価格）</p>
+            <p className="text-xs font-bold text-slate-400 mb-1.5">計算根拠（安全価格）</p>
             <p className="text-xs text-slate-300 leading-relaxed">
               年収 <strong className="text-slate-100">{input.annualIncome.toLocaleString()}万円</strong> × {safeRatio}% ÷ 12 ＝ 月
               <strong className="text-slate-100">{Math.round(input.annualIncome * (safeRatio / 100) / 12 * 10) / 10}万円</strong>が住居費上限
@@ -252,7 +198,7 @@ export default function DiagnosisResultCard({ result, input }: Props) {
         {rentComparison && (
           <div className="rounded-xl border border-emerald-500/30 bg-emerald-500/10 p-4 space-y-3">
             <div>
-              <p className="text-sm font-bold text-emerald-300">🏠 いまの家賃（{rentComparison.rent}万円）と比べると</p>
+              <p className="text-sm font-bold text-emerald-300">いまの家賃（{rentComparison.rent}万円）と比べると</p>
               <p className="text-xs text-slate-300 mt-0.5 leading-relaxed">
                 安全購入価格で買った場合の、毎月それだけ出ていく、という額です。
               </p>
@@ -323,7 +269,7 @@ export default function DiagnosisResultCard({ result, input }: Props) {
         {input && rateStress.length > 0 && monthlyPayment > 0 && (
           <div className="rounded-xl border border-amber-500/30 bg-amber-500/10 p-4 space-y-3">
             <div>
-              <p className="text-sm font-bold text-amber-300">⚠️ 金利が上がったら？</p>
+              <p className="text-sm font-bold text-amber-300">金利が上がったら？</p>
               <p className="text-xs text-slate-400 mt-0.5 leading-relaxed">
                 借入 {(safePrice - input.downPayment).toLocaleString()}万円・{input.repaymentYears}年のまま、金利だけが上がった場合の月返済額です。変動金利を選ぶなら、この幅に耐えられるかが判断基準になります。
               </p>
@@ -429,7 +375,7 @@ export default function DiagnosisResultCard({ result, input }: Props) {
 
             {/* LINEでツールを知人に紹介 */}
             <a
-              href={`https://line.me/R/msg/text/?${encodeURIComponent("都内マンション購入を検討中なら、このツールが参考になるかも。\n無理なく買える価格を3分で無料診断できます👇\nhttps://30lab.vercel.app")}`}
+              href={`https://line.me/R/msg/text/?${encodeURIComponent("都内マンション購入を検討中なら、このツールが参考になるかも。\n無理なく買える価格を3分で無料診断できます\nhttps://30lab.vercel.app")}`}
               target="_blank"
               rel="noopener noreferrer"
               onClick={() => sendGAEvent("event", "share_click", { platform: "line", level })}
@@ -446,7 +392,7 @@ export default function DiagnosisResultCard({ result, input }: Props) {
         {/* Xフォロー誘導 */}
         <div className="rounded-xl border border-blue-500/20 bg-blue-500/10 px-4 py-4 flex items-center justify-between gap-4">
           <div>
-            <p className="text-sm font-bold text-slate-100">📣 続報・使い方をXで発信中</p>
+            <p className="text-sm font-bold text-slate-100">続報・使い方をXで発信中</p>
             <p className="text-xs text-slate-400 mt-0.5">フォローすると新ツールや住宅ローン最新情報が届きます</p>
           </div>
           <a
@@ -469,7 +415,6 @@ export default function DiagnosisResultCard({ result, input }: Props) {
             className="flex items-center justify-between bg-slate-800 hover:bg-slate-700 border border-slate-700 rounded-xl px-4 py-3 transition-colors group"
           >
             <div className="flex items-center gap-3">
-              <span className="text-xl">🚗</span>
               <div>
                 <p className="text-sm font-bold text-slate-100">都内で車は持つべき？</p>
                 <p className="text-xs text-slate-400">カーシェア vs マイカー 10年コスト診断</p>
@@ -482,7 +427,6 @@ export default function DiagnosisResultCard({ result, input }: Props) {
             className="flex items-center justify-between bg-slate-800 hover:bg-slate-700 border border-slate-700 rounded-xl px-4 py-3 transition-colors group"
           >
             <div className="flex items-center gap-3">
-              <span className="text-xl">👶</span>
               <div>
                 <p className="text-sm font-bold text-slate-100">子育て総費用シミュレーター</p>
                 <p className="text-xs text-slate-400">0歳〜大学卒業まで費用を一括試算</p>

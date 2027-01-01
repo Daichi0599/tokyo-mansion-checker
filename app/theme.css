@@ -1,0 +1,209 @@
+/*
+ * サイト共通の配色。各ページはTailwindの slate / blue などの色名で書かれているので、
+ * 変数の中身を差し替えて「白い紙＋くすんだ青」に揃える。色を変えるときはここだけ直す。
+ * slate は 900=背景、800=淡い面、700・600=罫線、400以下=文字。
+ */
+:root {
+  --main: #3b749b;
+  --pale: #e6f0f6;
+  --ink: #1b2328;
+  --ink-soft: #58636a;
+  --rule: #d3d9dc;
+  --stack-top: #f4f8f5;
+  --stack-side: #d5e0e6;
+  --stack-line: #6d8796;
+  --stack-paper: #c3d0d7;
+
+  --color-slate-950: #ffffff;
+  --color-slate-900: #ffffff;
+  --color-slate-800: #f4f8fa;
+  --color-slate-700: #d8e1e6;
+  --color-slate-600: #b6c3ca;
+  --color-slate-500: #7d8b93;
+  --color-slate-400: #55626a;
+  --color-slate-300: #3a464d;
+  --color-slate-200: #2a343a;
+  --color-slate-100: #1b2328;
+  --color-blue-50: #f3f8fb;
+  --color-blue-100: #1f4a66;
+  --color-blue-200: #24536f;
+  --color-blue-300: #265779;
+  --color-blue-400: #316689;
+  --color-blue-950: #e6f0f6;
+  --color-blue-500: #3b749b;
+  --color-blue-600: #3b749b;
+  --color-blue-700: #2b6084;
+  --color-blue-800: #24536f;
+  --color-blue-900: #1f4a66;
+  --color-indigo-50: #f3f8fb;
+  --color-indigo-100: #1f4a66;
+  --color-indigo-200: #24536f;
+  --color-indigo-300: #265779;
+  --color-indigo-400: #316689;
+  --color-indigo-950: #e6f0f6;
+  --color-indigo-500: #3b749b;
+  --color-indigo-600: #3b749b;
+  --color-indigo-700: #2b6084;
+  --color-indigo-800: #24536f;
+  --color-indigo-900: #1f4a66;
+  --color-sky-50: #f3f8fb;
+  --color-sky-100: #1f4a66;
+  --color-sky-200: #24536f;
+  --color-sky-300: #265779;
+  --color-sky-400: #316689;
+  --color-sky-950: #e6f0f6;
+  --color-sky-500: #3b749b;
+  --color-sky-600: #3b749b;
+  --color-sky-700: #2b6084;
+  --color-sky-800: #24536f;
+  --color-sky-900: #1f4a66;
+  --color-cyan-50: #f3f8fb;
+  --color-cyan-100: #1f4a66;
+  --color-cyan-200: #24536f;
+  --color-cyan-300: #265779;
+  --color-cyan-400: #316689;
+  --color-cyan-950: #e6f0f6;
+  --color-cyan-500: #3b749b;
+  --color-cyan-600: #3b749b;
+  --color-cyan-700: #2b6084;
+  --color-cyan-800: #24536f;
+  --color-cyan-900: #1f4a66;
+  --color-purple-50: #f3f8fb;
+  --color-purple-100: #1f4a66;
+  --color-purple-200: #24536f;
+  --color-purple-300: #265779;
+  --color-purple-400: #316689;
+  --color-purple-950: #e6f0f6;
+  --color-purple-500: #3b749b;
+  --color-purple-600: #3b749b;
+  --color-purple-700: #2b6084;
+  --color-purple-800: #24536f;
+  --color-purple-900: #1f4a66;
+  --color-violet-50: #f3f8fb;
+  --color-violet-100: #1f4a66;
+  --color-violet-200: #24536f;
+  --color-violet-300: #265779;
+  --color-violet-400: #316689;
+  --color-violet-950: #e6f0f6;
+  --color-violet-500: #3b749b;
+  --color-violet-600: #3b749b;
+  --color-violet-700: #2b6084;
+  --color-violet-800: #24536f;
+  --color-violet-900: #1f4a66;
+  --color-teal-50: #f3f8fb;
+  --color-teal-100: #1f4a66;
+  --color-teal-200: #24536f;
+  --color-teal-300: #265779;
+  --color-teal-400: #316689;
+  --color-teal-950: #e6f0f6;
+  --color-teal-500: #3b749b;
+  --color-teal-600: #3b749b;
+  --color-teal-700: #2b6084;
+  --color-teal-800: #24536f;
+  --color-teal-900: #1f4a66;
+  --color-emerald-50: #f3f8fb;
+  --color-emerald-100: #1f4a66;
+  --color-emerald-200: #24536f;
+  --color-emerald-300: #265779;
+  --color-emerald-400: #316689;
+  --color-emerald-950: #e6f0f6;
+  --color-emerald-500: #3b749b;
+  --color-emerald-600: #3b749b;
+  --color-emerald-700: #2b6084;
+  --color-emerald-800: #24536f;
+  --color-emerald-900: #1f4a66;
+  --color-green-50: #f3f8fb;
+  --color-green-100: #1f4a66;
+  --color-green-200: #24536f;
+  --color-green-300: #265779;
+  --color-green-400: #316689;
+  --color-green-950: #e6f0f6;
+  --color-green-500: #3b749b;
+  --color-green-600: #3b749b;
+  --color-green-700: #2b6084;
+  --color-green-800: #24536f;
+  --color-green-900: #1f4a66;
+  --color-pink-50: #f3f8fb;
+  --color-pink-100: #1f4a66;
+  --color-pink-200: #24536f;
+  --color-pink-300: #265779;
+  --color-pink-400: #316689;
+  --color-pink-950: #e6f0f6;
+  --color-pink-500: #3b749b;
+  --color-pink-600: #3b749b;
+  --color-pink-700: #2b6084;
+  --color-pink-800: #24536f;
+  --color-pink-900: #1f4a66;
+  --color-rose-200: #8a2a22;
+  --color-rose-300: #982f26;
+  --color-rose-400: #ab372d;
+  --color-rose-500: #c4483d;
+  --color-rose-600: #ab372d;
+  --color-rose-700: #982f26;
+  --color-red-200: #8a2a22;
+  --color-red-300: #982f26;
+  --color-red-400: #ab372d;
+  --color-red-500: #c4483d;
+  --color-red-600: #ab372d;
+  --color-red-700: #982f26;
+  --color-orange-200: #6b4400;
+  --color-orange-300: #7a4e00;
+  --color-orange-400: #8a5800;
+  --color-orange-500: #96620c;
+  --color-orange-600: #8a5800;
+  --color-orange-700: #7a4e00;
+  --color-amber-200: #6b4400;
+  --color-amber-300: #7a4e00;
+  --color-amber-400: #8a5800;
+  --color-amber-500: #96620c;
+  --color-amber-600: #8a5800;
+  --color-amber-700: #7a4e00;
+  --color-yellow-200: #6b4400;
+  --color-yellow-300: #7a4e00;
+  --color-yellow-400: #8a5800;
+  --color-yellow-500: #96620c;
+  --color-yellow-600: #8a5800;
+  --color-yellow-700: #7a4e00;
+
+  /* 何でも丸い形にしない */
+  --radius-lg: 2px;
+  --radius-xl: 2px;
+  --radius-2xl: 3px;
+  --radius-3xl: 3px;
+}
+
+body {
+  background: #fff;
+  color: var(--ink);
+  font-family: var(--font-jp), "Hiragino Sans", "Yu Gothic", sans-serif;
+}
+.rounded-full { border-radius: 2px; }
+[class*="shadow"] { box-shadow: none; }
+
+/* 文字の色。白は「濃い面の上」だけに残す */
+.text-white, .hover\:text-white:hover, .group:hover .group-hover\:text-white { color: var(--ink); }
+.text-slate-500, .text-slate-600 { color: var(--ink-soft); }
+:is(.bg-blue-500, .bg-blue-600, .bg-blue-700, .bg-indigo-500, .bg-indigo-600, .bg-indigo-700, .bg-sky-500, .bg-sky-600, .bg-sky-700, .bg-cyan-500, .bg-cyan-600, .bg-cyan-700, .bg-purple-500, .bg-purple-600, .bg-purple-700, .bg-violet-500, .bg-violet-600, .bg-violet-700, .bg-teal-500, .bg-teal-600, .bg-teal-700, .bg-emerald-500, .bg-emerald-600, .bg-emerald-700, .bg-green-500, .bg-green-600, .bg-green-700, .bg-pink-500, .bg-pink-600, .bg-pink-700, .bg-rose-500, .bg-rose-600, .bg-rose-700, .bg-red-500, .bg-red-600, .bg-red-700, .bg-orange-500, .bg-orange-600, .bg-orange-700, .bg-amber-500, .bg-amber-600, .bg-amber-700, .bg-yellow-500, .bg-yellow-600, .bg-yellow-700, .from-blue-600, .from-indigo-600, .from-emerald-600, .from-pink-600, .bg-black, .bg-gray-900, .bg-gray-800, [class*="bg-[#06C755]"], .on-main, [style*="var(--main)"]),
+:is(.bg-blue-500, .bg-blue-600, .bg-blue-700, .bg-indigo-500, .bg-indigo-600, .bg-indigo-700, .bg-sky-500, .bg-sky-600, .bg-sky-700, .bg-cyan-500, .bg-cyan-600, .bg-cyan-700, .bg-purple-500, .bg-purple-600, .bg-purple-700, .bg-violet-500, .bg-violet-600, .bg-violet-700, .bg-teal-500, .bg-teal-600, .bg-teal-700, .bg-emerald-500, .bg-emerald-600, .bg-emerald-700, .bg-green-500, .bg-green-600, .bg-green-700, .bg-pink-500, .bg-pink-600, .bg-pink-700, .bg-rose-500, .bg-rose-600, .bg-rose-700, .bg-red-500, .bg-red-600, .bg-red-700, .bg-orange-500, .bg-orange-600, .bg-orange-700, .bg-amber-500, .bg-amber-600, .bg-amber-700, .bg-yellow-500, .bg-yellow-600, .bg-yellow-700, .from-blue-600, .from-indigo-600, .from-emerald-600, .from-pink-600, .bg-black, .bg-gray-900, .bg-gray-800, [class*="bg-[#06C755]"], .on-main, [style*="var(--main)"]) :is(p, span, strong, h2, h3, div, dt, dd) { color: #fff; }
+
+.text-emerald-500, .text-emerald-400\/80 { color: #265779; }
+.text-amber-400\/80, .text-amber-500\/70 { color: #7a4e00; }
+:is(.bg-blue-600, .bg-indigo-600):disabled { background-color: #e4e9ec; color: var(--ink-soft); }
+
+/* 絵文字を外して空になったアイコン枠 */
+span:is(.text-lg, .text-xl, .text-2xl, .text-3xl):empty { display: none; }
+
+/* 入力欄は白くして、押せない欄に見えないようにする */
+:is(input, select, textarea).bg-slate-700 { background-color: #fff; }
+
+/* グラデーションは単色にする */
+[class*="bg-gradient-to"], [class*="bg-linear-to"] { background-image: none; background-color: var(--pale); }
+[class*="bg-gradient-to"]:is(.from-blue-600, .from-indigo-600, .from-emerald-600, .from-pink-600),
+[class*="bg-linear-to"]:is(.from-blue-600, .from-indigo-600, .from-emerald-600, .from-pink-600) { background-color: var(--main); }
+
+/* スクロールで浮き上がる動きをなくす */
+.anim-fadein { opacity: 1; transform: none; transition: none; }
+input[type="range"], input[type="checkbox"], input[type="radio"] { accent-color: var(--main); }
+:focus-visible { outline: 3px solid var(--ink); outline-offset: 2px; }
+
+.site-bar, body .site-bar { background: var(--pale); color: var(--ink); border-color: transparent; }

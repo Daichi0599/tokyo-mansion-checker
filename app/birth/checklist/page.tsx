@@ -66,14 +66,14 @@ function TaskCard({
           </span>
 
           <span className="flex flex-wrap items-center gap-x-3 gap-y-1 mt-1.5 text-sm">
-            <span className="text-slate-300">📍 {task.where}</span>
-            <span className="text-slate-300">⏱ 約{task.minutes}分</span>
-            {task.amount && <span className="text-emerald-400 font-semibold">💰 {task.amount}</span>}
+            <span className="text-slate-300">{task.where}</span>
+            <span className="text-slate-300">約{task.minutes}分</span>
+            {task.amount && <span className="text-emerald-400 font-semibold">{task.amount}</span>}
           </span>
 
           {task.deadline && (
             <span className={`block mt-1.5 text-sm font-semibold ${tone === "overdue" ? "text-red-300" : "text-orange-300"}`}>
-              ⚠️ {task.deadline}
+              {task.deadline}
             </span>
           )}
         </span>
@@ -240,7 +240,7 @@ export default function BirthChecklistPage() {
                   : "bg-slate-700 border-slate-600 text-slate-300"
               }`}
             >
-              {ottoOnly ? "✓ " : ""}👨 夫が動くことだけ表示する
+              {ottoOnly ? "✓ " : ""}夫が動くことだけ表示する
               <span className="block font-normal text-slate-400 mt-0.5">
                 手続きを外して、当日の動きと産後の分担だけに絞ります。
               </span>
@@ -263,7 +263,7 @@ export default function BirthChecklistPage() {
             妊娠週数ベースのリストでは表現できない。ここだけ別建てで出す。 */}
         {hokatsu && (
           <section className={`rounded-2xl border p-5 space-y-2 ${hokatsu.duringPregnancy ? "border-orange-500/40 bg-orange-500/10" : "border-slate-700 bg-slate-800"}`}>
-            <p className="text-base font-black text-white">🏫 あなたの保活スケジュール</p>
+            <p className="text-base font-black text-white">あなたの保活スケジュール</p>
             <p className="text-sm text-slate-200 leading-relaxed">
               0歳4月入園を狙う場合、入園は <strong className="text-white">{hokatsu.aprilYear}年4月</strong>（そのとき生後 約{hokatsu.ageMonths}ヶ月）。
               申し込みは <strong className="text-white">{hokatsu.applyLabel}</strong> です。
@@ -271,13 +271,13 @@ export default function BirthChecklistPage() {
 
             {hokatsu.duringPregnancy && (
               <p className="text-sm font-bold text-orange-300 leading-relaxed">
-                ⚠️ 申し込みの時期が<strong className="text-white">出産より前</strong>に来ます。産まれてから考えると間に合いません。
+                申し込みの時期が<strong className="text-white">出産より前</strong>に来ます。産まれてから考えると間に合いません。
               </p>
             )}
 
             {hokatsu.tooYoung && (
               <p className="text-sm font-bold text-orange-300 leading-relaxed">
-                ⚠️ 4月時点で生後57日に満たない可能性があります。多くの自治体で0歳4月入園の対象外になるため、1歳4月（{hokatsu.aprilYear + 1}年4月）を軸に考えたほうが現実的です。
+                4月時点で生後57日に満たない可能性があります。多くの自治体で0歳4月入園の対象外になるため、1歳4月（{hokatsu.aprilYear + 1}年4月）を軸に考えたほうが現実的です。
               </p>
             )}
 
@@ -300,7 +300,7 @@ export default function BirthChecklistPage() {
         {grouped.overdue.length > 0 && (
           <section className="space-y-3">
             <div>
-              <h2 className="text-lg font-black text-red-300">⏰ 期限を過ぎています（{grouped.overdue.length}件）</h2>
+              <h2 className="text-lg font-black text-red-300">期限を過ぎています（{grouped.overdue.length}件）</h2>
               <p className="text-sm text-slate-300 leading-relaxed mt-0.5">
                 遡れないものもありますが、まだ間に合うものもあります。まずここから。
               </p>
@@ -315,7 +315,7 @@ export default function BirthChecklistPage() {
         {dueDate && (
           <section className="space-y-3">
             <div>
-              <h2 className="text-lg font-black text-white">✅ いまやること（{grouped.now.length}件）</h2>
+              <h2 className="text-lg font-black text-white">いまやること（{grouped.now.length}件）</h2>
               {grouped.now.length === 0 && (
                 <p className="text-sm text-slate-300 leading-relaxed mt-0.5">
                   いまの週数でやるべきことは終わっています。次の項目は下に出ています。
@@ -331,7 +331,7 @@ export default function BirthChecklistPage() {
         {/* そろそろ */}
         {grouped.soon.length > 0 && (
           <section className="space-y-3">
-            <h2 className="text-lg font-black text-slate-200">🔜 もうすぐ（4週以内・{grouped.soon.length}件）</h2>
+            <h2 className="text-lg font-black text-slate-200">もうすぐ（4週以内・{grouped.soon.length}件）</h2>
             {grouped.soon.map((t) => (
               <TaskCard key={t.id} task={t} done={false} tone="soon" onToggle={() => toggle(t.id)} />
             ))}
@@ -384,10 +384,10 @@ export default function BirthChecklistPage() {
           </p>
           <div className="flex flex-wrap gap-2">
             <Link href="/articles/shussan-junbi-otto" className="inline-block bg-slate-700 hover:bg-slate-600 text-white font-bold text-sm px-4 py-2.5 rounded-xl transition-colors">
-              📝 夫がやる出産準備ジャーニー
+              夫がやる出産準備ジャーニー
             </Link>
             <Link href="/birth" className="inline-block bg-pink-600 hover:bg-pink-500 text-white font-bold text-sm px-4 py-2.5 rounded-xl transition-colors">
-              🤰 出産費用シミュレーター
+              出産費用シミュレーター
             </Link>
           </div>
         </section>

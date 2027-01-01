@@ -124,7 +124,7 @@ export default function JonanMansionPage() {
         {/* ━━ 城南の価格現実 ━━ */}
         <section className="mb-10">
           <h2 className="text-lg font-black text-white mb-4 pb-2 border-b-2 border-blue-500/20">
-            💰 城南エリアの価格現実（坪単価・70㎡換算）
+            城南エリアの価格現実（坪単価・70㎡換算）
           </h2>
           <div className="overflow-x-auto rounded-xl border border-slate-700 mb-3">
             <table className="w-full text-sm">
@@ -157,7 +157,7 @@ export default function JonanMansionPage() {
           </div>
           <p className="text-xs text-slate-400 mb-4">※2024年時点の区別平均からの推計。港区は参考として記載。同一区でも駅距離・築年で大きく変わります。</p>
           <div className="bg-blue-500/10 border border-blue-500/20 rounded-xl p-4">
-            <p className="text-sm font-bold text-blue-300 mb-1">💡 同じ城南でも、目黒と大田で3割以上ちがう</p>
+            <p className="text-sm font-bold text-blue-300 mb-1">同じ城南でも、目黒と大田で3割以上ちがう</p>
             <p className="text-xs text-slate-300 leading-relaxed">
               城南の中で坪単価が最も高い目黒区と、最も抑えめな大田区では、70㎡で<strong className="text-white">3,000万円以上</strong>の差が出ます。「城南は高い」と区名でまとめて諦めるのではなく、<strong className="text-white">城南の中の価格差</strong>を見るのが第一歩です。
             </p>
@@ -167,7 +167,7 @@ export default function JonanMansionPage() {
         {/* ━━ 3つの現実的選択肢 ━━ */}
         <section className="mb-10">
           <h2 className="text-lg font-black text-white mb-4 pb-2 border-b-2 border-blue-500/20">
-            🎯 城南が高くて買えないときの3つの選択肢
+            城南が高くて買えないときの3つの選択肢
           </h2>
           <div className="space-y-4">
             <div className="rounded-xl border-2 border-emerald-500/40 bg-emerald-500/10 p-4">
@@ -201,15 +201,15 @@ export default function JonanMansionPage() {
 
         {/* ━━ 診断ツールCTA ━━ */}
         <div className="bg-gradient-to-r from-blue-600/20 to-indigo-600/20 border border-blue-500/30 rounded-2xl p-5 mb-10">
-          <p className="text-xs font-bold text-blue-300 mb-1">🏠 まず「城南のどこなら自分に買えるか」を数字で知る</p>
+          <p className="text-xs font-bold text-blue-300 mb-1">まず「城南のどこなら自分に買えるか」を数字で知る</p>
           <p className="text-sm font-black text-white mb-2">無料診断で安全購入価格 → 射程内のエリアがわかる</p>
           <p className="text-xs text-slate-400 mb-3">年収・頭金を入れるだけで「無理なく買える価格」を算出。その金額で城南のどの区・物件が現実的かを判断できます。背伸びして城南に住んで家計が破綻しては本末転倒です。</p>
           <div className="flex flex-col sm:flex-row gap-2">
             <Link href="/mansion" className="flex-1 inline-flex items-center justify-center bg-blue-600 hover:bg-blue-500 text-white font-extrabold text-sm px-4 py-3 rounded-xl transition-colors">
-              🏠 安全購入価格を診断する →
+              安全購入価格を診断する →
             </Link>
             <Link href="/check" className="flex-1 inline-flex items-center justify-center bg-slate-700 hover:bg-slate-600 text-slate-200 font-bold text-sm px-4 py-3 rounded-xl border border-slate-600 transition-colors">
-              🔍 気になる物件を診断する
+              気になる物件を診断する
             </Link>
           </div>
         </div>
@@ -217,7 +217,7 @@ export default function JonanMansionPage() {
         {/* ━━ 背伸びの落とし穴 ━━ */}
         <section className="mb-10">
           <h2 className="text-lg font-black text-white mb-4 pb-2 border-b-2 border-blue-500/20">
-            ⚠️ 「無理して城南」が一番危ない
+            「無理して城南」が一番危ない
           </h2>
           <p className="text-sm text-slate-300 leading-relaxed mb-4">
             城南への憧れは分かります。でも、住みたい気持ちが先行して予算を超えた借入をすると、毎月の返済が家計を圧迫し、せっかくの城南ライフが「ローンに追われる生活」になりかねません。
@@ -230,7 +230,7 @@ export default function JonanMansionPage() {
         {/* ━━ FAQ ━━ */}
         <section className="mb-10">
           <h2 className="text-lg font-black text-white mb-4 pb-2 border-b-2 border-blue-500/20">
-            ❓ よくある質問
+            よくある質問
           </h2>
           <div className="space-y-3">
             {FAQ_ITEMS.map((item, i) => (
@@ -245,7 +245,7 @@ export default function JonanMansionPage() {
         {/* 著者情報 */}
         <div className="mt-12 border-t border-slate-700 pt-8">
           <div className="flex items-start gap-4 bg-slate-800 rounded-2xl p-5">
-            <div className="w-12 h-12 rounded-full bg-blue-500/20 flex items-center justify-center text-xl flex-shrink-0">🏠</div>
+            <div className="w-12 h-12 rounded-full bg-blue-500/20 flex items-center justify-center text-xl flex-shrink-0"></div>
             <div className="flex-1">
               <p className="font-bold text-white text-sm">たろう｜都内マンション研究中</p>
               <p className="text-xs text-slate-400 mt-0.5">大企業勤務・アラサー・東京都在住</p>
@@ -270,15 +270,12 @@ export default function JonanMansionPage() {
           <h2 className="text-sm font-bold text-slate-200 mb-3">関連記事</h2>
           <div className="space-y-2">
             <Link href="/articles/tokyo-23ku-shisan-kachi-ranking" className="flex items-center gap-3 bg-slate-800 rounded-xl p-3 border border-slate-700 hover:border-blue-500/40 transition-colors group">
-              <span className="text-xl">🗺️</span>
               <span className="text-sm text-slate-200 group-hover:text-blue-400">東京23区 マンション資産価値ランキング2026</span>
             </Link>
             <Link href="/articles/mansion-baibai-shisan-kachi" className="flex items-center gap-3 bg-slate-800 rounded-xl p-3 border border-slate-700 hover:border-blue-500/40 transition-colors group">
-              <span className="text-xl">📈</span>
               <span className="text-sm text-slate-200 group-hover:text-blue-400">資産価値が落ちにくいマンションの条件とは？</span>
             </Link>
             <Link href="/articles/nenshu-mansion-price" className="flex items-center gap-3 bg-slate-800 rounded-xl p-3 border border-slate-700 hover:border-blue-500/40 transition-colors group">
-              <span className="text-xl">💰</span>
               <span className="text-sm text-slate-200 group-hover:text-blue-400">年収別マンション購入可能額の目安【早見表付き】</span>
             </Link>
           </div>

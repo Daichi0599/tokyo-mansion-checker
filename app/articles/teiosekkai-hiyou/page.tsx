@@ -167,7 +167,7 @@ export default function TeiosekkaiHiyouPage() {
 
         <section className="mb-10">
           <h2 className="text-lg font-black text-white mb-4 pb-2 border-b-2 border-pink-500/20">
-            🗾 そもそも東京の出産費用が高い
+            そもそも東京の出産費用が高い
           </h2>
           <p className="text-sm text-slate-300 leading-relaxed mb-4">
             帝王切開の話に入る前に、土台になる数字を確認しておきます。厚生労働省が公表している令和6年度の集計では、
@@ -214,7 +214,7 @@ export default function TeiosekkaiHiyouPage() {
 
         <section className="mb-10">
           <h2 className="text-lg font-black text-white mb-4 pb-2 border-b-2 border-pink-500/20">
-            💊 帝王切開は「病気の扱い」になるので保険が効く
+            帝王切開は「病気の扱い」になるので保険が効く
           </h2>
           <p className="text-sm text-slate-300 leading-relaxed mb-4">
             ここがいちばん大きな違いでした。正常分娩は病気ではないという整理なので、健康保険が1円も効きません。
@@ -238,7 +238,7 @@ export default function TeiosekkaiHiyouPage() {
 
         <section className="mb-10">
           <h2 className="text-lg font-black text-white mb-4 pb-2 border-b-2 border-pink-500/20">
-            🧾 高額療養費がもう一段ブレーキをかける
+            高額療養費がもう一段ブレーキをかける
           </h2>
           <p className="text-sm text-slate-300 leading-relaxed mb-4">
             3割負担になったうえで、さらに上限がかかります。1か月の保険診療の自己負担が一定額を超えたぶんは、
@@ -253,7 +253,7 @@ export default function TeiosekkaiHiyouPage() {
           </p>
 
           <div className="bg-amber-500/10 border border-amber-500/20 rounded-xl p-4 mb-4">
-            <p className="text-sm font-black text-amber-200 mb-1">⚠️ 月をまたぐと上限が2回分かかる</p>
+            <p className="text-sm font-black text-amber-200 mb-1">月をまたぐと上限が2回分かかる</p>
             <p className="text-xs text-slate-200 leading-relaxed">
               高額療養費は暦の月ごとに計算されます。月末に手術をして翌月に退院すると、
               同じ一回の出産なのに「今月分の上限」と「来月分の上限」が別々にかかる。
@@ -271,7 +271,7 @@ export default function TeiosekkaiHiyouPage() {
 
         <section className="mb-10">
           <h2 className="text-lg font-black text-white mb-4 pb-2 border-b-2 border-pink-500/20">
-            🚫 保険が効かない費用のほうが読みにくい
+            保険が効かない費用のほうが読みにくい
           </h2>
           <p className="text-sm text-slate-300 leading-relaxed mb-4">
             ここまでは「思ったより負担が軽くなる」話でしたが、逆の方向もあります。
@@ -295,7 +295,7 @@ export default function TeiosekkaiHiyouPage() {
 
         <section className="mb-10">
           <h2 className="text-lg font-black text-white mb-4 pb-2 border-b-2 border-pink-500/20">
-            🛡️ 民間の医療保険はだいたい出る
+            民間の医療保険はだいたい出る
           </h2>
           <p className="text-sm text-slate-300 leading-relaxed mb-4">
             帝王切開は手術なので、医療保険に入っていれば手術給付金と入院給付金の対象になることが多いです。
@@ -311,7 +311,7 @@ export default function TeiosekkaiHiyouPage() {
 
         <section className="mb-10">
           <h2 className="text-lg font-black text-white mb-4 pb-2 border-b-2 border-pink-500/20">
-            🗓️ 産む前に片付けておけること
+            産む前に片付けておけること
           </h2>
           <p className="text-sm text-slate-300 leading-relaxed mb-4">
             帝王切開になるかどうかは、こちらでは決められません。決められるのは、
@@ -335,7 +335,7 @@ export default function TeiosekkaiHiyouPage() {
 
         <section className="mb-10">
           <h2 className="text-lg font-black text-white mb-4 pb-2 border-b-2 border-pink-500/20">
-            📅 制度が変わる話との関係
+            制度が変わる話との関係
           </h2>
           <p className="text-sm text-slate-300 leading-relaxed mb-3">
             正常分娩を保険適用にする法律は2026年5月に成立し、6月に公布されています。
@@ -361,12 +361,12 @@ export default function TeiosekkaiHiyouPage() {
           eyebrow="自分の数字で見る"
           title="出産費用シミュレーターで差引を見る"
           body="分娩の種類と産院の費用を入れると、一時金や給付を差し引いたあとに手元からいくら出ていくかが出ます。自分で調べた額を入れて、立て替えがいつ発生するかを確認するのに使っています。"
-          cta="🤰 出産費用を試算する"
+          cta="出産費用を試算する"
         />
 
         <section className="mb-10">
           <h2 className="text-lg font-black text-white mb-4 pb-2 border-b-2 border-pink-500/20">
-            ❓ よくある質問
+            よくある質問
           </h2>
           <div className="bg-slate-800 rounded-2xl border border-slate-700 px-5 divide-y divide-slate-700">
             {FAQ_ITEMS.map((f) => (
@@ -385,10 +385,10 @@ export default function TeiosekkaiHiyouPage() {
           <h2 className="text-sm font-bold text-slate-200 mb-3">関連</h2>
           <div className="space-y-2">
             {[
-              { href: "/articles/kourei-shussan-hiyou", label: "👩‍⚕️ 高齢出産で増えるお金", desc: "分娩費用は変わらない。増えるのは検査のほう" },
-              { href: "/articles/tokyo-mutsubunben-joseikin", label: "💉 東京都の無痛分娩助成（最大10万円）", desc: "産院を決める前に確認したい条件" },
-              { href: "/articles/shussan-junbi-otto", label: "🤰 夫がやる出産準備ジャーニー", desc: "妊娠判明から1歳まで、お金で先回りすること" },
-              { href: "/birth/checklist", label: "✅ 出産準備チェックリスト", desc: "予定日を入れると今週の分だけ出る" },
+              { href: "/articles/kourei-shussan-hiyou", label: "高齢出産で増えるお金", desc: "分娩費用は変わらない。増えるのは検査のほう" },
+              { href: "/articles/tokyo-mutsubunben-joseikin", label: "東京都の無痛分娩助成（最大10万円）", desc: "産院を決める前に確認したい条件" },
+              { href: "/articles/shussan-junbi-otto", label: "夫がやる出産準備ジャーニー", desc: "妊娠判明から1歳まで、お金で先回りすること" },
+              { href: "/birth/checklist", label: "出産準備チェックリスト", desc: "予定日を入れると今週の分だけ出る" },
             ].map((l) => (
               <Link
                 key={l.href}

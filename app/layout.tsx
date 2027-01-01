@@ -1,9 +1,11 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import Script from "next/script";
-import { Geist, Geist_Mono } from "next/font/google";
+import { Geist, Geist_Mono, M_PLUS_1p } from "next/font/google";
 import { GoogleAnalytics } from "@next/third-parties/google";
 import { Analytics } from "@vercel/analytics/next";
 import "./globals.css";
+import "./theme.css";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -13,6 +15,14 @@ const geistSans = Geist({
 const geistMono = Geist_Mono({
   variable: "--font-geist-mono",
   subsets: ["latin"],
+});
+
+// 端末ごとに書体が変わらないよう、日本語も指定する。容量が大きいので先読みはしない
+const jpFont = M_PLUS_1p({
+  variable: "--font-jp",
+  weight: ["400", "700", "800"],
+  preload: false,
+  display: "swap",
 });
 
 export const metadata: Metadata = {
@@ -41,6 +51,15 @@ export const metadata: Metadata = {
     google: "YJQaoLidiFiUXU1gk17pOzulSMSM8KbNYV0NnZ18uDU",
   },
 };
+
+const NAV = [
+  ["/mansion", "マンション", "マンション購入診断"],
+  ["/check", "物件", "物件診断"],
+  ["/car", "車", "車コスト診断"],
+  ["/birth", "出産", "出産費用シミュレーター"],
+  ["/child", "子育て", "子育て費用シミュレーター"],
+  ["/articles", "ノート", "30代の決断ノート"],
+];
 
 export default function RootLayout({
   children,
@@ -86,37 +105,33 @@ export default function RootLayout({
         />
       </head>
       <body
-        className={`${geistSans.variable} ${geistMono.variable} antialiased`}
+        className={`${geistSans.variable} ${geistMono.variable} ${jpFont.variable} antialiased`}
       >
         {/* グローバルナビゲーション */}
-        <nav className="sticky top-0 z-50 bg-slate-900/95 backdrop-blur border-b border-slate-700/60 shadow-sm">
-          <div className="max-w-2xl mx-auto px-4 py-2.5 flex items-center justify-between">
-            <a href="/" className="text-sm font-black text-white tracking-tight hover:text-blue-300 transition-colors">30Lab</a>
-            <div className="flex items-center gap-0.5">
-              <a href="/mansion" aria-label="マンション購入診断" className="flex items-center gap-1 px-2 sm:px-2.5 py-2 rounded-lg text-xs font-semibold text-slate-300 hover:bg-slate-700 hover:text-white transition-colors">🏠 <span className="hidden sm:inline">マンション</span></a>
-              <a href="/check" aria-label="物件診断" className="flex items-center gap-1 px-2 sm:px-2.5 py-2 rounded-lg text-xs font-semibold text-slate-300 hover:bg-slate-700 hover:text-white transition-colors">🔍 <span className="hidden sm:inline">物件診断</span></a>
-              <a href="/car" aria-label="車コスト診断" className="flex items-center gap-1 px-2 sm:px-2.5 py-2 rounded-lg text-xs font-semibold text-slate-300 hover:bg-slate-700 hover:text-white transition-colors">🚗 <span className="hidden sm:inline">車</span></a>
-              <a href="/birth" aria-label="出産費用シミュレーター" className="flex items-center gap-1 px-2 sm:px-2.5 py-2 rounded-lg text-xs font-semibold text-slate-300 hover:bg-slate-700 hover:text-white transition-colors">🤰 <span className="hidden sm:inline">出産</span></a>
-              <a href="/child" aria-label="子育て費用シミュレーター" className="flex items-center gap-1 px-2 sm:px-2.5 py-2 rounded-lg text-xs font-semibold text-slate-300 hover:bg-slate-700 hover:text-white transition-colors">👶 <span className="hidden sm:inline">子育て</span></a>
-              <a href="/articles" aria-label="30代の決断ノート" className="flex items-center gap-1 px-2 sm:px-2.5 py-2 rounded-lg text-xs font-semibold text-slate-300 hover:bg-slate-700 hover:text-white transition-colors">📝 <span className="hidden sm:inline">ノート</span></a>
+        <nav className="site-bar sticky top-0 z-50 border-b">
+          <div className="mx-auto flex max-w-2xl items-center justify-between px-4">
+            <Link href="/" className="py-3 text-lg font-extrabold">30Lab</Link>
+            <div className="flex items-center text-xs sm:text-sm">
+              {NAV.map(([href, label, name]) => (
+                <a key={href} href={href} aria-label={name} className="whitespace-nowrap px-1.5 py-3.5 underline-offset-4 hover:underline sm:px-2.5">{label}</a>
+              ))}
             </div>
           </div>
         </nav>
         {children}
         {/* フッター */}
-        <footer className="mt-16 border-t border-slate-700/60 bg-slate-900">
+        <footer className="site-bar border-t">
           <div className="max-w-2xl mx-auto px-4 py-8">
             <div className="flex flex-col sm:flex-row items-center justify-between gap-4">
-              <div className="text-sm font-black text-blue-400">30Lab</div>
-              {/* slate-500/600 は暗背景でコントラスト比が4.5:1に届かないため slate-400 にしている */}
-              <nav className="flex items-center gap-4 text-xs text-slate-400">
-                <a href="/about" className="hover:text-white transition-colors">このサイトについて</a>
-                <a href="/privacy-policy" className="hover:text-white transition-colors">プライバシーポリシー</a>
-                <a href="https://note.com/30lab" target="_blank" rel="noopener noreferrer" className="hover:text-white transition-colors">📝 note</a>
-                <a href="https://x.com/30lab_jp" target="_blank" rel="noopener noreferrer" className="hover:text-white transition-colors">𝕏 @30lab_jp</a>
+              <div className="text-sm font-bold">30Lab</div>
+              <nav className="flex items-center flex-wrap justify-center gap-4 text-xs">
+                <a href="/about" className="hover:underline underline-offset-4">このサイトについて</a>
+                <a href="/privacy-policy" className="hover:underline underline-offset-4">プライバシーポリシー</a>
+                <a href="https://note.com/30lab" target="_blank" rel="noopener noreferrer" className="hover:underline underline-offset-4">note</a>
+                <a href="https://x.com/30lab_jp" target="_blank" rel="noopener noreferrer" className="hover:underline underline-offset-4">X @30lab_jp</a>
               </nav>
             </div>
-            <p className="text-center text-xs text-slate-400 mt-4">
+            <p className="text-center text-xs mt-4">
               © 2026 30Lab. 当サイトの情報は参考目的であり、投資・購入の意思決定を保証するものではありません。
             </p>
           </div>

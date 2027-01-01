@@ -136,7 +136,7 @@ export default function NenshuMansionPricePage() {
         {/* ━━ セクション1 ━━ */}
         <section className="mb-10">
           <h2 className="text-lg font-black text-white mb-4 pb-2 border-b-2 border-blue-500/20">
-            📊 年収別・購入可能額の早見表
+            年収別・購入可能額の早見表
           </h2>
           <p className="text-sm text-slate-300 mb-4">
             下表は、金利1.0%・35年返済（元利均等）で計算した場合の<strong>マンション購入可能額の目安</strong>です。頭金ゼロのフルローン想定です。
@@ -170,7 +170,7 @@ export default function NenshuMansionPricePage() {
         {/* ━━ セクション2 ━━ */}
         <section className="mb-10">
           <h2 className="text-lg font-black text-white mb-4 pb-2 border-b-2 border-blue-500/20">
-            🧮 購入可能額の計算方法
+            購入可能額の計算方法
           </h2>
           <p className="text-sm text-slate-300 leading-relaxed mb-4">
             購入可能額は「返済比率（負担率）」から逆算して求めます。
@@ -207,7 +207,7 @@ export default function NenshuMansionPricePage() {
         {/* ━━ セクション3 ━━ */}
         <section className="mb-10">
           <h2 className="text-lg font-black text-white mb-4 pb-2 border-b-2 border-blue-500/20">
-            🏙️ 都内マンションの現実との乖離
+            都内マンションの現実との乖離
           </h2>
           <p className="text-sm text-slate-300 leading-relaxed mb-4">
             上の早見表と比べると、東京都内の新築マンション平均価格（2024年）は約<strong>9,000万円超</strong>（首都圏全体でも約7,000万円超）。年収1,000万円でも「安全圏」の5,500万円を大幅に超えます。
@@ -237,7 +237,7 @@ export default function NenshuMansionPricePage() {
         {/* ━━ セクション4 ━━ */}
         <section className="mb-10">
           <h2 className="text-lg font-black text-white mb-4 pb-2 border-b-2 border-blue-500/20">
-            ⚠️ 早見表を使う際の注意点
+            早見表を使う際の注意点
           </h2>
           <div className="space-y-3">
             {[
@@ -247,7 +247,7 @@ export default function NenshuMansionPricePage() {
               { title: "審査通過額 ≠ 適切な借入額", body: "金融機関の審査では年収の7〜8倍まで借りられることがありますが、それが「安全に返せる金額」ではありません。返済比率25%以内を目安に判断することをおすすめします。" },
             ].map((item, i) => (
               <div key={i} className="bg-slate-800 rounded-xl p-4 border border-slate-700">
-                <p className="text-sm font-bold text-slate-100 mb-1">⚠️ {item.title}</p>
+                <p className="text-sm font-bold text-slate-100 mb-1">{item.title}</p>
                 <p className="text-xs text-slate-300 leading-relaxed">{item.body}</p>
               </div>
             ))}
@@ -257,7 +257,7 @@ export default function NenshuMansionPricePage() {
         {/* ━━ 統合：返済比率 ━━ */}
         <section className="mb-10">
           <h2 className="text-lg font-black text-white mb-4 pb-2 border-b-2 border-blue-500/20">
-            📊 返済比率は何%が安全か
+            返済比率は何%が安全か
           </h2>
           <p className="text-sm text-slate-300 leading-relaxed mb-4">
             購入可能額を決める一番大事な指標が<strong className="text-white">返済比率（年収に対する年間住居費の割合）</strong>です。金融機関の審査基準と「安全に返せる水準」はまったく別物である点に注意してください。
@@ -285,7 +285,7 @@ export default function NenshuMansionPricePage() {
         {/* ━━ 統合：年収倍率 ━━ */}
         <section className="mb-10">
           <h2 className="text-lg font-black text-white mb-4 pb-2 border-b-2 border-blue-500/20">
-            📐 「年収の何倍」で考えるのは正しいか
+            「年収の何倍」で考えるのは正しいか
           </h2>
           <p className="text-sm text-slate-300 leading-relaxed mb-4">
             「マンションは年収の5倍まで」——よく聞く目安ですが、これは高金利時代の基準です。金利水準で適正倍率は大きく変わります。
@@ -321,7 +321,7 @@ export default function NenshuMansionPricePage() {
         {/* ━━ 統合：頭金 ━━ */}
         <section className="mb-10">
           <h2 className="text-lg font-black text-white mb-4 pb-2 border-b-2 border-blue-500/20">
-            💰 頭金はいくら必要か
+            頭金はいくら必要か
           </h2>
           <p className="text-sm text-slate-300 leading-relaxed mb-4">
             頭金の目安は<strong className="text-white">物件価格の10〜20%</strong>。ただしフルローンでも購入自体は可能です。重要なのは額そのものより「入れた後に手元がどうなるか」です。
@@ -342,18 +342,18 @@ export default function NenshuMansionPricePage() {
 
         {/* ━━ ツールCTA ━━ */}
         <div className="bg-gradient-to-r from-blue-600/20 to-indigo-600/20 border border-blue-500/30 rounded-2xl p-5 mb-10">
-          <p className="text-xs font-bold text-blue-300 mb-1">🏠 自分の数字で計算する</p>
+          <p className="text-xs font-bold text-blue-300 mb-1">自分の数字で計算する</p>
           <p className="text-sm font-black text-white mb-2">無料診断で安全購入価格を3分で算出</p>
           <p className="text-xs text-slate-400 mb-3">年収・頭金・金利・管理費を入れるだけ。返済比率まで自動計算し、無理なく買える価格帯を提示します。</p>
           <Link href="/mansion" className="inline-flex items-center justify-center bg-blue-600 hover:bg-blue-500 text-white font-extrabold text-sm px-6 py-3 rounded-xl transition-colors">
-            🏠 安全購入価格を診断する →
+            安全購入価格を診断する →
           </Link>
         </div>
 
         {/* ━━ FAQ ━━ */}
         <section className="mb-10">
           <h2 className="text-lg font-black text-white mb-4 pb-2 border-b-2 border-blue-500/20">
-            ❓ よくある質問
+            よくある質問
           </h2>
           <div className="space-y-3">
             {FAQ_ITEMS.map((item, i) => (
@@ -369,7 +369,7 @@ export default function NenshuMansionPricePage() {
         <div className="mt-12 border-t border-slate-700 pt-8">
           <div className="flex items-start gap-4 bg-slate-800 rounded-2xl p-5">
             <div className="w-12 h-12 rounded-full bg-blue-500/20 flex items-center justify-center text-xl flex-shrink-0">
-              🏠
+              
             </div>
             <div className="flex-1">
               <p className="font-bold text-white text-sm">たろう｜都内マンション研究中</p>
@@ -409,15 +409,12 @@ export default function NenshuMansionPricePage() {
           <h2 className="text-sm font-bold text-slate-200 mb-3">関連記事</h2>
           <div className="space-y-2">
             <Link href="/articles/mansion-kounyu-checklist" className="flex items-center gap-3 bg-slate-800 rounded-xl p-3 border border-slate-700 hover:border-blue-500/40 transition-colors group">
-              <span className="text-xl">✅</span>
               <span className="text-sm text-slate-200 group-hover:text-blue-400">マンション購入チェックリスト｜契約前に確認すべき15項目</span>
             </Link>
             <Link href="/articles/tokyo-23ku-shisan-kachi-ranking" className="flex items-center gap-3 bg-slate-800 rounded-xl p-3 border border-slate-700 hover:border-blue-500/40 transition-colors group">
-              <span className="text-xl">🗺️</span>
               <span className="text-sm text-slate-200 group-hover:text-blue-400">東京23区 マンション資産価値ランキング2026</span>
             </Link>
             <Link href="/articles/jutaku-loan-shinsa-ochita" className="flex items-center gap-3 bg-slate-800 rounded-xl p-3 border border-slate-700 hover:border-blue-500/40 transition-colors group">
-              <span className="text-xl">🔎</span>
               <span className="text-sm text-slate-200 group-hover:text-blue-400">住宅ローン審査の完全ガイド｜年収基準・落ちる原因・収入合算</span>
             </Link>
           </div>

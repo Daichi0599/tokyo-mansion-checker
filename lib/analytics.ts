@@ -23,9 +23,12 @@ export type ContentBridgeSource =
 export type ContentBridgeDestination = "car" | "mansion" | "loan" | "plan" | "birth";
 
 type PlanEventMap = {
+  /** トップの費用一覧に触ったか。選んだ内容は送らない */
+  event_cost_change: { event: "home" | "birth" | "car" };
+  event_cost_detail: { event: "home" | "birth" | "car" };
   plan_start: {
     entry_intent: EntryIntent;
-    source: "direct" | "shared_household_article" | "loan" | "home_car" | "leave_loan";
+    source: "direct" | "shared_household_article" | "loan" | "home_car" | "leave_loan" | "top_costs";
   };
   plan_step_view: { step: number; step_key: "household" | "housing" | "family" | "car"; total_steps: number; entry_intent: EntryIntent };
   plan_step_complete: { step: number; entry_intent: EntryIntent };

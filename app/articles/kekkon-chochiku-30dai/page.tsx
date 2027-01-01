@@ -67,7 +67,7 @@ export default function KekkonChochiku30daiPage() {
         {/* ━━ セクション1 ━━ */}
         <section className="mb-10">
           <h2 className="text-lg font-black text-white mb-4 pb-2 border-b-2 border-blue-500/20">
-            💒 結婚にかかる費用の内訳
+            結婚にかかる費用の内訳
           </h2>
           <p className="text-sm text-slate-300 leading-relaxed mb-4">
             結婚関連の費用は「挙式・披露宴」「新生活準備」「新婚旅行」の3つに大きく分かれます。
@@ -92,7 +92,7 @@ export default function KekkonChochiku30daiPage() {
           </div>
 
           <div className="bg-blue-500/10 rounded-xl border border-blue-500/20 p-4 text-sm text-slate-300">
-            <p className="font-bold text-blue-300 mb-2">💡 ポイント：総額と自己負担額は別物</p>
+            <p className="font-bold text-blue-300 mb-2">ポイント：総額と自己負担額は別物</p>
             <p className="leading-relaxed">
               挙式総額は約300万円でも、ご祝儀や両家からの援助を差し引いた<strong className="text-white">自己負担は150〜160万円程度</strong>に収まるケースが多くなっています。「総額」だけを見て貯金計画を立てると、必要以上に身構えてしまうので注意が必要です。
             </p>
@@ -102,7 +102,7 @@ export default function KekkonChochiku30daiPage() {
         {/* ━━ セクション2 ━━ */}
         <section className="mb-10">
           <h2 className="text-lg font-black text-white mb-4 pb-2 border-b-2 border-blue-500/20">
-            💰 30代の貯蓄額、実際どのくらい？
+            30代の貯蓄額、実際どのくらい？
           </h2>
           <p className="text-sm text-slate-300 leading-relaxed mb-4">
             J-FLEC（金融広報中央委員会）の家計の金融行動に関する世論調査（2025年）をもとにした、30代の金融資産額の目安です。
@@ -147,7 +147,7 @@ export default function KekkonChochiku30daiPage() {
         {/* ━━ セクション3 ━━ */}
         <section className="mb-10">
           <h2 className="text-lg font-black text-white mb-4 pb-2 border-b-2 border-blue-500/20">
-            📈 結婚後、住宅資金はどう貯める？
+            結婚後、住宅資金はどう貯める？
           </h2>
           <p className="text-sm text-slate-300 leading-relaxed mb-4">
             結婚費用を払い終えたあと、次に意識したいのが将来の住宅資金です。毎月の貯蓄額別に、5年後・10年後の到達額を試算しました（住宅購入の頭金づくりを想定）。
@@ -173,7 +173,7 @@ export default function KekkonChochiku30daiPage() {
         {/* ━━ セクション4 まとめ ━━ */}
         <section className="mb-10">
           <h2 className="text-lg font-black text-white mb-4 pb-2 border-b-2 border-blue-500/20">
-            📌 まとめ：比べるより、次の一歩を数字にする
+            まとめ：比べるより、次の一歩を数字にする
           </h2>
           <div className="bg-blue-500/10 rounded-xl border border-blue-500/30 p-5 space-y-3 text-sm text-slate-300 leading-relaxed">
             <p>
@@ -203,7 +203,7 @@ export default function KekkonChochiku30daiPage() {
         {/* 著者情報 */}
         <div className="mt-12 border-t border-slate-700 pt-8">
           <div className="flex items-start gap-4 bg-slate-800 rounded-2xl p-5">
-            <div className="w-12 h-12 rounded-full bg-blue-500/20 flex items-center justify-center text-xl flex-shrink-0">🏠</div>
+            <div className="w-12 h-12 rounded-full bg-blue-500/20 flex items-center justify-center text-xl flex-shrink-0"></div>
             <div className="flex-1">
               <p className="font-bold text-white text-sm">たろう｜都内マンション研究中</p>
               <p className="text-xs text-slate-400 mt-0.5">大企業勤務・アラサー・東京都在住</p>
@@ -228,15 +228,12 @@ export default function KekkonChochiku30daiPage() {
           <h2 className="text-sm font-bold text-slate-200 mb-3">関連記事</h2>
           <div className="space-y-2">
             <Link href="/articles/nenshu-mansion-price" className="flex items-center gap-3 bg-slate-800 rounded-xl p-3 border border-slate-700 hover:border-blue-500/40 transition-colors group">
-              <span className="text-xl">💰</span>
               <span className="text-sm text-slate-200 group-hover:text-blue-400">年収別マンション購入可能額の目安【早見表付き】</span>
             </Link>
             <Link href="/articles/tomobataraki-jutaku-loan" className="flex items-center gap-3 bg-slate-800 rounded-xl p-3 border border-slate-700 hover:border-blue-500/40 transition-colors group">
-              <span className="text-xl">💑</span>
               <span className="text-sm text-slate-200 group-hover:text-blue-400">共働き夫婦の住宅ローン｜世帯年収別の購入可能額</span>
             </Link>
             <Link href="/articles/chintai-vs-kounyu" className="flex items-center gap-3 bg-slate-800 rounded-xl p-3 border border-slate-700 hover:border-blue-500/40 transition-colors group">
-              <span className="text-xl">🏠</span>
               <span className="text-sm text-slate-200 group-hover:text-blue-400">賃貸 vs 購入、結局どっちが得？</span>
             </Link>
           </div>

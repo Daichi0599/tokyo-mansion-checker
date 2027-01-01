@@ -51,9 +51,6 @@ export default function CheckPage() {
 
         {/* ヒーロー */}
         <header className="text-center space-y-3">
-          <span className="inline-flex items-center gap-1.5 bg-blue-500/15 text-blue-300 text-xs font-bold px-3 py-1.5 rounded-full border border-blue-500/20">
-            🔍 Step 2 — 物件を評価する
-          </span>
           <h1 className="text-2xl sm:text-3xl font-extrabold text-white leading-tight">
             気になる物件を<br className="sm:hidden" />すぐ診断
           </h1>
@@ -66,7 +63,7 @@ export default function CheckPage() {
         {/* Step 1 誘導バナー */}
         <div className="rounded-xl border border-blue-500/30 bg-blue-500/10 px-4 py-3 flex items-center justify-between gap-3">
           <div>
-            <p className="text-xs font-bold text-blue-300">💡 Step 1 を先にやると精度UP</p>
+            <p className="text-xs font-bold text-blue-300">Step 1 を先にやると精度UP</p>
             <p className="text-xs text-slate-400 mt-0.5">
               自分の安全購入価格を診断すると、予算シグナルが自動で連携されます
             </p>

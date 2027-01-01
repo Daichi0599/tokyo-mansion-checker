@@ -109,21 +109,21 @@ export default function WealthChart({ points, comparisonPoints }: Props) {
               y1={yAt(v)}
               x2={WIDTH - PAD_RIGHT}
               y2={yAt(v)}
-              stroke="#334155"
+              stroke="#d8e1e6"
               strokeWidth={1}
               strokeDasharray={v === 0 ? undefined : "3 3"}
             />
           ))}
 
-          {yMin < 0 && <line x1={PAD_LEFT} y1={zeroY} x2={WIDTH - PAD_RIGHT} y2={zeroY} stroke="#f87171" strokeWidth={1} />}
+          {yMin < 0 && <line x1={PAD_LEFT} y1={zeroY} x2={WIDTH - PAD_RIGHT} y2={zeroY} stroke="#ab372d" strokeWidth={1} />}
 
-          <polygon points={cashArea} fill="#6366f1" fillOpacity={0.35} />
-          <polygon points={investmentArea} fill="#10b981" fillOpacity={0.35} />
+          <polygon points={cashArea} fill="#9dbfd4" fillOpacity={0.35} />
+          <polygon points={investmentArea} fill="#3b749b" fillOpacity={0.35} />
 
-          <polyline points={cashLine} fill="none" stroke="#818cf8" strokeWidth={2} />
-          <polyline points={totalLine} fill="none" stroke="#34d399" strokeWidth={2} />
+          <polyline points={cashLine} fill="none" stroke="#7fa9c3" strokeWidth={2} />
+          <polyline points={totalLine} fill="none" stroke="#3b749b" strokeWidth={2} />
           {comparisonLine && (
-            <polyline points={comparisonLine} fill="none" stroke="#cbd5e1" strokeWidth={2} strokeDasharray="5 3" />
+            <polyline points={comparisonLine} fill="none" stroke="#58636a" strokeWidth={2} strokeDasharray="5 3" />
           )}
 
           {birthPoints.map((p) => (
@@ -133,7 +133,7 @@ export default function WealthChart({ points, comparisonPoints }: Props) {
               y1={PAD_TOP}
               x2={xAt(p.year)}
               y2={HEIGHT - PAD_BOTTOM}
-              stroke="#fbbf24"
+              stroke="#8a5800"
               strokeWidth={1}
               strokeDasharray="2 2"
             />
@@ -145,14 +145,14 @@ export default function WealthChart({ points, comparisonPoints }: Props) {
               y1={PAD_TOP}
               x2={xAt(p.year)}
               y2={HEIGHT - PAD_BOTTOM}
-              stroke="#38bdf8"
+              stroke="#1f4a66"
               strokeWidth={1}
               strokeDasharray="2 2"
             />
           ))}
 
           {xTickIndexes.map((i) => (
-            <circle key={`dot-${i}`} cx={xAt(i)} cy={yAt(points[i].totalAssets)} r={3} fill="#34d399" />
+            <circle key={`dot-${i}`} cx={xAt(i)} cy={yAt(points[i].totalAssets)} r={3} fill="#3b749b" />
           ))}
 
           {hovered && (
@@ -162,13 +162,13 @@ export default function WealthChart({ points, comparisonPoints }: Props) {
                 y1={PAD_TOP}
                 x2={xAt(hoverIndex as number)}
                 y2={HEIGHT - PAD_BOTTOM}
-                stroke="#e2e8f0"
+                stroke="#1b2328"
                 strokeWidth={1}
               />
-              <circle cx={xAt(hoverIndex as number)} cy={yAt(hovered.totalAssets)} r={4} fill="#34d399" stroke="#0f172a" strokeWidth={1.5} />
-              <circle cx={xAt(hoverIndex as number)} cy={yAt(hovered.cashSavings)} r={4} fill="#818cf8" stroke="#0f172a" strokeWidth={1.5} />
+              <circle cx={xAt(hoverIndex as number)} cy={yAt(hovered.totalAssets)} r={4} fill="#3b749b" stroke="#ffffff" strokeWidth={1.5} />
+              <circle cx={xAt(hoverIndex as number)} cy={yAt(hovered.cashSavings)} r={4} fill="#7fa9c3" stroke="#ffffff" strokeWidth={1.5} />
               {hoveredComparison && (
-                <circle cx={xAt(hoverIndex as number)} cy={yAt(hoveredComparison.totalAssets)} r={4} fill="#cbd5e1" stroke="#0f172a" strokeWidth={1.5} />
+                <circle cx={xAt(hoverIndex as number)} cy={yAt(hoveredComparison.totalAssets)} r={4} fill="#58636a" stroke="#ffffff" strokeWidth={1.5} />
               )}
             </>
           )}
@@ -246,11 +246,11 @@ export default function WealthChart({ points, comparisonPoints }: Props) {
 
       <div className="flex flex-wrap gap-x-4 gap-y-1 text-xs text-slate-400">
         <span className="inline-flex items-center gap-1.5">
-          <span className="inline-block w-2.5 h-2.5 rounded-sm bg-indigo-400" />
+          <span className="inline-block w-2.5 h-2.5 rounded-sm bg-[#9dbfd4]" />
           現金・預金
         </span>
         <span className="inline-flex items-center gap-1.5">
-          <span className="inline-block w-2.5 h-2.5 rounded-sm bg-emerald-400" />
+          <span className="inline-block w-2.5 h-2.5 rounded-sm bg-[#3b749b]" />
           投資元本（NISA・株など、運用リターンは含まず）
         </span>
         {birthPoints.length > 0 && (
@@ -261,7 +261,7 @@ export default function WealthChart({ points, comparisonPoints }: Props) {
         )}
         {purchasePoints.length > 0 && (
           <span className="inline-flex items-center gap-1.5">
-            <span className="inline-block w-2.5 h-2.5 rounded-sm bg-sky-400" />
+            <span className="inline-block w-2.5 h-2.5 rounded-sm bg-[#1f4a66]" />
             住宅購入のタイミング
           </span>
         )}

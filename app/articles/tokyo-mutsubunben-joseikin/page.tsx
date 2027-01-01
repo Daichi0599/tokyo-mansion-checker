@@ -151,7 +151,7 @@ export default function TokyoMutsubunbenJoseikinPage() {
 
         <section className="mb-10">
           <h2 className="text-lg font-black text-white mb-4 pb-2 border-b-2 border-pink-500/20">
-            ✅ 使うための条件
+            使うための条件
           </h2>
           <div className="space-y-3">
             {CONDITIONS.map((c) => (
@@ -165,7 +165,7 @@ export default function TokyoMutsubunbenJoseikinPage() {
 
         <section className="mb-10">
           <h2 className="text-lg font-black text-white mb-4 pb-2 border-b-2 border-pink-500/20">
-            🗓️ お金が動く順番
+            お金が動く順番
           </h2>
           <ol className="space-y-3">
             {FLOW.map((f, i) => (
@@ -188,7 +188,7 @@ export default function TokyoMutsubunbenJoseikinPage() {
 
         <section className="mb-10">
           <h2 className="text-lg font-black text-white mb-4 pb-2 border-b-2 border-pink-500/20">
-            📈 一時金「75万円」の話との関係
+            一時金「75万円」の話との関係
           </h2>
           <p className="text-sm text-slate-300 leading-relaxed mb-3">
             出産費用の話題では、出産育児一時金が50万円から75万円になる、という見出しを見かけます。確認できたのは、
@@ -215,7 +215,7 @@ export default function TokyoMutsubunbenJoseikinPage() {
               href="/birth"
               className="inline-block bg-pink-600 hover:bg-pink-500 text-white font-bold text-sm px-5 py-3 rounded-xl transition-colors"
             >
-              🤰 出産費用を試算する →
+              出産費用を試算する →
             </Link>
             <a
               href={OFFICIAL_URL}
@@ -230,7 +230,7 @@ export default function TokyoMutsubunbenJoseikinPage() {
 
         <section className="mb-10">
           <h2 className="text-lg font-black text-white mb-4 pb-2 border-b-2 border-pink-500/20">
-            ❓ よくある質問
+            よくある質問
           </h2>
           <div className="bg-slate-800 rounded-2xl border border-slate-700 px-5 divide-y divide-slate-700">
             {FAQ_ITEMS.map((f) => (
@@ -249,11 +249,11 @@ export default function TokyoMutsubunbenJoseikinPage() {
           <h2 className="text-sm font-bold text-slate-200 mb-3">関連</h2>
           <div className="space-y-2">
             {[
-              { href: "/articles/teiosekkai-hiyou", label: "🏥 帝王切開になったら費用はいくらか", desc: "保険が効く部分と効かない部分" },
-              { href: "/articles/kourei-shussan-hiyou", label: "👩‍⚕️ 高齢出産で増えるお金", desc: "分娩費用は変わらない。増えるのは検査のほう" },
-              { href: "/articles/shussan-junbi-otto", label: "🤰 夫がやる出産準備ジャーニー", desc: "妊娠判明から1歳まで、お金で先回りすること" },
-              { href: "/birth", label: "🤰 出産費用シミュレーター", desc: "給付まで差し引いた収支を試算" },
-              { href: "/birth/checklist", label: "✅ 出産準備チェックリスト", desc: "予定日を入れると今週の分だけ出る" },
+              { href: "/articles/teiosekkai-hiyou", label: "帝王切開になったら費用はいくらか", desc: "保険が効く部分と効かない部分" },
+              { href: "/articles/kourei-shussan-hiyou", label: "高齢出産で増えるお金", desc: "分娩費用は変わらない。増えるのは検査のほう" },
+              { href: "/articles/shussan-junbi-otto", label: "夫がやる出産準備ジャーニー", desc: "妊娠判明から1歳まで、お金で先回りすること" },
+              { href: "/birth", label: "出産費用シミュレーター", desc: "給付まで差し引いた収支を試算" },
+              { href: "/birth/checklist", label: "出産準備チェックリスト", desc: "予定日を入れると今週の分だけ出る" },
             ].map((l) => (
               <Link
                 key={l.href}

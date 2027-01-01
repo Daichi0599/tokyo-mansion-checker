@@ -59,7 +59,7 @@ export default function AboutPage() {
               <div className="bg-slate-800 rounded-xl border border-slate-700 p-5">
                 <div className="flex items-start gap-4">
                   <div className="w-14 h-14 rounded-full bg-blue-500/20 flex items-center justify-center text-2xl flex-shrink-0">
-                    🏠
+                    
                   </div>
                   <div>
                     <p className="font-bold text-white text-base">たろう（運営者）</p>
@@ -89,42 +89,36 @@ export default function AboutPage() {
               <h2 className="text-lg font-bold text-white mb-3">置いてある道具</h2>
               <ul className="space-y-3">
                 <li className="flex items-start gap-3">
-                  <span className="text-xl">🏠</span>
                   <div>
                     <Link href="/mansion" className="font-semibold text-blue-400 hover:underline">マンション購入診断</Link>
                     <p className="text-sm text-slate-300">年収・頭金・金利から「無理なく買える価格」を出す。年収倍率の上限と、金利が上がったときの返済額も一緒に見る。</p>
                   </div>
                 </li>
                 <li className="flex items-start gap-3">
-                  <span className="text-xl">🔍</span>
                   <div>
                     <Link href="/check" className="font-semibold text-blue-400 hover:underline">物件診断</Link>
                     <p className="text-sm text-slate-300">気になっている物件の坪単価・管理費・修繕積立金が相場から外れていないかを見る。最大5件まで並べて比較。</p>
                   </div>
                 </li>
                 <li className="flex items-start gap-3">
-                  <span className="text-xl">🚗</span>
                   <div>
                     <Link href="/car" className="font-semibold text-blue-400 hover:underline">車コスト診断</Link>
                     <p className="text-sm text-slate-300">購入・ローン・カーシェア・リースを10年の総額で比べる。都内は駐車場代が効くので、そこを込みで計算する。</p>
                   </div>
                 </li>
                 <li className="flex items-start gap-3">
-                  <span className="text-xl">🤰</span>
                   <div>
                     <Link href="/birth" className="font-semibold text-blue-400 hover:underline">出産費用シミュレーター</Link>
                     <p className="text-sm text-slate-300">無痛分娩を含めた総額から、一時金や給付を引いた「実際に自分が払う額」を出す。</p>
                   </div>
                 </li>
                 <li className="flex items-start gap-3">
-                  <span className="text-xl">✅</span>
                   <div>
                     <Link href="/birth/checklist" className="font-semibold text-blue-400 hover:underline">出産準備チェックリスト</Link>
                     <p className="text-sm text-slate-300">予定日を入れると、いまの週で必要なものだけが出る。夫が手を動かす分だけに絞ることもできる。</p>
                   </div>
                 </li>
                 <li className="flex items-start gap-3">
-                  <span className="text-xl">👶</span>
                   <div>
                     <Link href="/child" className="font-semibold text-blue-400 hover:underline">子育て費用試算</Link>
                     <p className="text-sm text-slate-300">0歳〜22歳を進路別に試算。中学受験や、018サポートのような「もらえる側」も入れて計算する。</p>

@@ -170,7 +170,7 @@ export default function JonanDaitaiAreaPage() {
         {/* ━━ 比較表 ━━ */}
         <section className="mb-10">
           <h2 className="text-lg font-black text-white mb-4 pb-2 border-b-2 border-blue-500/20">
-            🗺️ 城南の代替候補5エリア 比較表
+            城南の代替候補5エリア 比較表
           </h2>
           <div className="overflow-x-auto rounded-xl border border-slate-700 mb-3">
             <table className="w-full text-sm">
@@ -207,7 +207,7 @@ export default function JonanDaitaiAreaPage() {
         {/* ━━ 各エリア解説 ━━ */}
         <section className="mb-10">
           <h2 className="text-lg font-black text-white mb-4 pb-2 border-b-2 border-blue-500/20">
-            📍 各エリアの特徴と向き・不向き
+            各エリアの特徴と向き・不向き
           </h2>
           <div className="space-y-4">
             {CANDIDATES.map((c) => (
@@ -216,7 +216,7 @@ export default function JonanDaitaiAreaPage() {
                   <p className="text-sm font-bold text-white">{c.name}</p>
                   <span className="text-xs text-slate-400 shrink-0">{c.area}</span>
                 </div>
-                <p className="text-xs text-blue-300 mb-2">💴 {c.priceNote}</p>
+                <p className="text-xs text-blue-300 mb-2">{c.priceNote}</p>
                 <p className="text-xs text-slate-300 leading-relaxed mb-1">
                   <span className="text-emerald-400 font-bold">◎ 強み：</span>{c.pro}
                 </p>
@@ -238,15 +238,15 @@ export default function JonanDaitaiAreaPage() {
 
         {/* ━━ 診断ツールCTA ━━ */}
         <div className="bg-gradient-to-r from-blue-600/20 to-indigo-600/20 border border-blue-500/30 rounded-2xl p-5 mb-10">
-          <p className="text-xs font-bold text-blue-300 mb-1">🏠 候補が見えたら、次は「自分に買える価格」を確認</p>
+          <p className="text-xs font-bold text-blue-300 mb-1">候補が見えたら、次は「自分に買える価格」を確認</p>
           <p className="text-sm font-black text-white mb-2">無料診断で安全購入価格 → どのエリアが射程内かわかる</p>
           <p className="text-xs text-slate-400 mb-3">年収・頭金を入れるだけで「無理なく買える価格」を算出。代替エリアのどこが現実的かを数字で判断できます。</p>
           <div className="flex flex-col sm:flex-row gap-2">
             <Link href="/mansion" className="flex-1 inline-flex items-center justify-center bg-blue-600 hover:bg-blue-500 text-white font-extrabold text-sm px-4 py-3 rounded-xl transition-colors">
-              🏠 安全購入価格を診断する →
+              安全購入価格を診断する →
             </Link>
             <Link href="/check" className="flex-1 inline-flex items-center justify-center bg-slate-700 hover:bg-slate-600 text-slate-200 font-bold text-sm px-4 py-3 rounded-xl border border-slate-600 transition-colors">
-              🔍 気になる物件を診断する
+              気になる物件を診断する
             </Link>
           </div>
         </div>
@@ -254,7 +254,7 @@ export default function JonanDaitaiAreaPage() {
         {/* ━━ 選び方の結論 ━━ */}
         <section className="mb-10">
           <h2 className="text-lg font-black text-white mb-4 pb-2 border-b-2 border-blue-500/20">
-            ✅ 何を優先するかで「正解」は変わる
+            何を優先するかで「正解」は変わる
           </h2>
           <div className="space-y-3">
             {[
@@ -278,7 +278,7 @@ export default function JonanDaitaiAreaPage() {
         {/* ━━ FAQ ━━ */}
         <section className="mb-10">
           <h2 className="text-lg font-black text-white mb-4 pb-2 border-b-2 border-blue-500/20">
-            ❓ よくある質問
+            よくある質問
           </h2>
           <div className="space-y-3">
             {FAQ_ITEMS.map((item, i) => (
@@ -293,7 +293,7 @@ export default function JonanDaitaiAreaPage() {
         {/* 著者情報 */}
         <div className="mt-12 border-t border-slate-700 pt-8">
           <div className="flex items-start gap-4 bg-slate-800 rounded-2xl p-5">
-            <div className="w-12 h-12 rounded-full bg-blue-500/20 flex items-center justify-center text-xl flex-shrink-0">🏠</div>
+            <div className="w-12 h-12 rounded-full bg-blue-500/20 flex items-center justify-center text-xl flex-shrink-0"></div>
             <div className="flex-1">
               <p className="font-bold text-white text-sm">たろう｜都内マンション研究中</p>
               <p className="text-xs text-slate-400 mt-0.5">大企業勤務・アラサー・東京都在住</p>
@@ -318,15 +318,12 @@ export default function JonanDaitaiAreaPage() {
           <h2 className="text-sm font-bold text-slate-200 mb-3">関連記事</h2>
           <div className="space-y-2">
             <Link href="/articles/jonan-mansion-takakute-kaenai" className="flex items-center gap-3 bg-slate-800 rounded-xl p-3 border border-slate-700 hover:border-blue-500/40 transition-colors group">
-              <span className="text-xl">🏙️</span>
               <span className="text-sm text-slate-200 group-hover:text-blue-400">城南エリアのマンションが高くて買えない人へ</span>
             </Link>
             <Link href="/articles/tokyo-23ku-shisan-kachi-ranking" className="flex items-center gap-3 bg-slate-800 rounded-xl p-3 border border-slate-700 hover:border-blue-500/40 transition-colors group">
-              <span className="text-xl">🗺️</span>
               <span className="text-sm text-slate-200 group-hover:text-blue-400">東京23区 マンション資産価値ランキング2026</span>
             </Link>
             <Link href="/articles/mansion-baibai-shisan-kachi" className="flex items-center gap-3 bg-slate-800 rounded-xl p-3 border border-slate-700 hover:border-blue-500/40 transition-colors group">
-              <span className="text-xl">📈</span>
               <span className="text-sm text-slate-200 group-hover:text-blue-400">資産価値が落ちにくいマンションの条件とは？</span>
             </Link>
           </div>

@@ -18,7 +18,8 @@ export interface ScenarioSnapshot {
   monthlyExpenses: number;
   monthlyBalance: number;
   status: ScenarioStatus;
-  majorCosts: Array<{ label: string; amount: number }>;
+  /** 支出の全費目。合計は monthlyExpenses と一致する */
+  costs: Array<{ label: string; amount: number }>;
   notes: string[];
 }
 
@@ -28,10 +29,6 @@ function judgeStatus(monthlyBalance: number, monthlyIncome: number): ScenarioSta
   if (monthlyBalance < 0) return "deficit";
   if (monthlyIncome > 0 && monthlyBalance >= monthlyIncome * 0.1) return "comfortable";
   return "tight";
-}
-
-function topCosts(entries: Array<{ label: string; amount: number }>, n = 3) {
-  return [...entries].sort((a, b) => b.amount - a.amount).slice(0, n);
 }
 
 /**
@@ -88,7 +85,7 @@ function buildCurrentScenario(profile: LifeProfile): ScenarioSnapshot {
     monthlyExpenses: Math.round(expenses * 10) / 10,
     monthlyBalance: Math.round(balance * 10) / 10,
     status: judgeStatus(balance, income),
-    majorCosts: topCosts(costs),
+    costs,
     notes: [],
   };
 }
@@ -117,7 +114,7 @@ function buildAfterPurchaseScenario(profile: LifeProfile): ScenarioSnapshot {
     monthlyExpenses: Math.round(expenses * 10) / 10,
     monthlyBalance: Math.round(balance * 10) / 10,
     status: judgeStatus(balance, income),
-    majorCosts: topCosts(costs),
+    costs,
     notes:
       profile.housing.intent === "none"
         ? ["住宅購入の予定はまだ選択されていません。仮に targetPrice で購入した場合の試算です。"]
@@ -174,7 +171,7 @@ function buildParentalLeaveScenario(profile: LifeProfile): ScenarioSnapshot {
     monthlyExpenses: Math.round(expenses * 10) / 10,
     monthlyBalance: Math.round(balance * 10) / 10,
     status: judgeStatus(balance, income),
-    majorCosts: topCosts(costs),
+    costs,
     notes,
   };
 }
@@ -207,7 +204,7 @@ function buildEducationPeakScenario(profile: LifeProfile): ScenarioSnapshot {
     monthlyExpenses: Math.round(expenses * 10) / 10,
     monthlyBalance: Math.round(balance * 10) / 10,
     status: judgeStatus(balance, income),
-    majorCosts: topCosts(costs),
+    costs,
     notes: profile.family.children === 0 ? ["子どもの人数が0のため、教育費シナリオは参考値です。"] : [],
   };
 }
@@ -241,7 +238,7 @@ function buildRateRiseScenario(profile: LifeProfile): ScenarioSnapshot {
     monthlyExpenses: Math.round(expenses * 10) / 10,
     monthlyBalance: Math.round(balance * 10) / 10,
     status: judgeStatus(balance, income),
-    majorCosts: topCosts(costs),
+    costs,
     notes: [`金利が現在より${RATE_RISE_STEP}ポイント上がった場合の試算です。返済額は月${diff >= 0 ? "+" : ""}${diff}万円変わります。`],
   };
 }

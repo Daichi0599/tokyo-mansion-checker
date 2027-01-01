@@ -5,8 +5,8 @@ import PropertyDiagnosis   from "@/components/PropertyDiagnosis";
 import TsuboPriceComparison from "@/components/TsuboPriceComparison";
 
 const TABS = [
-  { id: "single",  label: "単体診断", icon: "🔍" },
-  { id: "compare", label: "物件比較", icon: "🏢" },
+  { id: "single",  label: "単体診断", icon: "" },
+  { id: "compare", label: "物件比較", icon: "" },
 ] as const;
 
 type TabId = (typeof TABS)[number]["id"];

@@ -164,8 +164,9 @@ export function calculateCosts(input: ChildInput): ChildResult {
 
   const birth = calcBirth(input);
 
+  // 都内の認可保育園は2025年9月から0〜2歳の第1子も無償（所得制限なし）。認可外は補助を引く前の額
   // 0〜5歳：保育料（0〜2歳）＋ベビー用品。3〜5歳は幼保無償化で副食費等の実費のみ
-  const nurseryCost = (nursery === "hoiku_public" ? 4 : 7) * 36;
+  const nurseryCost = (nursery === "hoiku_public" ? 0 : 7) * 36;
   const babyGoods = 50;
   const phase0to5 = nurseryCost + babyGoods + 0.5 * 36;
 

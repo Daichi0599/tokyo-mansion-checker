@@ -20,6 +20,16 @@ export interface CostResult {
   icon: string;
 }
 
+/** 車を持つときの初期費用と、駐車場を除く毎月の費用（円） */
+export const OWNERSHIP = {
+  used: { initial: 1500000, insurance: 8000, tax: 3000, gas: 8000, maintenance: 16000 },
+  new: { initial: 3500000, insurance: 10000, tax: 3500, gas: 8000, maintenance: 13000 },
+} as const;
+
+function monthlyUpkeep({ insurance, tax, gas, maintenance }: (typeof OWNERSHIP)[keyof typeof OWNERSHIP]): number {
+  return insurance + tax + gas + maintenance;
+}
+
 export function calculate(inputs: CarInputs): CostResult[] {
   const { usageDaysPerMonth, hoursPerUse, parkingFeeMan } = inputs;
   const parkingFeeYen = parkingFeeMan * 10000;
@@ -27,12 +37,12 @@ export function calculate(inputs: CarInputs): CostResult[] {
   const carshareMonthly = usageDaysPerMonth * hoursPerUse * 1500 + usageDaysPerMonth * 500;
   const carshareTotal = carshareMonthly * 120;
 
-  const usedInitial = 1500000;
-  const usedMonthly = parkingFeeYen + 8000 + 3000 + 8000 + 16000;
+  const usedInitial = OWNERSHIP.used.initial;
+  const usedMonthly = parkingFeeYen + monthlyUpkeep(OWNERSHIP.used);
   const usedTotal = usedInitial + usedMonthly * 120;
 
-  const newInitial = 3500000;
-  const newMonthly = parkingFeeYen + 10000 + 3500 + 8000 + 13000;
+  const newInitial = OWNERSHIP.new.initial;
+  const newMonthly = parkingFeeYen + monthlyUpkeep(OWNERSHIP.new);
   const newTotal = newInitial + newMonthly * 120;
 
   const totals = [carshareTotal, usedTotal, newTotal];
@@ -46,7 +56,7 @@ export function calculate(inputs: CarInputs): CostResult[] {
       isRecommended: carshareTotal === minTotal,
       colorClass: "border-blue-500/40 bg-blue-500/10",
       badgeBg: "bg-blue-600",
-      icon: "🔑",
+      icon: "",
     },
     {
       label: "中古車購入",
@@ -55,7 +65,7 @@ export function calculate(inputs: CarInputs): CostResult[] {
       isRecommended: usedTotal === minTotal,
       colorClass: "border-emerald-500/40 bg-emerald-500/10",
       badgeBg: "bg-emerald-600",
-      icon: "🚗",
+      icon: "",
     },
     {
       label: "新車購入",
@@ -64,7 +74,7 @@ export function calculate(inputs: CarInputs): CostResult[] {
       isRecommended: newTotal === minTotal,
       colorClass: "border-amber-500/40 bg-amber-500/10",
       badgeBg: "bg-amber-500",
-      icon: "✨",
+      icon: "",
     },
   ];
 }

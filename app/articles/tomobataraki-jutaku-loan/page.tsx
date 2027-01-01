@@ -80,7 +80,7 @@ export default function TomobatarakiJutakuLoanPage() {
         {/* ━━ セクション1 ━━ */}
         <section className="mb-10">
           <h2 className="text-lg font-black text-white mb-4 pb-2 border-b-2 border-blue-500/20">
-            💑 共働きで住宅ローンを組む3つの方法
+            共働きで住宅ローンを組む3つの方法
           </h2>
           <div className="space-y-3 mb-4">
             {[
@@ -109,8 +109,8 @@ export default function TomobatarakiJutakuLoanPage() {
               <div key={i} className={`rounded-xl p-4 border ${item.bg}`}>
                 <p className="text-sm font-black text-white mb-1">{item.title}</p>
                 <p className="text-xs text-slate-300 mb-2">{item.desc}</p>
-                <p className="text-xs text-emerald-400 mb-1">✅ メリット：{item.merit}</p>
-                <p className="text-xs text-red-400">❌ デメリット：{item.demerit}</p>
+                <p className="text-xs text-emerald-400 mb-1">メリット：{item.merit}</p>
+                <p className="text-xs text-red-400">デメリット：{item.demerit}</p>
               </div>
             ))}
           </div>
@@ -119,7 +119,7 @@ export default function TomobatarakiJutakuLoanPage() {
         {/* ━━ セクション2 ━━ */}
         <section className="mb-10">
           <h2 className="text-lg font-black text-white mb-4 pb-2 border-b-2 border-blue-500/20">
-            📊 世帯年収別・購入可能額の目安
+            世帯年収別・購入可能額の目安
           </h2>
           <p className="text-sm text-slate-300 mb-4">
             ペアローン・収入合算で世帯年収全額を合算した場合の借入可能額（返済比率25%・金利1%・35年返済）です。
@@ -164,22 +164,22 @@ export default function TomobatarakiJutakuLoanPage() {
         {/* ━━ セクション3 ━━ */}
         <section className="mb-10">
           <h2 className="text-lg font-black text-white mb-4 pb-2 border-b-2 border-blue-500/20">
-            ⚠️ 共働きローンの3大リスク
+            共働きローンの3大リスク
           </h2>
           <div className="space-y-3">
             {[
               {
-                icon: "👶",
+                icon: "",
                 title: "育休・産休による収入減少",
                 body: "育休中は給付金が支給されますが、通常収入の67〜50%程度。ペアローンで2人分の返済を前提にしている場合、育休中に返済が苦しくなるケースがあります。育休1〜2年分の生活費の貯蓄を事前に確保しておくことが重要です。",
               },
               {
-                icon: "💼",
+                icon: "",
                 title: "転職・退職による収入変化",
                 body: "どちらかが転職・退職した場合、世帯収入が大きく下がります。特に妻側の収入を前提にした計画は、専業主婦・主夫になる選択肢を狭めます。「一方の収入だけでも返せるか」を必ず確認しましょう。",
               },
               {
-                icon: "🏥",
+                icon: "",
                 title: "病気・介護による収入停止",
                 body: "病気や家族の介護で仕事を休まざるを得ない事態も想定が必要です。就業不能保険や団体信用生命保険（団信）の保障内容を事前に確認しておきましょう。",
               },
@@ -198,7 +198,7 @@ export default function TomobatarakiJutakuLoanPage() {
         {/* ━━ セクション4 ━━ */}
         <section className="mb-10">
           <h2 className="text-lg font-black text-white mb-4 pb-2 border-b-2 border-blue-500/20">
-            ✅ 共働きローンを組む際のポイント
+            共働きローンを組む際のポイント
           </h2>
           <div className="bg-blue-500/10 rounded-xl p-5 border border-blue-500/20 mb-4">
             <ul className="text-sm text-slate-200 space-y-3">
@@ -238,7 +238,7 @@ export default function TomobatarakiJutakuLoanPage() {
         <div className="mt-12 border-t border-slate-700 pt-8">
           <div className="flex items-start gap-4 bg-slate-800 rounded-2xl p-5">
             <div className="w-12 h-12 rounded-full bg-blue-500/20 flex items-center justify-center text-xl flex-shrink-0">
-              🏠
+              
             </div>
             <div className="flex-1">
               <p className="font-bold text-white text-sm">たろう｜都内マンション研究中</p>
@@ -277,15 +277,12 @@ export default function TomobatarakiJutakuLoanPage() {
           <h2 className="text-sm font-bold text-slate-200 mb-3">関連記事</h2>
           <div className="space-y-2">
             <Link href="/articles/nenshu-mansion-price" className="flex items-center gap-3 bg-slate-800 rounded-xl p-3 border border-slate-700 hover:border-blue-500/40 transition-colors group">
-              <span className="text-xl">📊</span>
               <span className="text-sm text-slate-200 group-hover:text-blue-400">年収別マンション購入可能額の目安【早見表・返済比率・頭金】</span>
             </Link>
             <Link href="/articles/tokyo-23ku-shisan-kachi-ranking" className="flex items-center gap-3 bg-slate-800 rounded-xl p-3 border border-slate-700 hover:border-blue-500/40 transition-colors group">
-              <span className="text-xl">🗺️</span>
               <span className="text-sm text-slate-200 group-hover:text-blue-400">東京23区 マンション資産価値ランキング2026</span>
             </Link>
             <Link href="/articles/jutaku-loan-hendokinri-koteikinri" className="flex items-center gap-3 bg-slate-800 rounded-xl p-3 border border-slate-700 hover:border-blue-500/40 transition-colors group">
-              <span className="text-xl">📈</span>
               <span className="text-sm text-slate-200 group-hover:text-blue-400">変動金利と固定金利どっちがいい？2025年の選び方</span>
             </Link>
           </div>

@@ -49,7 +49,7 @@ export default function MansionFloorPlanPage() {
         {/* ━━ セクション1 ━━ */}
         <section className="mb-10">
           <h2 className="text-lg font-black text-white mb-4 pb-2 border-b-2 border-blue-500/20">
-            👤 ライフステージ別おすすめ間取り
+            ライフステージ別おすすめ間取り
           </h2>
           <div className="overflow-x-auto rounded-xl border border-slate-700 mb-4">
             <table className="w-full text-xs">
@@ -82,7 +82,7 @@ export default function MansionFloorPlanPage() {
         {/* ━━ セクション2 ━━ */}
         <section className="mb-10">
           <h2 className="text-lg font-black text-white mb-4 pb-2 border-b-2 border-blue-500/20">
-            📐 1LDK〜4LDKの広さ目安・賃料相場（東京23区）
+            1LDK〜4LDKの広さ目安・賃料相場（東京23区）
           </h2>
           <div className="overflow-x-auto rounded-xl border border-slate-700 mb-4">
             <table className="w-full text-sm">
@@ -126,7 +126,7 @@ export default function MansionFloorPlanPage() {
         {/* ━━ セクション3 ━━ */}
         <section className="mb-10">
           <h2 className="text-lg font-black text-white mb-4 pb-2 border-b-2 border-blue-500/20">
-            💎 資産価値が高い間取りの条件
+            資産価値が高い間取りの条件
           </h2>
           <p className="text-sm text-slate-300 leading-relaxed mb-4">
             同じ広さ・同じ価格なら、以下の条件を満たす間取りが資産価値を維持しやすい傾向があります。
@@ -134,25 +134,25 @@ export default function MansionFloorPlanPage() {
           <div className="space-y-3">
             {[
               {
-                icon: "☀️",
+                icon: "",
                 title: "南向き・南東向きの主要居室",
                 body: "日当たりは資産価値に直結します。リビング・ダイニングが南向きの物件は、同じ条件の北向き物件と比べて5〜10%高く取引されることも。光熱費節約にもなり、長期的な支出が減ります。",
                 bg: "bg-yellow-500/10 border-yellow-200",
               },
               {
-                icon: "🏙️",
+                icon: "",
                 title: "角部屋（コーナー住戸）",
                 body: "2面以上が外気に接する角部屋は採光・通風に優れています。隣接する部屋数が少なく騒音リスクも低め。需要が高く、同フロアの中間住戸より価格が高い傾向があり、売却時も人気です。",
                 bg: "bg-green-500/10 border-green-200",
               },
               {
-                icon: "⬛",
+                icon: "",
                 title: "田の字型プラン（整形間取り）",
                 body: "田の字型（各部屋が独立・正方形に近い形状）は使いやすく、家具の配置もしやすい。L字型や変形の間取りは使い勝手が悪く、買い手に敬遠されやすい傾向があります。",
                 bg: "bg-blue-500/10 border-blue-200",
               },
               {
-                icon: "🚉",
+                icon: "",
                 title: "駅近×利便性の高い路線",
                 body: "間取りと同等以上に「駅距離」が資産価値を決めます。徒歩5分以内と15分では売却時に大きな差が生まれます。特に東京23区内の複数路線が使える駅近物件は需要が安定しています。",
                 bg: "bg-purple-500/10 border-purple-200",
@@ -169,7 +169,7 @@ export default function MansionFloorPlanPage() {
         {/* ━━ セクション4 ━━ */}
         <section className="mb-10">
           <h2 className="text-lg font-black text-white mb-4 pb-2 border-b-2 border-blue-500/20">
-            🔄 リセール時の需要を考えた間取り選び
+            リセール時の需要を考えた間取り選び
           </h2>
           <p className="text-sm text-slate-300 leading-relaxed mb-4">
             「10年後に売るかもしれない」と考えると、間取り選びの視点が変わります。自分に必要な広さより少し汎用性が高い間取りを選ぶのが資産形成の観点では有利です。
@@ -191,7 +191,7 @@ export default function MansionFloorPlanPage() {
             </ol>
           </div>
           <div className="bg-yellow-500/10 rounded-xl p-4 border border-yellow-200">
-            <p className="text-xs font-bold text-yellow-300 mb-1">⚠️ 「自分に合った間取り」と「売りやすい間取り」のバランス</p>
+            <p className="text-xs font-bold text-yellow-300 mb-1">「自分に合った間取り」と「売りやすい間取り」のバランス</p>
             <p className="text-xs text-slate-300">すべての条件を満たす物件は予算オーバーになりがちです。まずは自分のライフスタイルに合った広さ・部屋数を最優先にし、その中で南向き・駅近・整形などの付加条件を検討しましょう。</p>
           </div>
         </section>
@@ -200,7 +200,7 @@ export default function MansionFloorPlanPage() {
         <div className="mt-12 border-t border-slate-700 pt-8">
           <div className="flex items-start gap-4 bg-slate-800 rounded-2xl p-5">
             <div className="w-12 h-12 rounded-full bg-blue-500/20 flex items-center justify-center text-xl flex-shrink-0">
-              🏠
+              
             </div>
             <div className="flex-1">
               <p className="font-bold text-white text-sm">たろう｜都内マンション研究中</p>
@@ -239,15 +239,12 @@ export default function MansionFloorPlanPage() {
           <h2 className="text-sm font-bold text-slate-200 mb-3">関連記事</h2>
           <div className="space-y-2">
             <Link href="/articles/mansion-baibai-shisan-kachi" className="flex items-center gap-3 bg-slate-800 rounded-xl p-3 border border-slate-700 hover:border-blue-500/40 transition-colors group">
-              <span className="text-xl">📉</span>
               <span className="text-sm text-slate-200 group-hover:text-blue-400">資産価値が落ちにくいマンションの条件とは？立地・築年数で解説</span>
             </Link>
             <Link href="/articles/tokyo-23ku-shisan-kachi-ranking" className="flex items-center gap-3 bg-slate-800 rounded-xl p-3 border border-slate-700 hover:border-blue-500/40 transition-colors group">
-              <span className="text-xl">🗺️</span>
               <span className="text-sm text-slate-200 group-hover:text-blue-400">東京23区 マンション資産価値ランキング2026</span>
             </Link>
             <Link href="/articles/mansion-kaidoki-2025" className="flex items-center gap-3 bg-slate-800 rounded-xl p-3 border border-slate-700 hover:border-blue-500/40 transition-colors group">
-              <span className="text-xl">📅</span>
               <span className="text-sm text-slate-200 group-hover:text-blue-400">マンションの買い時はいつ？2025年の相場と判断基準を解説</span>
             </Link>
           </div>

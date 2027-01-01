@@ -137,7 +137,7 @@ export default function KoureiShussanHiyouPage() {
 
         <section className="mb-10">
           <h2 className="text-lg font-black text-white mb-4 pb-2 border-b-2 border-pink-500/20">
-            📏 そもそも何歳からが高齢出産なのか
+            そもそも何歳からが高齢出産なのか
           </h2>
           <p className="text-sm text-slate-300 leading-relaxed mb-4">
             日本産科婦人科学会の定義では、<strong className="text-white">35歳以上で初めて出産する場合を高年初産婦</strong>と呼びます。
@@ -154,7 +154,7 @@ export default function KoureiShussanHiyouPage() {
 
         <section className="mb-10">
           <h2 className="text-lg font-black text-white mb-4 pb-2 border-b-2 border-pink-500/20">
-            🗾 土台になる分娩費用（年齢とは関係なく高い）
+            土台になる分娩費用（年齢とは関係なく高い）
           </h2>
           <p className="text-sm text-slate-300 leading-relaxed mb-4">
             厚生労働省が公表している令和6年度の集計では、出産費用の全国平均が52.0万円。
@@ -178,7 +178,7 @@ export default function KoureiShussanHiyouPage() {
 
         <section className="mb-10">
           <h2 className="text-lg font-black text-white mb-4 pb-2 border-b-2 border-pink-500/20">
-            🧬 実際に増えるのは出生前診断の費用
+            実際に増えるのは出生前診断の費用
           </h2>
           <p className="text-sm text-slate-300 leading-relaxed mb-4">
             いちばん金額が動くのがここでした。NIPT（新型出生前診断）をはじめとする出生前診断は
@@ -229,7 +229,7 @@ export default function KoureiShussanHiyouPage() {
 
         <section className="mb-10">
           <h2 className="text-lg font-black text-white mb-4 pb-2 border-b-2 border-pink-500/20">
-            ⏳ お金より先に期限が来る
+            お金より先に期限が来る
           </h2>
           <p className="text-sm text-slate-300 leading-relaxed mb-4">
             これが調べていていちばん焦った部分でした。出生前診断には受けられる時期があって、
@@ -255,7 +255,7 @@ export default function KoureiShussanHiyouPage() {
 
         <section className="mb-10">
           <h2 className="text-lg font-black text-white mb-4 pb-2 border-b-2 border-pink-500/20">
-            🏥 帝王切開や管理入院は、お金の面では構えなくていい
+            帝王切開や管理入院は、お金の面では構えなくていい
           </h2>
           <p className="text-sm text-slate-300 leading-relaxed mb-4">
             年齢が上がると帝王切開になる割合も上がる傾向があるとされています。
@@ -278,7 +278,7 @@ export default function KoureiShussanHiyouPage() {
               className="flex items-center gap-3 bg-slate-800 rounded-xl border border-pink-500/30 px-4 py-3 hover:border-pink-400/60 transition-colors"
             >
               <span className="text-sm font-bold text-slate-200 flex-1">
-                🏥 帝王切開になったら費用はいくらか
+                帝王切開になったら費用はいくらか
               </span>
               <span className="text-slate-500 text-sm">→</span>
             </Link>
@@ -292,12 +292,12 @@ export default function KoureiShussanHiyouPage() {
           eyebrow="自分の数字で見る"
           title="出産費用シミュレーターで差引を見る"
           body="産院の費用と分娩の種類を入れると、一時金や給付を差し引いたあとに手元からいくら出ていくかが出ます。出生前診断の自費分は別途かかるので、そこは足して見ておくつもりでいます。"
-          cta="🤰 出産費用を試算する"
+          cta="出産費用を試算する"
         />
 
         <section className="mb-10">
           <h2 className="text-lg font-black text-white mb-4 pb-2 border-b-2 border-pink-500/20">
-            ❓ よくある質問
+            よくある質問
           </h2>
           <div className="bg-slate-800 rounded-2xl border border-slate-700 px-5 divide-y divide-slate-700">
             {FAQ_ITEMS.map((f) => (
@@ -316,10 +316,10 @@ export default function KoureiShussanHiyouPage() {
           <h2 className="text-sm font-bold text-slate-200 mb-3">関連</h2>
           <div className="space-y-2">
             {[
-              { href: "/articles/teiosekkai-hiyou", label: "🏥 帝王切開になったら費用はいくらか", desc: "保険が効く部分と効かない部分" },
-              { href: "/articles/tokyo-mutsubunben-joseikin", label: "💉 東京都の無痛分娩助成（最大10万円）", desc: "産院を決める前に確認したい条件" },
-              { href: "/articles/shussan-junbi-otto", label: "🤰 夫がやる出産準備ジャーニー", desc: "妊娠判明から1歳まで、お金で先回りすること" },
-              { href: "/articles/ie-kau-mae-ni-kodomo", label: "🧭 家を買う前に、子どもが生まれることになった", desc: "お金の順番を並べ直したメモ" },
+              { href: "/articles/teiosekkai-hiyou", label: "帝王切開になったら費用はいくらか", desc: "保険が効く部分と効かない部分" },
+              { href: "/articles/tokyo-mutsubunben-joseikin", label: "東京都の無痛分娩助成（最大10万円）", desc: "産院を決める前に確認したい条件" },
+              { href: "/articles/shussan-junbi-otto", label: "夫がやる出産準備ジャーニー", desc: "妊娠判明から1歳まで、お金で先回りすること" },
+              { href: "/articles/ie-kau-mae-ni-kodomo", label: "家を買う前に、子どもが生まれることになった", desc: "お金の順番を並べ直したメモ" },
             ].map((l) => (
               <Link
                 key={l.href}

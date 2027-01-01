@@ -1,4 +1,5 @@
 import type { ScenarioSnapshot } from "@/lib/lifePlan/scenarios";
+import HouseholdTowers from "@/components/figures/HouseholdTowers";
 import type { SafePlanResult } from "@/lib/lifePlan/safePlan";
 
 interface Props {
@@ -23,26 +24,11 @@ export default function ScenarioComparison({ wishScenarios, safePlan, safeScenar
         </p>
       </div>
 
-      <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-        <div className="space-y-2">
-          <p className="text-xs font-bold text-slate-300 uppercase tracking-wide">希望プラン</p>
-          <div className="bg-slate-800 rounded-2xl border border-slate-700 p-4 space-y-1">
-            <p className="text-sm text-slate-300">最も厳しい時点：{wishWorst.label}</p>
-            <p className={`text-xl font-black ${wishWorst.monthlyBalance < 0 ? "text-red-400" : "text-emerald-300"}`}>
-              月間余力 {wishWorst.monthlyBalance}万円
-            </p>
-          </div>
-        </div>
-
-        <div className="space-y-2">
-          <p className="text-xs font-bold text-blue-300 uppercase tracking-wide">安全プラン</p>
-          <div className="bg-slate-800 rounded-2xl border border-blue-500/40 p-4 space-y-1">
-            <p className="text-sm text-slate-300">最も厳しい時点：{safeWorst.label}</p>
-            <p className={`text-xl font-black ${safeWorst.monthlyBalance < 0 ? "text-red-400" : "text-emerald-300"}`}>
-              月間余力 {safeWorst.monthlyBalance}万円
-            </p>
-          </div>
-        </div>
+      <div className="mx-auto max-w-sm">
+        <HouseholdTowers
+          scenarios={[wishWorst, safeWorst]}
+          names={[`希望（${wishWorst.label}）`, `安全（${safeWorst.label}）`]}
+        />
       </div>
 
       {!noAdjustment && (

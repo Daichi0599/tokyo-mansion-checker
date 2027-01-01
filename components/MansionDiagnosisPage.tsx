@@ -21,27 +21,27 @@ import { trackPlanEvent } from "@/lib/analytics";
 
 const mogeCtaByLevel: Record<string, { title: string; desc: string; cta: string }> = {
   safe: {
-    title: "🎉 あとは「金利を最安にする」だけ。それだけで数百万円変わります",
+    title: "あとは「金利を最安にする」だけ。それだけで数百万円変わります",
     desc:  "同じ物件・同じ借入額でも、金利が0.3%違うだけで総返済額は数百万円変わります。銀行は比較されないと最安金利を出しません。モゲチェックで30秒入力するだけで最安候補が見えます。",
     cta:   "今すぐ無料で最安金利を確認する →",
   },
   caution: {
-    title: "✅ 安全圏です！金利を0.3%下げると毎月どれだけ楽になる？",
+    title: "安全圏です！金利を0.3%下げると毎月どれだけ楽になる？",
     desc:  "今の条件は良好ですが、金利改善でさらに余裕が生まれます。銀行は自分から最安金利を提示しません。無料の一括比較で、あなたに合う最安ローンを見つけましょう。",
     cta:   "今すぐ無料で最安金利を確認する →",
   },
   warning: {
-    title: "⚡ 金利を下げるだけで、今の返済比率が安全圏に入る可能性があります",
+    title: "金利を下げるだけで、今の返済比率が安全圏に入る可能性があります",
     desc:  "今の返済比率はやや高めですが、金利の下げ幅次第で安全圏に改善できます。銀行1行だけの提示を鵜呑みにするのはリスクがあります。複数行を無料で一括比較してみましょう。",
     cta:   "無料で金利を最適化して返済を減らす →",
   },
   danger: {
-    title: "🔶 この条件でも、金利次第で毎月の負担を大きく変えられます",
+    title: "この条件でも、金利次第で毎月の負担を大きく変えられます",
     desc:  "返済比率が高い場合、金利の最適化が最も効果的な対策です。0.5%下げるだけで月数万円・総額数百万円変わることも。無料で複数行を比較して、今できる最善を探しましょう。",
     cta:   "今すぐ無料でローン条件を改善する →",
   },
   critical: {
-    title: "🔴 まず専門家に無料で相談を。金利改善だけで状況が変わるケースも多いです",
+    title: "まず専門家に無料で相談を。金利改善だけで状況が変わるケースも多いです",
     desc:  "返済比率が高くても、金利・頭金・返済期間の組み合わせ次第で大きく改善できます。モゲチェックの専門家が無料・匿名で最適なプランを提案してくれます。",
     cta:   "無料で専門家に相談する（最短3分）→",
   },
@@ -50,15 +50,6 @@ const mogeCtaByLevel: Record<string, { title: string; desc: string; cta: string 
 /* ───────────────────────────────────────────
    サブコンポーネント（インライン定義）
 ─────────────────────────────────────────── */
-
-function TrustBadge({ icon, label }: { icon: string; label: string }) {
-  return (
-    <span className="inline-flex items-center gap-1 text-xs font-semibold text-emerald-400 bg-emerald-500/10 border border-emerald-500/20 px-2.5 py-1 rounded-full">
-      <span>{icon}</span>
-      {label}
-    </span>
-  );
-}
 
 function BenefitCard({ icon, title, desc }: { icon: string; title: string; desc: string }) {
   return (
@@ -184,7 +175,7 @@ export default function Home() {
       {fromPlan && profile && (
         <div className="max-w-2xl mx-auto px-4 pt-4">
           <div className="flex items-center justify-between gap-3 bg-indigo-500/10 border border-indigo-500/30 rounded-xl px-4 py-2.5">
-            <p className="text-xs text-indigo-300">📋 『わが家のプラン』の内容を表示しています</p>
+            <p className="text-xs text-indigo-300">『わが家のプラン』の内容を表示しています</p>
             <Link href="/plan/result" className="text-xs font-bold text-indigo-300 hover:text-indigo-200 shrink-0 whitespace-nowrap">
               プランに戻る →
             </Link>
@@ -199,17 +190,6 @@ export default function Home() {
             診断を始められなかった。ヒーローを削って入力欄をファーストビューに入れている。 */}
         <header className="text-center space-y-4">
 
-          {/* ターゲットタグ */}
-          <div className="flex flex-wrap justify-center gap-2">
-            {["20〜30代向け", "世帯年収600〜1,200万円帯", "新築・中古マンション対応"].map((tag) => (
-              <span
-                key={tag}
-                className="text-xs font-semibold bg-blue-500/15 text-blue-300 px-3 py-1 rounded-full border border-blue-500/20"
-              >
-                {tag}
-              </span>
-            ))}
-          </div>
 
           {/* メインキャッチ */}
           <div className="space-y-3">
@@ -225,11 +205,7 @@ export default function Home() {
           </div>
 
           {/* 安心バッジ。フォームが直下にあるためヒーローCTAは置いていない */}
-          <div className="flex flex-wrap justify-center gap-2">
-            <TrustBadge icon="✓" label="完全無料" />
-            <TrustBadge icon="✓" label="匿名OK・約3分" />
-            <TrustBadge icon="✓" label="営業電話なし" />
-          </div>
+          <p className="text-xs text-slate-400">無料で、登録はいりません。入れた数字はこの端末の中だけに残ります。</p>
         </header>
 
         {/* ─── 2. 診断フォーム（ファーストビュー直後） ─── */}
@@ -258,22 +234,22 @@ export default function Home() {
               </div>
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 <BenefitCard
-                  icon="🏠"
+                  icon=""
                   title="安全な購入価格の目安"
                   desc="年収・生活費・管理費から、家計を崩しにくい上限価格を算出"
                 />
                 <BenefitCard
-                  icon="💰"
+                  icon=""
                   title="月々の実質住居費"
                   desc="ローン返済だけでなく、管理費・修繕積立金を含めた月額負担"
                 />
                 <BenefitCard
-                  icon="⚖️"
+                  icon=""
                   title="負担率が安全か確認"
                   desc="年収に対する住居費の割合で「背伸びしすぎていないか」をチェック"
                 />
                 <BenefitCard
-                  icon="📊"
+                  icon=""
                   title="条件を変えて比較"
                   desc="頭金・金利・返済年数を変えると月返済がどう変わるかをすぐ確認"
                 />
@@ -322,10 +298,10 @@ export default function Home() {
         <div className="flex items-center justify-center gap-2 flex-wrap">
           <span className="text-xs text-slate-400 font-semibold">30Labの他のツール:</span>
           <a href="/car" className="inline-flex items-center gap-1.5 text-xs font-bold bg-slate-800 border border-slate-700 hover:border-blue-500/50 text-slate-300 hover:text-blue-300 px-3 py-1.5 rounded-full transition-colors">
-            🚗 車コスト診断
+            車コスト診断
           </a>
           <a href="/child" className="inline-flex items-center gap-1.5 text-xs font-bold bg-slate-800 border border-slate-700 hover:border-blue-500/50 text-slate-300 hover:text-blue-300 px-3 py-1.5 rounded-full transition-colors">
-            👶 子育て費用
+            子育て費用
           </a>
         </div>
 
@@ -390,7 +366,7 @@ export default function Home() {
                     {/* パーソナライズされた節約額ハイライト */}
                     {showSaving && (
                       <div className="bg-gradient-to-r from-amber-500/10 to-orange-500/10 border-2 border-orange-500/40 rounded-2xl p-4 text-center">
-                        <p className="text-xs font-bold text-orange-300 mb-2">💡 あなたの条件で金利0.3%改善すると…</p>
+                        <p className="text-xs font-bold text-orange-300 mb-2">あなたの条件で金利0.3%改善すると…</p>
                         <div className="flex items-center justify-center gap-4">
                           <div>
                             <p className="text-3xl font-black text-orange-300">月{savingPerMonth.toLocaleString()}円</p>
@@ -415,8 +391,7 @@ export default function Home() {
                       onClick={() => sendGAEvent("event", "affiliate_click", { link_name: "モゲチェック", level: result.level })}
                       className="flex items-center justify-center w-full text-white font-extrabold text-lg py-5 rounded-xl text-center transition-all hover:-translate-y-0.5"
                       style={{
-                        background: "linear-gradient(135deg, #2563eb 0%, #4f46e5 100%)",
-                        boxShadow: "0 6px 24px rgba(37,99,235,0.45)",
+                        background: "var(--main)",
                       }}
                     >
                       {mogeCtaByLevel[result.level]?.cta ?? "今すぐ無料で最安金利を確認する →"}
@@ -440,7 +415,7 @@ export default function Home() {
               <div className="flex items-start justify-between gap-2">
                 <div className="space-y-1">
                   <p className="text-xs font-bold text-orange-400 uppercase tracking-wide">マンション購入時に必須・今だけ無料</p>
-                  <p className="text-sm font-bold text-slate-100">🔥 火災保険、1社だけで決めていませんか？</p>
+                  <p className="text-sm font-bold text-slate-100">火災保険、1社だけで決めていませんか？</p>
                   <p className="text-xs text-slate-300 leading-relaxed">1社だけで決めると<strong className="text-white">年間数万円損</strong>するケースも。一括見積もりは<strong className="text-white">完全無料</strong>で、回答者全員にセブンプレミアムカフェラテをプレゼント中。</p>
                 </div>
                 <span className="text-xs text-orange-400 shrink-0 whitespace-nowrap">広告</span>
@@ -452,11 +427,10 @@ export default function Home() {
                 onClick={() => sendGAEvent("event", "affiliate_click", { link_name: "火災保険一括見積もり" })}
                 className="flex items-center justify-center w-full text-white font-extrabold text-base py-4 rounded-xl text-center transition-all hover:-translate-y-0.5"
                 style={{
-                  background: "linear-gradient(135deg, #f97316 0%, #ef4444 100%)",
-                  boxShadow: "0 6px 20px rgba(249,115,22,0.40)",
+                  background: "var(--main)",
                 }}
               >
-                🎁 無料で火災保険を一括見積もりする →
+                無料で火災保険を一括見積もりする →
               </a>
               <p className="text-center text-xs text-orange-300 font-semibold">✓ 完全無料　✓ 最短3分　✓ 回答者全員プレゼント付き</p>
               {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -474,7 +448,7 @@ export default function Home() {
             >
               <div>
                 <p className="text-xs font-bold text-blue-400 mb-0.5">Step 2 — 物件を評価する</p>
-                <p className="text-sm font-bold text-slate-100">気になる物件を診断する 🔍</p>
+                <p className="text-sm font-bold text-slate-100">気になる物件を診断する </p>
                 <p className="text-xs text-slate-400 mt-0.5">坪単価・管理費・10年後推定を即チェック。結果をシェアして相談できます。</p>
               </div>
               <span className="shrink-0 text-blue-400 font-bold text-lg">→</span>

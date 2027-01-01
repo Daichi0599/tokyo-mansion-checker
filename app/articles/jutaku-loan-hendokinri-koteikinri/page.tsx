@@ -126,7 +126,7 @@ export default function JutakuLoanHendoKoteiPage() {
         {/* ━━ セクション1 ━━ */}
         <section className="mb-10">
           <h2 className="text-lg font-black text-white mb-4 pb-2 border-b-2 border-blue-500/20">
-            📋 変動金利と固定金利の基本的な違い
+            変動金利と固定金利の基本的な違い
           </h2>
           <div className="overflow-x-auto rounded-xl border border-slate-700 mb-4">
             <table className="w-full text-sm">
@@ -161,13 +161,13 @@ export default function JutakuLoanHendoKoteiPage() {
         {/* ━━ セクション2 ━━ */}
         <section className="mb-10">
           <h2 className="text-lg font-black text-white mb-4 pb-2 border-b-2 border-blue-500/20">
-            📈 2026年の金利動向：変動は本当に上がるのか
+            2026年の金利動向：変動は本当に上がるのか
           </h2>
           <p className="text-sm text-slate-300 leading-relaxed mb-4">
             2024年、日本銀行は約17年ぶりに政策金利を引き上げました。住宅ローンの変動金利は短期プライムレートに連動するため、今後も段階的な上昇が見込まれています。
           </p>
           <div className="bg-orange-500/10 border border-orange-500/30 rounded-xl p-4 mb-4">
-            <p className="text-sm font-bold text-orange-300 mb-2">📌 金利上昇シミュレーション（借入4,000万・35年）</p>
+            <p className="text-sm font-bold text-orange-300 mb-2">金利上昇シミュレーション（借入4,000万・35年）</p>
             <div className="space-y-2">
               {[
                 { rate: "現状 0.5%", monthly: "約10.4万円", total: "約4,370万円" },
@@ -195,13 +195,13 @@ export default function JutakuLoanHendoKoteiPage() {
         {/* ━━ セクション3 ━━ */}
         <section className="mb-10">
           <h2 className="text-lg font-black text-white mb-4 pb-2 border-b-2 border-blue-500/20">
-            🤔 どちらを選ぶべきか？タイプ別診断
+            どちらを選ぶべきか？タイプ別診断
           </h2>
           <div className="space-y-3">
             {[
               {
                 type: "変動金利が向いている人",
-                icon: "🔵",
+                icon: "",
                 bg: "bg-blue-500/10 border-blue-500/30",
                 items: [
                   "繰り上げ返済を積極的に行える貯蓄力がある",
@@ -212,7 +212,7 @@ export default function JutakuLoanHendoKoteiPage() {
               },
               {
                 type: "固定金利が向いている人",
-                icon: "🟢",
+                icon: "",
                 bg: "bg-green-500/10 border-green-500/30",
                 items: [
                   "毎月の返済額を確定させて生活設計したい",
@@ -240,7 +240,7 @@ export default function JutakuLoanHendoKoteiPage() {
         {/* ━━ セクション4 ━━ */}
         <section className="mb-10">
           <h2 className="text-lg font-black text-white mb-4 pb-2 border-b-2 border-blue-500/20">
-            ✅ 結論：2026年の現実的な判断基準
+            結論：2026年の現実的な判断基準
           </h2>
           <div className="bg-blue-500/10 rounded-xl p-5 border border-blue-500/20 mb-4">
             <ul className="text-sm text-slate-200 space-y-3">
@@ -272,7 +272,7 @@ export default function JutakuLoanHendoKoteiPage() {
         {/* ━━ 統合：金融機関の選び方 ━━ */}
         <section className="mb-10">
           <h2 className="text-lg font-black text-white mb-4 pb-2 border-b-2 border-blue-500/20">
-            🏦 金融機関のタイプ別・金利と手数料の比較
+            金融機関のタイプ別・金利と手数料の比較
           </h2>
           <p className="text-sm text-slate-300 leading-relaxed mb-4">
             同じ変動金利でも、金融機関のタイプで金利水準と手数料の構造が変わります。「金利の安さ」だけで選ぶと、手数料で逆転することがあります。
@@ -308,7 +308,7 @@ export default function JutakuLoanHendoKoteiPage() {
         {/* ━━ 統合：団信 ━━ */}
         <section className="mb-10">
           <h2 className="text-lg font-black text-white mb-4 pb-2 border-b-2 border-blue-500/20">
-            🛡️ 団信（団体信用生命保険）の選び方
+            団信（団体信用生命保険）の選び方
           </h2>
           <p className="text-sm text-slate-300 leading-relaxed mb-4">
             団信は、借入者が死亡・高度障害になった際にローン残高が完済される保険です。特約を付けると保障は手厚くなりますが、その分金利が上乗せされます。
@@ -349,7 +349,7 @@ export default function JutakuLoanHendoKoteiPage() {
         {/* ━━ 統合：繰上返済・ボーナス払い ━━ */}
         <section className="mb-10">
           <h2 className="text-lg font-black text-white mb-4 pb-2 border-b-2 border-blue-500/20">
-            💸 繰り上げ返済とボーナス払いの考え方
+            繰り上げ返済とボーナス払いの考え方
           </h2>
           <div className="space-y-3">
             {[
@@ -380,7 +380,7 @@ export default function JutakuLoanHendoKoteiPage() {
         {/* ━━ FAQ ━━ */}
         <section className="mb-10">
           <h2 className="text-lg font-black text-white mb-4 pb-2 border-b-2 border-blue-500/20">
-            ❓ よくある質問
+            よくある質問
           </h2>
           <div className="space-y-3">
             {FAQ_ITEMS.map((item, i) => (
@@ -396,7 +396,7 @@ export default function JutakuLoanHendoKoteiPage() {
         <div className="mt-12 border-t border-slate-700 pt-8">
           <div className="flex items-start gap-4 bg-slate-800 rounded-2xl p-5">
             <div className="w-12 h-12 rounded-full bg-blue-500/20 flex items-center justify-center text-xl flex-shrink-0">
-              🏠
+              
             </div>
             <div className="flex-1">
               <p className="font-bold text-white text-sm">たろう｜都内マンション研究中</p>
@@ -444,15 +444,12 @@ export default function JutakuLoanHendoKoteiPage() {
           <h2 className="text-sm font-bold text-slate-200 mb-3">関連記事</h2>
           <div className="space-y-2">
             <Link href="/articles/nenshu-mansion-price" className="flex items-center gap-3 bg-slate-800 rounded-xl p-3 border border-slate-700 hover:border-blue-500/40 transition-colors group">
-              <span className="text-xl">📊</span>
               <span className="text-sm text-slate-200 group-hover:text-blue-400">年収別マンション購入可能額の目安【早見表・返済比率・頭金】</span>
             </Link>
             <Link href="/articles/tokyo-23ku-shisan-kachi-ranking" className="flex items-center gap-3 bg-slate-800 rounded-xl p-3 border border-slate-700 hover:border-blue-500/40 transition-colors group">
-              <span className="text-xl">🗺️</span>
               <span className="text-sm text-slate-200 group-hover:text-blue-400">東京23区 マンション資産価値ランキング2026</span>
             </Link>
             <Link href="/articles/jutaku-loan-shinsa-ochita" className="flex items-center gap-3 bg-slate-800 rounded-xl p-3 border border-slate-700 hover:border-blue-500/40 transition-colors group">
-              <span className="text-xl">🔎</span>
               <span className="text-sm text-slate-200 group-hover:text-blue-400">住宅ローン審査の完全ガイド｜年収基準・落ちる原因・収入合算</span>
             </Link>
           </div>

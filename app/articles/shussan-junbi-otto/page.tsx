@@ -278,7 +278,7 @@ export default function ShussanJunbiOttoPage() {
         {/* ━━ 落とすと戻らないもの ━━ */}
         <section className="mb-10">
           <h2 className="text-lg font-black text-white mb-4 pb-2 border-b-2 border-pink-500/20">
-            ⏳ 落とすと取り返せないもの
+            落とすと取り返せないもの
           </h2>
           <p className="text-sm text-slate-300 leading-relaxed mb-4">
             出産まわりの制度は、あとから気づいても遡れないものが多くあります。先にここだけ押さえておけば、大きな取りこぼしは防げます。
@@ -309,13 +309,13 @@ export default function ShussanJunbiOttoPage() {
               href="/birth/checklist"
               className="inline-block bg-pink-600 hover:bg-pink-500 text-white font-bold text-sm px-5 py-3 rounded-xl transition-colors"
             >
-              ✅ チェックリストで今週の分だけ見る →
+              チェックリストで今週の分だけ見る →
             </Link>
             <Link
               href="/birth"
               className="inline-block bg-slate-700 hover:bg-slate-600 text-white font-bold text-sm px-5 py-3 rounded-xl transition-colors"
             >
-              🤰 費用を試算する
+              費用を試算する
             </Link>
           </div>
         </div>
@@ -323,7 +323,7 @@ export default function ShussanJunbiOttoPage() {
         {/* ━━ フェーズ別 ━━ */}
         <section className="mb-10">
           <h2 className="text-lg font-black text-white mb-4 pb-2 border-b-2 border-pink-500/20">
-            🗓️ 時系列でやること
+            時系列でやること
           </h2>
 
           <div className="space-y-6">
@@ -356,7 +356,7 @@ export default function ShussanJunbiOttoPage() {
         {/* ━━ まとめ ━━ */}
         <section className="mb-10">
           <h2 className="text-lg font-black text-white mb-4 pb-2 border-b-2 border-pink-500/20">
-            💡 夫が引き取るべきなのは「調べる」の部分
+            夫が引き取るべきなのは「調べる」の部分
           </h2>
           <p className="text-sm text-slate-300 leading-relaxed mb-3">
             ここまで並べたものの多くは、難しい判断ではありません。
@@ -373,7 +373,7 @@ export default function ShussanJunbiOttoPage() {
         {/* ━━ FAQ ━━ */}
         <section className="mb-10">
           <h2 className="text-lg font-black text-white mb-4 pb-2 border-b-2 border-pink-500/20">
-            ❓ よくある質問
+            よくある質問
           </h2>
           <div className="bg-slate-800 rounded-2xl border border-slate-700 px-5 divide-y divide-slate-700">
             {FAQ_ITEMS.map((f) => (
@@ -393,10 +393,10 @@ export default function ShussanJunbiOttoPage() {
           <h2 className="text-sm font-bold text-slate-200 mb-3">関連</h2>
           <div className="space-y-2">
             {[
-              { href: "/birth/checklist", label: "✅ 出産準備チェックリスト", desc: "予定日を入れると今週の分だけ出る" },
-              { href: "/birth", label: "🤰 出産費用シミュレーター", desc: "給付まで差し引いた収支を試算" },
-              { href: "/child", label: "👶 子育て費用シミュレーター", desc: "0歳〜大学卒業までの総額と実質負担" },
-              { href: "/articles/kosodate-hiyou-sougaku", label: "📝 子育て費用は総額いくら？", desc: "公立vs私立の早見表と負担の山" },
+              { href: "/birth/checklist", label: "出産準備チェックリスト", desc: "予定日を入れると今週の分だけ出る" },
+              { href: "/birth", label: "出産費用シミュレーター", desc: "給付まで差し引いた収支を試算" },
+              { href: "/child", label: "子育て費用シミュレーター", desc: "0歳〜大学卒業までの総額と実質負担" },
+              { href: "/articles/kosodate-hiyou-sougaku", label: "子育て費用は総額いくら？", desc: "公立vs私立の早見表と負担の山" },
             ].map((l) => (
               <Link
                 key={l.href}

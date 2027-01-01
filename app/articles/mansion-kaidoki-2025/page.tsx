@@ -99,24 +99,24 @@ export default function MansionKaidoki2025Page() {
         {/* ━━ セクション1 ━━ */}
         <section className="mb-10">
           <h2 className="text-lg font-black text-white mb-4 pb-2 border-b-2 border-blue-500/20">
-            🏙️ 2026年のマンション市況：今どうなっているか
+            2026年のマンション市況：今どうなっているか
           </h2>
           <div className="space-y-3 mb-4">
             {[
               {
-                icon: "📈",
+                icon: "",
                 title: "価格は高止まりが続いている",
                 body: "東京23区の新築マンション平均価格は2023〜2024年にかけて9,000万円超に到達。資材費・人件費の上昇、インバウンド需要、高額所得層の購入が価格を押し上げており、急落のシグナルは現時点では見られない。",
                 bg: "bg-red-500/10 border-red-500/30",
               },
               {
-                icon: "📊",
+                icon: "",
                 title: "金利は「上がるかも」ではなく、すでに上がった",
                 body: "2026年6月に日銀が政策金利を1.0%へ引き上げ。31年ぶりの水準で、7月末の会合では据え置いたものの引き上げ方針は維持されている。変動金利は1.08%前後、フラット35は3.29%（2026年8月）。長期金利は1年で1.24ポイント上昇した。",
                 bg: "bg-orange-500/10 border-orange-500/30",
               },
               {
-                icon: "🏘️",
+                icon: "",
                 title: "郊外・中古は比較的割安",
                 body: "23区内新築は高騰しているが、郊外（多摩・神奈川・埼玉）や中古市場では相対的に手が届きやすい価格帯が残っている。エリアを広げると選択肢は増える。",
                 bg: "bg-green-500/10 border-green-500/30",
@@ -133,7 +133,7 @@ export default function MansionKaidoki2025Page() {
         {/* ━━ 金利の現在地 ━━ */}
         <section className="mb-10">
           <h2 className="text-lg font-black text-white mb-4 pb-2 border-b-2 border-blue-500/20">
-            💹 金利はいまどこにいるか（2026年8月）
+            金利はいまどこにいるか（2026年8月）
           </h2>
 
           <div className="overflow-x-auto rounded-xl border border-slate-700 mb-4">
@@ -163,7 +163,7 @@ export default function MansionKaidoki2025Page() {
           </div>
 
           <div className="bg-orange-500/10 border border-orange-500/30 rounded-xl p-4 mb-4">
-            <p className="text-sm font-bold text-orange-300 mb-1">⚠️ 変動と固定の差が2.2ポイントまで開いている</p>
+            <p className="text-sm font-bold text-orange-300 mb-1">変動と固定の差が2.2ポイントまで開いている</p>
             <p className="text-xs text-slate-300 leading-relaxed">
               変動1.08%に対して固定3.29%。この差は「市場がこれからの利上げを織り込んでいる」ということです。
               変動が安く見えるのは、その分のリスクを自分で引き受けているからだと考えたほうが実態に近くなります。
@@ -209,7 +209,7 @@ export default function MansionKaidoki2025Page() {
         {/* ━━ セクション2 ━━ */}
         <section className="mb-10">
           <h2 className="text-lg font-black text-white mb-4 pb-2 border-b-2 border-blue-500/20">
-            📉 「価格が下がるまで待つ」戦略のリスク
+            「価格が下がるまで待つ」戦略のリスク
           </h2>
           <p className="text-sm text-slate-300 leading-relaxed mb-4">
             「もう少し待てば安くなるかも」と考える人は多いですが、待つことにもコストがあります。
@@ -230,7 +230,7 @@ export default function MansionKaidoki2025Page() {
               },
             ].map((item, i) => (
               <div key={i} className="bg-slate-800 rounded-xl p-4 border border-slate-700">
-                <p className="text-sm font-bold text-slate-100 mb-1">⚠️ {item.title}</p>
+                <p className="text-sm font-bold text-slate-100 mb-1">{item.title}</p>
                 <p className="text-xs text-slate-300 leading-relaxed">{item.body}</p>
               </div>
             ))}
@@ -248,13 +248,13 @@ export default function MansionKaidoki2025Page() {
         {/* ━━ セクション3 ━━ */}
         <section className="mb-10">
           <h2 className="text-lg font-black text-white mb-4 pb-2 border-b-2 border-blue-500/20">
-            ✅ 今買うべき人・待つべき人
+            今買うべき人・待つべき人
           </h2>
           <div className="space-y-3">
             {[
               {
                 label: "今買って良い人",
-                icon: "✅",
+                icon: "",
                 bg: "bg-green-500/10 border-green-500/30",
                 items: [
                   "返済比率が25%以内に収まる（管理費込みでも）",
@@ -266,7 +266,7 @@ export default function MansionKaidoki2025Page() {
               },
               {
                 label: "もう少し待つべき人",
-                icon: "⏳",
+                icon: "",
                 bg: "bg-yellow-500/10 border-yellow-500/30",
                 items: [
                   "返済比率が30%を超えてしまう",
@@ -295,7 +295,7 @@ export default function MansionKaidoki2025Page() {
         {/* ━━ セクション4 ━━ */}
         <section className="mb-10">
           <h2 className="text-lg font-black text-white mb-4 pb-2 border-b-2 border-blue-500/20">
-            💡 「買い時」より「自分に合う価格帯」を先に決める
+            「買い時」より「自分に合う価格帯」を先に決める
           </h2>
           <p className="text-sm text-slate-300 leading-relaxed mb-4">
             市況の読みより大切なのは、<strong>自分の年収・頭金・ライフプランから「適正購入価格」を先に決めること</strong>です。
@@ -326,7 +326,7 @@ export default function MansionKaidoki2025Page() {
         {/* ━━ FAQ ━━ */}
         <section className="mb-10">
           <h2 className="text-lg font-black text-white mb-4 pb-2 border-b-2 border-blue-500/20">
-            ❓ よくある質問
+            よくある質問
           </h2>
           <div className="space-y-3">
             {FAQ_ITEMS.map((item, i) => (
@@ -342,7 +342,7 @@ export default function MansionKaidoki2025Page() {
         <div className="mt-12 border-t border-slate-700 pt-8">
           <div className="flex items-start gap-4 bg-slate-800 rounded-2xl p-5">
             <div className="w-12 h-12 rounded-full bg-blue-500/20 flex items-center justify-center text-xl flex-shrink-0">
-              🏠
+              
             </div>
             <div className="flex-1">
               <p className="font-bold text-white text-sm">たろう｜都内マンション研究中</p>
@@ -381,19 +381,15 @@ export default function MansionKaidoki2025Page() {
           <h2 className="text-sm font-bold text-slate-200 mb-3">関連記事</h2>
           <div className="space-y-2">
             <Link href="/articles/tokyo-23ku-shisan-kachi-ranking" className="flex items-center gap-3 bg-slate-800 rounded-xl p-3 border border-slate-700 hover:border-blue-500/40 transition-colors group">
-              <span className="text-xl">🗺️</span>
               <span className="text-sm text-slate-200 group-hover:text-blue-400">東京23区 マンション資産価値ランキング2026</span>
             </Link>
             <Link href="/articles/nenshu-mansion-price" className="flex items-center gap-3 bg-slate-800 rounded-xl p-3 border border-slate-700 hover:border-blue-500/40 transition-colors group">
-              <span className="text-xl">💰</span>
               <span className="text-sm text-slate-200 group-hover:text-blue-400">年収別マンション購入可能額の目安【早見表付き】</span>
             </Link>
             <Link href="/articles/chintai-vs-kounyu" className="flex items-center gap-3 bg-slate-800 rounded-xl p-3 border border-slate-700 hover:border-blue-500/40 transition-colors group">
-              <span className="text-xl">🏠</span>
               <span className="text-sm text-slate-200 group-hover:text-blue-400">賃貸 vs 購入、結局どっちが得？30代向けに徹底比較</span>
             </Link>
             <Link href="/articles/mansion-kounyu-checklist" className="flex items-center gap-3 bg-slate-800 rounded-xl p-3 border border-slate-700 hover:border-blue-500/40 transition-colors group">
-              <span className="text-xl">✅</span>
               <span className="text-sm text-slate-200 group-hover:text-blue-400">マンション購入チェックリスト｜契約前に確認すべき15項目</span>
             </Link>
           </div>

@@ -134,7 +134,7 @@ export default function MansionShohiyoPage() {
         {/* ━━ セクション1 ━━ */}
         <section className="mb-10">
           <h2 className="text-lg font-black text-white mb-4 pb-2 border-b-2 border-blue-500/20">
-            💴 諸費用の内訳と相場一覧
+            諸費用の内訳と相場一覧
           </h2>
           <p className="text-sm text-slate-300 mb-4">
             諸費用は大きく「取引コスト」「登記・税金」「ローン関連」「保険・その他」の4カテゴリに分かれます。
@@ -182,12 +182,12 @@ export default function MansionShohiyoPage() {
         {/* ━━ セクション2 ━━ */}
         <section className="mb-10">
           <h2 className="text-lg font-black text-white mb-4 pb-2 border-b-2 border-blue-500/20">
-            🏗️ 新築と中古で諸費用はどう違う？
+            新築と中古で諸費用はどう違う？
           </h2>
 
           <div className="grid grid-cols-2 gap-3 mb-5">
             <div className="bg-blue-500/10 rounded-xl p-4 border border-blue-200">
-              <p className="text-sm font-black text-blue-200 mb-2">🏢 新築マンション</p>
+              <p className="text-sm font-black text-blue-200 mb-2">新築マンション</p>
               <p className="text-xs text-slate-200 mb-2">物件価格の<strong className="text-blue-300">約3〜5%</strong></p>
               <ul className="text-xs text-slate-300 space-y-1">
                 <li>・仲介手数料なし（直接販売）</li>
@@ -196,7 +196,7 @@ export default function MansionShohiyoPage() {
               </ul>
             </div>
             <div className="bg-green-500/10 rounded-xl p-4 border border-green-200">
-              <p className="text-sm font-black text-emerald-300 mb-2">🏠 中古マンション</p>
+              <p className="text-sm font-black text-emerald-300 mb-2">中古マンション</p>
               <p className="text-xs text-slate-200 mb-2">物件価格の<strong className="text-emerald-400">約6〜10%</strong></p>
               <ul className="text-xs text-slate-300 space-y-1">
                 <li>・仲介手数料が発生（最大3%+6万円）</li>
@@ -207,7 +207,7 @@ export default function MansionShohiyoPage() {
           </div>
 
           <div className="bg-yellow-500/10 rounded-xl p-4 border border-yellow-200">
-            <p className="text-sm font-bold text-yellow-300 mb-2">📌 仲介手数料の計算例</p>
+            <p className="text-sm font-bold text-yellow-300 mb-2">仲介手数料の計算例</p>
             <p className="text-xs text-slate-200 leading-relaxed">
               物件価格3,500万円の中古マンションを購入した場合：<br />
               仲介手数料上限 = （3,500万円 × 3% + 6万円）× 1.1 = <strong>約122万円</strong><br />
@@ -219,7 +219,7 @@ export default function MansionShohiyoPage() {
         {/* ━━ セクション3 ━━ */}
         <section className="mb-10">
           <h2 className="text-lg font-black text-white mb-4 pb-2 border-b-2 border-blue-500/20">
-            🏦 住宅ローン手数料の「定額型」と「定率型」
+            住宅ローン手数料の「定額型」と「定率型」
           </h2>
           <p className="text-sm text-slate-300 leading-relaxed mb-4">
             住宅ローンを借りる際にかかる手数料（事務手数料）には2種類あります。
@@ -243,8 +243,8 @@ export default function MansionShohiyoPage() {
             ].map((item, i) => (
               <div key={i} className={`rounded-xl p-4 border ${item.color}`}>
                 <p className={`text-sm font-bold ${item.labelColor} mb-2`}>{item.type}</p>
-                <p className="text-xs text-slate-200 mb-1"><span className="font-bold text-emerald-400">✅ メリット：</span>{item.merit}</p>
-                <p className="text-xs text-slate-200"><span className="font-bold text-orange-400">⚠️ デメリット：</span>{item.demerit}</p>
+                <p className="text-xs text-slate-200 mb-1"><span className="font-bold text-emerald-400">メリット：</span>{item.merit}</p>
+                <p className="text-xs text-slate-200"><span className="font-bold text-orange-400">デメリット：</span>{item.demerit}</p>
               </div>
             ))}
           </div>
@@ -264,7 +264,7 @@ export default function MansionShohiyoPage() {
         {/* ━━ セクション4 ━━ */}
         <section className="mb-10">
           <h2 className="text-lg font-black text-white mb-4 pb-2 border-b-2 border-blue-500/20">
-            📊 物件価格別・諸費用の目安
+            物件価格別・諸費用の目安
           </h2>
           <div className="overflow-x-auto rounded-xl border border-slate-700 mb-4">
             <table className="w-full text-sm">
@@ -298,7 +298,7 @@ export default function MansionShohiyoPage() {
         {/* ━━ セクション5 ━━ */}
         <section className="mb-10">
           <h2 className="text-lg font-black text-white mb-4 pb-2 border-b-2 border-blue-500/20">
-            💡 資金計画で見落としがちなポイント
+            資金計画で見落としがちなポイント
           </h2>
           <div className="bg-blue-500/10 rounded-xl p-5 border border-blue-500/20">
             <ul className="text-sm text-slate-200 space-y-3">
@@ -321,7 +321,7 @@ export default function MansionShohiyoPage() {
         {/* ━━ 統合：購入後の維持費 ━━ */}
         <section className="mb-10">
           <h2 className="text-lg font-black text-white mb-4 pb-2 border-b-2 border-blue-500/20">
-            🏢 買ったあと毎月かかる維持費（管理費・修繕積立金）
+            買ったあと毎月かかる維持費（管理費・修繕積立金）
           </h2>
           <p className="text-sm text-slate-300 leading-relaxed mb-4">
             諸費用が「一度きり」なのに対して、維持費は<strong className="text-white">住んでいる限り毎月かかり続けます</strong>。ここを軽視すると、ローンは払えても家計が回らなくなります。
@@ -357,7 +357,7 @@ export default function MansionShohiyoPage() {
           <p className="text-xs text-slate-400 mb-4">※都内マンションの一般的な目安。共用設備（コンシェルジュ・ジム・プール等）が多いほど管理費は上がります。</p>
 
           <div className="bg-amber-500/10 border border-amber-500/30 rounded-xl p-4">
-            <p className="text-sm font-bold text-amber-300 mb-1">⚠️ 修繕積立金は「上がる前提」で考える</p>
+            <p className="text-sm font-bold text-amber-300 mb-1">修繕積立金は「上がる前提」で考える</p>
             <p className="text-xs text-slate-300 leading-relaxed">
               多くのマンションが段階増額積立方式を採用しており、築年数とともに修繕積立金は上昇します。購入時に月1万円でも、20年後には月2〜3万円になっているケースは珍しくありません。国交省ガイドラインの目安は<strong className="text-white">1㎡あたり月200〜300円</strong>。これを大きく下回る物件は、将来の値上げ幅が大きくなる可能性があります。
             </p>
@@ -367,7 +367,7 @@ export default function MansionShohiyoPage() {
         {/* ━━ 統合：固定資産税 ━━ */}
         <section className="mb-10">
           <h2 className="text-lg font-black text-white mb-4 pb-2 border-b-2 border-blue-500/20">
-            🏛️ 毎年かかる固定資産税・都市計画税
+            毎年かかる固定資産税・都市計画税
           </h2>
           <div className="bg-blue-500/10 rounded-xl p-4 border border-blue-500/20 mb-4">
             <p className="text-sm font-bold text-blue-200 mb-2">計算式</p>
@@ -407,7 +407,7 @@ export default function MansionShohiyoPage() {
           </div>
 
           <div className="bg-emerald-500/10 border border-emerald-500/30 rounded-xl p-4">
-            <p className="text-sm font-bold text-emerald-300 mb-1">🎁 新築は5年間、建物分が1/2に軽減</p>
+            <p className="text-sm font-bold text-emerald-300 mb-1">新築は5年間、建物分が1/2に軽減</p>
             <p className="text-xs text-slate-300 leading-relaxed">
               新築マンションは建物分の固定資産税が最初の5年間1/2に軽減されます（認定長期優良住宅は7年間）。裏を返すと<strong className="text-white">6年目から税額が上がる</strong>ということ。「6年目に急に高くなった」と驚かないよう、軽減終了後の金額も確認しておきましょう。
             </p>
@@ -425,7 +425,7 @@ export default function MansionShohiyoPage() {
         {/* ━━ 統合：生涯コスト試算 ━━ */}
         <section className="mb-10">
           <h2 className="text-lg font-black text-white mb-4 pb-2 border-b-2 border-blue-500/20">
-            📐 総額シミュレーション：6,000万円・70㎡を10年保有した場合
+            総額シミュレーション：6,000万円・70㎡を10年保有した場合
           </h2>
           <div className="bg-slate-800 rounded-xl border border-slate-700 p-4 mb-4">
             <div className="space-y-1.5 text-sm text-slate-300">
@@ -450,18 +450,18 @@ export default function MansionShohiyoPage() {
 
         {/* ━━ ツールCTA ━━ */}
         <div className="bg-gradient-to-r from-blue-600/20 to-indigo-600/20 border border-blue-500/30 rounded-2xl p-5 mb-10">
-          <p className="text-xs font-bold text-blue-300 mb-1">🏠 維持費込みの「実質住居費」を試算</p>
+          <p className="text-xs font-bold text-blue-300 mb-1">維持費込みの「実質住居費」を試算</p>
           <p className="text-sm font-black text-white mb-2">無料診断で、無理なく買える価格がわかる</p>
           <p className="text-xs text-slate-400 mb-3">年収・頭金・管理費を入れるだけで、維持費を含めた実質的な住居費負担率と安全購入価格を自動計算します。</p>
           <Link href="/mansion" className="inline-flex items-center justify-center bg-blue-600 hover:bg-blue-500 text-white font-extrabold text-sm px-6 py-3 rounded-xl transition-colors">
-            🏠 安全購入価格を診断する →
+            安全購入価格を診断する →
           </Link>
         </div>
 
         {/* ━━ FAQ ━━ */}
         <section className="mb-10">
           <h2 className="text-lg font-black text-white mb-4 pb-2 border-b-2 border-blue-500/20">
-            ❓ よくある質問
+            よくある質問
           </h2>
           <div className="space-y-3">
             {FAQ_ITEMS.map((item, i) => (
@@ -477,7 +477,7 @@ export default function MansionShohiyoPage() {
         <div className="mt-12 border-t border-slate-700 pt-8">
           <div className="flex items-start gap-4 bg-slate-800 rounded-2xl p-5">
             <div className="w-12 h-12 rounded-full bg-blue-500/20 flex items-center justify-center text-xl flex-shrink-0">
-              🏠
+              
             </div>
             <div className="flex-1">
               <p className="font-bold text-white text-sm">たろう｜都内マンション研究中</p>
@@ -516,19 +516,15 @@ export default function MansionShohiyoPage() {
           <h2 className="text-sm font-bold text-slate-200 mb-3">関連記事</h2>
           <div className="space-y-2">
             <Link href="/articles/nenshu-mansion-price" className="flex items-center gap-3 bg-slate-800 rounded-xl p-3 border border-slate-700 hover:border-blue-500/40 transition-colors group">
-              <span className="text-xl">💰</span>
               <span className="text-sm text-slate-200 group-hover:text-blue-400">年収別マンション購入可能額の目安【早見表付き】</span>
             </Link>
             <Link href="/articles/tokyo-23ku-shisan-kachi-ranking" className="flex items-center gap-3 bg-slate-800 rounded-xl p-3 border border-slate-700 hover:border-blue-500/40 transition-colors group">
-              <span className="text-xl">🗺️</span>
               <span className="text-sm text-slate-200 group-hover:text-blue-400">東京23区 マンション資産価値ランキング2026</span>
             </Link>
             <Link href="/articles/mansion-kounyu-nagare" className="flex items-center gap-3 bg-slate-800 rounded-xl p-3 border border-slate-700 hover:border-blue-500/40 transition-colors group">
-              <span className="text-xl">📋</span>
               <span className="text-sm text-slate-200 group-hover:text-blue-400">マンション購入の流れと手順【2026年版・初めてでも迷わない完全ガイド】</span>
             </Link>
             <Link href="/articles/mansion-baibai-shisan-kachi" className="flex items-center gap-3 bg-slate-800 rounded-xl p-3 border border-slate-700 hover:border-blue-500/40 transition-colors group">
-              <span className="text-xl">🆚</span>
               <span className="text-sm text-slate-200 group-hover:text-blue-400">資産価値が落ちにくいマンションの条件とは？立地・築年数で解説</span>
             </Link>
           </div>

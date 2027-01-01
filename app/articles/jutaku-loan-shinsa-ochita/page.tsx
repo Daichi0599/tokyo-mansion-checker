@@ -98,7 +98,7 @@ export default function JutakuLoanShinsaOchitaPage() {
 
         {/* ━━ 概要ボックス ━━ */}
         <div className="bg-amber-500/10 border border-amber-500/30 rounded-2xl p-5 mb-10">
-          <p className="text-sm font-black text-amber-300 mb-3">📋 住宅ローン審査落ちの主な原因（5つ）</p>
+          <p className="text-sm font-black text-amber-300 mb-3">住宅ローン審査落ちの主な原因（5つ）</p>
           <ol className="space-y-1.5">
             {[
               "信用情報に傷がある（延滞・債務整理の記録）",
@@ -150,7 +150,7 @@ export default function JutakuLoanShinsaOchitaPage() {
             </table>
           </div>
           <div className="bg-blue-500/10 border border-blue-500/30 rounded-xl p-4">
-            <p className="text-xs font-bold text-blue-200 mb-2">💡 対策：自分の信用情報を事前に開示請求する</p>
+            <p className="text-xs font-bold text-blue-200 mb-2">対策：自分の信用情報を事前に開示請求する</p>
             <p className="text-xs text-blue-300 leading-relaxed">
               CIC（https://www.cic.co.jp/）に開示請求すると、自分の信用情報を確認できます。費用は500〜1,000円程度。審査前に確認し、問題があれば対策を取りましょう。記録の保存期間が過ぎれば審査に影響しなくなります。
             </p>
@@ -186,7 +186,7 @@ export default function JutakuLoanShinsaOchitaPage() {
             </div>
           </div>
           <div className="bg-green-500/10 border border-green-200 rounded-xl p-4">
-            <p className="text-xs font-bold text-emerald-300 mb-1">💡 対策：申込前にカードローン・カーローンを完済する</p>
+            <p className="text-xs font-bold text-emerald-300 mb-1">対策：申込前にカードローン・カーローンを完済する</p>
             <p className="text-xs text-emerald-400 leading-relaxed">
               残高が少ないローンは完済してから申込みましょう。完済後にカード自体を解約する必要はありませんが、完済の事実が信用情報に反映されるまで1〜2ヶ月かかります。
             </p>
@@ -261,7 +261,7 @@ export default function JutakuLoanShinsaOchitaPage() {
             ))}
           </div>
           <div className="mt-4 bg-blue-500/10 border border-blue-500/30 rounded-xl p-4">
-            <p className="text-xs font-bold text-blue-200 mb-1">💡 対策：転職後2年待つか、勤続年数不問の銀行を探す</p>
+            <p className="text-xs font-bold text-blue-200 mb-1">対策：転職後2年待つか、勤続年数不問の銀行を探す</p>
             <p className="text-xs text-blue-300 leading-relaxed">
               ネット銀行や信用金庫の中には勤続年数の要件が緩い金融機関もあります。モゲチェックなどの一括比較サービスで、自分の条件に合う銀行を探しましょう。
             </p>
@@ -271,7 +271,7 @@ export default function JutakuLoanShinsaOchitaPage() {
         {/* ━━ セクション5：再審査対策まとめ ━━ */}
         <section className="mb-10">
           <h2 className="text-lg font-black text-white mb-4 pb-2 border-b-2 border-blue-500/20">
-            🔄 審査落ち後にやるべき対策まとめ
+            審査落ち後にやるべき対策まとめ
           </h2>
           <div className="space-y-3">
             {[
@@ -322,7 +322,7 @@ export default function JutakuLoanShinsaOchitaPage() {
         {/* ━━ 統合：年収基準 ━━ */}
         <section className="mb-10">
           <h2 className="text-lg font-black text-white mb-4 pb-2 border-b-2 border-blue-500/20">
-            💴 年収別・審査で見られる基準
+            年収別・審査で見られる基準
           </h2>
           <p className="text-sm text-slate-300 leading-relaxed mb-4">
             金融機関が審査で最も重視するのが<strong className="text-white">返済負担率</strong>（年収に占める年間返済額の割合）です。年収帯によって基準が変わります。
@@ -355,7 +355,7 @@ export default function JutakuLoanShinsaOchitaPage() {
             </table>
           </div>
           <div className="bg-red-500/10 border border-red-500/30 rounded-xl p-4">
-            <p className="text-sm font-bold text-red-300 mb-1">⚠️ 「借りられる額」で買ってはいけない</p>
+            <p className="text-sm font-bold text-red-300 mb-1">「借りられる額」で買ってはいけない</p>
             <p className="text-xs text-slate-300 leading-relaxed">
               審査基準（負担率35%）と安全水準（25%）には<strong className="text-white">1,000万円以上の差</strong>があります。審査に通ったからといってその額で買うと、教育費や金利上昇に耐えられなくなります。審査上限はあくまで「銀行が貸せる額」です。
             </p>
@@ -365,7 +365,7 @@ export default function JutakuLoanShinsaOchitaPage() {
         {/* ━━ 統合：収入合算・ペアローン ━━ */}
         <section className="mb-10">
           <h2 className="text-lg font-black text-white mb-4 pb-2 border-b-2 border-blue-500/20">
-            👫 共働きの選択肢：収入合算 vs ペアローン
+            共働きの選択肢：収入合算 vs ペアローン
           </h2>
           <p className="text-sm text-slate-300 leading-relaxed mb-4">
             年収が足りない場合、夫婦の収入を合わせる方法が2つあります。仕組みも税制メリットも違うので、違いを理解して選びましょう。
@@ -397,7 +397,7 @@ export default function JutakuLoanShinsaOchitaPage() {
             </table>
           </div>
           <div className="bg-amber-500/10 border border-amber-500/30 rounded-xl p-4">
-            <p className="text-sm font-bold text-amber-300 mb-1">⚠️ ペアローン最大のリスク</p>
+            <p className="text-sm font-bold text-amber-300 mb-1">ペアローン最大のリスク</p>
             <p className="text-xs text-slate-300 leading-relaxed">
               産休・育休・時短勤務・離職で片方の収入が減っても、<strong className="text-white">2本のローン返済義務は続きます</strong>。「収入が半分になっても返せるか」を必ず試算してから決めてください。共働き前提の借入額は、想像以上に脆いことがあります。
             </p>
@@ -407,7 +407,7 @@ export default function JutakuLoanShinsaOchitaPage() {
         {/* ━━ 統合：保証料 ━━ */}
         <section className="mb-10">
           <h2 className="text-lg font-black text-white mb-4 pb-2 border-b-2 border-blue-500/20">
-            💳 保証料の仕組みと相場
+            保証料の仕組みと相場
           </h2>
           <p className="text-sm text-slate-300 leading-relaxed mb-4">
             保証料は、返済不能になったときに保証会社が銀行へ代位弁済するための費用です（あなたの債務が消えるわけではありません）。支払い方法は2種類あります。
@@ -428,18 +428,18 @@ export default function JutakuLoanShinsaOchitaPage() {
 
         {/* ━━ ツールCTA ━━ */}
         <div className="bg-gradient-to-r from-blue-600/20 to-indigo-600/20 border border-blue-500/30 rounded-2xl p-5 mb-10">
-          <p className="text-xs font-bold text-blue-300 mb-1">🏠 審査に通る額ではなく「返せる額」を知る</p>
+          <p className="text-xs font-bold text-blue-300 mb-1">審査に通る額ではなく「返せる額」を知る</p>
           <p className="text-sm font-black text-white mb-2">無料診断で安全な借入額を3分で算出</p>
           <p className="text-xs text-slate-400 mb-3">年収・頭金・金利を入れるだけ。審査上限ではなく、家計を崩さない安全購入価格を提示します。</p>
           <Link href="/mansion" className="inline-flex items-center justify-center bg-blue-600 hover:bg-blue-500 text-white font-extrabold text-sm px-6 py-3 rounded-xl transition-colors">
-            🏠 安全購入価格を診断する →
+            安全購入価格を診断する →
           </Link>
         </div>
 
         {/* ━━ FAQ ━━ */}
         <section className="mb-10">
           <h2 className="text-lg font-black text-white mb-4 pb-2 border-b-2 border-blue-500/20">
-            ❓ よくある質問
+            よくある質問
           </h2>
           <div className="space-y-3">
             {FAQ_ITEMS.map((item, i) => (
@@ -455,7 +455,7 @@ export default function JutakuLoanShinsaOchitaPage() {
         <div className="mt-12 border-t border-slate-700 pt-8">
           <div className="flex items-start gap-4 bg-slate-800 rounded-2xl p-5">
             <div className="w-12 h-12 rounded-full bg-blue-500/20 flex items-center justify-center text-xl flex-shrink-0">
-              🏠
+              
             </div>
             <div className="flex-1">
               <p className="font-bold text-white text-sm">たろう｜都内マンション研究中</p>
@@ -494,15 +494,12 @@ export default function JutakuLoanShinsaOchitaPage() {
           <h2 className="text-sm font-bold text-slate-200 mb-3">関連記事</h2>
           <div className="space-y-2">
             <Link href="/articles/tokyo-23ku-shisan-kachi-ranking" className="flex items-center gap-3 bg-slate-800 rounded-xl p-3 border border-slate-700 hover:border-blue-500/40 transition-colors group">
-              <span className="text-xl">🗺️</span>
               <span className="text-sm text-slate-200 group-hover:text-blue-400">東京23区 マンション資産価値ランキング2026</span>
             </Link>
             <Link href="/articles/nenshu-mansion-price" className="flex items-center gap-3 bg-slate-800 rounded-xl p-3 border border-slate-700 hover:border-blue-500/40 transition-colors group">
-              <span className="text-xl">📊</span>
               <span className="text-sm text-slate-200 group-hover:text-blue-400">年収別マンション購入可能額の目安【早見表・返済比率・頭金】</span>
             </Link>
             <Link href="/articles/jutaku-loan-hendokinri-koteikinri" className="flex items-center gap-3 bg-slate-800 rounded-xl p-3 border border-slate-700 hover:border-blue-500/40 transition-colors group">
-              <span className="text-xl">🏦</span>
               <span className="text-sm text-slate-200 group-hover:text-blue-400">住宅ローン金利の完全ガイド｜変動vs固定・団信・繰上返済</span>
             </Link>
           </div>

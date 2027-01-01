@@ -8,8 +8,7 @@ import { buildScenarios, findWorstScenario, householdAnnualNetBonus } from "@/li
 import { buildRecommendations } from "@/lib/lifePlan/recommendations";
 import { buildSafePlan } from "@/lib/lifePlan/safePlan";
 import { trackPlanEvent } from "@/lib/analytics";
-import ConclusionCard from "@/components/lifePlan/ConclusionCard";
-import ScenarioSnapshotCard from "@/components/lifePlan/ScenarioSnapshotCard";
+import HouseholdTowers, { scenarioName } from "@/components/figures/HouseholdTowers";
 import ScenarioComparison from "@/components/lifePlan/ScenarioComparison";
 import RecommendationList from "@/components/lifePlan/RecommendationList";
 import PlanEditPanel from "@/components/lifePlan/PlanEditPanel";
@@ -19,11 +18,11 @@ import AffiliateCta from "@/components/AffiliateCta";
 import ResultSectionTracker from "@/components/lifePlan/ResultSectionTracker";
 
 const DETAIL_TOOLS: { tool: "mansion" | "check" | "birth" | "child" | "car"; href: string; icon: string; label: string }[] = [
-  { tool: "mansion", href: "/mansion?from=plan", icon: "🏠", label: "マンション購入診断" },
-  { tool: "check", href: "/check?from=plan", icon: "🔍", label: "物件診断" },
-  { tool: "birth", href: "/birth?from=plan", icon: "🤰", label: "出産費用シミュレーター" },
-  { tool: "child", href: "/child?from=plan", icon: "👶", label: "子育て費用試算" },
-  { tool: "car", href: "/car?from=plan", icon: "🚗", label: "車コスト診断" },
+  { tool: "mansion", href: "/mansion?from=plan", icon: "", label: "マンション購入診断" },
+  { tool: "check", href: "/check?from=plan", icon: "", label: "物件診断" },
+  { tool: "birth", href: "/birth?from=plan", icon: "", label: "出産費用シミュレーター" },
+  { tool: "child", href: "/child?from=plan", icon: "", label: "子育て費用試算" },
+  { tool: "car", href: "/car?from=plan", icon: "", label: "車コスト診断" },
 ];
 
 export default function PlanResultPage() {
@@ -115,6 +114,11 @@ export default function PlanResultPage() {
     trackPlanEvent("scenario_change", { field_group: fieldGroup });
   };
 
+  const annualNetBonus = householdAnnualNetBonus(profile);
+  // 子ども0人でも育休・教育費は参考として試算しているため、見出しでは仮定の話だと分かるようにする
+  const worstPrefix =
+    profile.family.children === 0 && (worst.id === "parental_leave" || worst.id === "education_peak") ? "子どもを持つなら、" : "";
+
   return (
     <div className="min-h-screen bg-slate-900 text-white">
       <div className="max-w-2xl mx-auto px-4 py-8 space-y-6">
@@ -126,16 +130,41 @@ export default function PlanResultPage() {
           <span className="text-slate-200">結果</span>
         </nav>
 
-        <ConclusionCard worst={worst} annualNetBonus={householdAnnualNetBonus(profile)} />
-
         <ResultSectionTracker section="scenarios">
           <section className="space-y-3">
-            <h2 className="text-lg font-black text-white">5つの時点で見る</h2>
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-              {scenarios.map((s) => (
-                <ScenarioSnapshotCard key={s.id} scenario={s} isWorst={s.id === worst.id} />
-              ))}
-            </div>
+            <h1 className="text-2xl font-black leading-snug text-white">
+              <span className="block">{worstPrefix}{worst.monthlyBalance < 0 ? "いちばん苦しいのは" : "いちばん余裕が少ないのは"}<span className="inline-block">{scenarioName(worst)}。</span></span>
+              {worst.monthlyBalance < 0
+                ? <span className="block text-red-400">毎月{-worst.monthlyBalance}万円足りない。</span>
+                : <span className="block">それでも毎月{worst.monthlyBalance}万円残る。</span>}
+            </h1>
+            <HouseholdTowers scenarios={scenarios} />
+            <details className="text-sm">
+              <summary className="cursor-pointer font-bold text-blue-400">費目ごとの金額を見る</summary>
+              <div className="mt-2 grid gap-x-8 gap-y-5 sm:grid-cols-2">
+                {scenarios.map((s) => (
+                  <dl key={s.id}>
+                    <div className="flex justify-between border-b border-slate-600 py-1.5 font-bold text-white">
+                      <dt>{s.label}</dt>
+                      <dd className="tabular-nums">手取り {s.monthlyIncome}万円</dd>
+                    </div>
+                    {s.costs.filter((c) => c.amount > 0).map((c) => (
+                      <div key={c.label} className="flex justify-between py-1 text-slate-300">
+                        <dt>{c.label}</dt>
+                        <dd className="tabular-nums">{Math.round(c.amount * 10) / 10}万円</dd>
+                      </div>
+                    ))}
+                  </dl>
+                ))}
+              </div>
+            </details>
+            <p className="text-xs leading-relaxed text-slate-400">
+              残りは、手取り月収から住居費・生活費・車・積立などを引いた額です。手取りは年収帯ごとの概算で、
+              {annualNetBonus > 0 ? `ボーナス（手取りで年 約${annualNetBonus}万円）は含めていません。` : "ボーナスは含めていません。"}
+            </p>
+            {scenarios.flatMap((s) => s.notes.map((note) => (
+              <p key={`${s.id}-${note}`} className="text-xs leading-relaxed text-slate-400"><strong>{s.label}：</strong>{note}</p>
+            )))}
           </section>
         </ResultSectionTracker>
 
