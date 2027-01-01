@@ -80,30 +80,6 @@ export default function LoanSimulatorPage() {
     });
   }, [loanYen, rate, years]);
 
-  const burdenColor =
-    result.burdenRate == null
-      ? ""
-      : result.burdenRate < 20
-      ? "text-emerald-400"
-      : result.burdenRate < 25
-      ? "text-yellow-400"
-      : result.burdenRate < 30
-      ? "text-orange-400"
-      : "text-red-400";
-
-  const burdenLabel =
-    result.burdenRate == null
-      ? ""
-      : result.burdenRate < 20
-      ? "安全"
-      : result.burdenRate < 25
-      ? "やや安全"
-      : result.burdenRate < 30
-      ? "やや注意"
-      : result.burdenRate < 35
-      ? "要注意"
-      : "危険";
-
   return (
     <main className="min-h-screen bg-slate-900 text-white">
       {/* ヘッダー */}
@@ -294,9 +270,7 @@ export default function LoanSimulatorPage() {
             <p className="mt-3 text-base font-bold text-emerald-300">管理費・修繕積立金込み　{fmt(result.monthly + fees * 10000)}円/月</p>
             <p className="text-xs text-slate-400 mt-1">税金・保険料・駐車場代は別途。返済比率はローンのみで計算。</p>
             {result.burdenRate != null && (
-              <p className={`text-sm font-bold mt-1 ${burdenColor}`}>
-                返済比率 {result.burdenRate.toFixed(1)}%（{burdenLabel}）
-              </p>
+              <p className="mt-1 text-sm font-bold text-slate-100">返済額は、年収の{result.burdenRate.toFixed(1)}%</p>
             )}
           </div>
 
@@ -315,34 +289,27 @@ export default function LoanSimulatorPage() {
             <LoanHouses loanMan={loanMan} rate={rate} years={years} />
           </div>
 
+          {/* 判定はせず、目安の線に対してどこにいるかだけを見せる。目盛りは 0〜40% */}
           {result.burdenRate != null && (
             <div className="mt-3 bg-slate-700/50 rounded-xl p-3">
-              <div className="flex justify-between text-xs text-slate-400 mb-1">
-                <span>返済比率の目安</span>
-                <span className={`font-bold ${burdenColor}`}>{result.burdenRate.toFixed(1)}% — {burdenLabel}</span>
+              <p className="flex justify-between text-sm text-slate-200">
+                <span>年収のうち、返済にあてる割合</span>
+                <strong className="tabular-nums">{result.burdenRate.toFixed(1)}%</strong>
+              </p>
+              <div className="relative mt-2 h-4 bg-slate-700">
+                <div className="h-full bg-blue-500" style={{ width: `${Math.min(100, result.burdenRate / 40 * 100)}%` }} />
+                {[25, 35].map((pct) => (
+                  <span key={pct} aria-hidden="true" className="absolute -bottom-1 -top-1 w-0.5 bg-slate-100" style={{ left: `${pct / 40 * 100}%` }} />
+                ))}
               </div>
-              <div className="w-full bg-slate-700 rounded-full h-2">
-                <div
-                  className={`h-2 rounded-full transition-all ${
-                    result.burdenRate < 20
-                      ? "bg-emerald-500"
-                      : result.burdenRate < 25
-                      ? "bg-yellow-400"
-                      : result.burdenRate < 30
-                      ? "bg-orange-500"
-                      : "bg-red-500"
-                  }`}
-                  style={{ width: `${Math.min(100, result.burdenRate / 40 * 100)}%` }}
-                />
+              <div className="relative mt-2 h-5 text-xs text-slate-300">
+                {[25, 35].map((pct) => (
+                  <span key={pct} className="absolute -translate-x-1/2" style={{ left: `${pct / 40 * 100}%` }}>{pct}%</span>
+                ))}
               </div>
-              <div className="flex justify-between text-xs text-slate-400 mt-1">
-                <span>0%</span>
-                <span className="text-emerald-500">20%</span>
-                <span className="text-yellow-500">25%</span>
-                <span className="text-orange-500">30%</span>
-                <span className="text-red-500">35%+</span>
-                <span>40%</span>
-              </div>
+              <p className="text-xs leading-relaxed text-slate-400">
+                25%は、無理なく返せる目安としてよく使われる線。35%は、銀行の審査で上限の目安にされることが多い線です。
+              </p>
             </div>
           )}
         </div>
